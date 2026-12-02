@@ -85,6 +85,10 @@ export default defineConfig({
             text: '8. Clocks',
             link: '/chapters/08-clocks',
           },
+          {
+            text: '9. Microcontroller clock module',
+            link: '/chapters/09-microcontroller-clock-module',
+          },
         ],
       },
       {
