@@ -1574,18 +1574,17 @@ every build below depends on it.
   toggling. A floating or toggling idle output wired into a clock
   input is a fault: the counter will count noise on it.
 - **The parked level and the mode-change rule are the contract.**
-  Both outputs park LOW (settled 2026-12-04). After the inverting HC14 gate on each path, the counter input sits HIGH while parked, and a parked output does not move until it is next driven — so parking it, and flipping modes while it is parked, present no edge to its counter. The first edge when it is driven again is a falling edge at the counter input: the first count of the resumed operation. What happens when the mode changes mid-count is still unsettled (MOD-U1) — for
-  example, flipping RUN to STOP halfway through a period, or
+  Both outputs park LOW (settled 2026-12-04). After the inverting HC14 gate on each path, the counter input sits HIGH while parked, and a parked output does not move until it is next driven — so parking it, and flipping modes while it is parked, present no edge to its counter. The first edge when it is driven again is a falling edge at the counter input: the first count of the resumed operation. When the mode changes mid-count, the firmware finishes the current burst, then switches (settled 2026-12-04) — for
+  example, flipping RUN to STOP halfway through a period waits for the period to end, and
   moving the clock from feed point A to feed point B while the
-  counter is mid-count. The counters in this book count on the
+  counter is mid-count waits for the burst to end. The counters in this book count on the
   HIGH-to-LOW (falling) edge, so any change of level that presents
   a falling edge to a counter input is a count, whether you meant
   it or not. The contract must guarantee that parking, unparking
   and mode changes present **no** falling edge to a counter that
   is not supposed to count.
 
-> **UNVERIFIED — MOD-U1 (mode-change behaviour; parked level settled).**
-> The parked level is settled: both outputs park LOW (2026-12-04), so each counter input sits HIGH while parked and the first edge on resuming is a falling edge — the first count of the resumed operation. What the firmware does on a mode change mid-count is still unsettled (bench track §3.1 option (b), U22). Resolution: the firmware specification states the mode-change behaviour, and the bench test proves it — park the idle output, count for 60 seconds (expect zero change), flip modes ten times (expect zero change), then unpark and confirm counting resumes, the first count arriving on the first edge after unparking.
+**Parked level and mode change — settled 2026-12-04 (was MOD-U1).** Both outputs park LOW, so each counter input sits HIGH while parked and the first edge on resuming is a falling edge — the first count of the resumed operation. A parked output does not move until it is next driven. On a mode change mid-count, the firmware finishes the current burst, then switches. The bench test is: park the idle output, count for 60 seconds (expect zero change), flip modes ten times (expect zero change), then unpark and confirm counting resumes, the first count arriving on the first edge after unparking.
 
 - **The bench-simple alternative stays available.** Instead of two
   outputs, you can use one output and one wire moved by hand
@@ -1623,7 +1622,7 @@ at the end of this section.
 
 ### A note on schematics
 
-There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; what the firmware does on a mode change mid-count is unsettled (MOD-U1); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
+There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
 
 ### Build 1 — First clock: Nano + LCD + one output into feed point A
 
@@ -1974,12 +1973,9 @@ and the book shows the jumper first:
 - **(b) Two outputs (provisional).** Clock output 1 (D9) wired to
   feed point A, clock output 2 (D10) wired to feed point B, with
   the firmware driving only one at a time and parking the other
-  under the contract at the top of this section. What happens on a mode change mid-count
-  is MOD-U1 — still unsettled. Output 2 drives the 390 CP0 through a spare HC14 gate (settled 2026-12-04). The gate inverts, and D10 parks LOW, so CP0 sits HIGH while parked. Do not build option (b) as if the contract were
-  settled; build (a) first, and treat (b) as the firmware
-  specification's decision.
+  under the contract at the top of this section. On a mode change mid-count, the firmware finishes the current burst, then switches (settled 2026-12-04). Output 2 drives the 390 CP0 through a spare HC14 gate (settled 2026-12-04). The gate inverts, and D10 parks LOW, so CP0 sits HIGH while parked. The contract for option (b) is settled; only its pins are still provisional. Build (a) first.
 
-**Feed point B buffer — settled 2026-12-04 (was MOD-U3).** The second output drives the 390 CP0 through a spare HC14 gate. The gate inverts, and D10 parks LOW (settled 2026-12-04), so CP0 sits HIGH while parked; what happens on a mode change mid-count is still unsettled (MOD-U1).
+**Feed point B buffer — settled 2026-12-04 (was MOD-U3).** The second output drives the 390 CP0 through a spare HC14 gate. The gate inverts, and D10 parks LOW (settled 2026-12-04), so CP0 sits HIGH while parked. On a mode change mid-count, the firmware finishes the current burst, then switches (settled 2026-12-04).
 
 **The 20-press test — at feed point B.** Module in stop mode,
 clock on feed point B. Press STEP 20 times, slowly and
@@ -2228,7 +2224,7 @@ one clock remaining the normal state. The whole bench draws
 about 30 mA from USB (DERIVED ESTIMATE with an explicit
 allowance), the clock wire is short, the clock goes in last,
 and every input that is not driven is tied. What is still open
-is the firmware contract (MOD-U1, MOD-U2), the
+is the firmware contract (MOD-U2), the
 provisional pin assignment (MOD-U5), the board-level current and
 backlight figures (MOD-U4, MOD-U6), the mounting questions
 (MOD-U7), and the resonator's 10-minute comparison
