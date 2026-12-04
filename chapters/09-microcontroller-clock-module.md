@@ -27,11 +27,10 @@ know from resistor values and oscilloscope knobs, so turning the
 knob always lands on a round number. In stop mode it waits, and
 each press of the STEP button sends a selected burst of pulses: one press,
 one burst, no auto-repeat, so you can walk a counter forward one step at a
-time and watch each LED change. A RUN/STOP toggle
+time and watch each LED change. A second push-button cycles the step size — 1, 8, 256, or 4096 pulses per press — and the display shows the current size. A RUN/STOP toggle
 switch chooses the mode. Power-on is always STOP, whatever
 position the toggle is in, so the module never starts clocking
-your bench before you have told it to. The display shows the mode
-and the set frequency at all times. Two clock outputs are
+your bench before you have told it to. The display shows the mode, the set frequency, and the step size at all times. Two clock outputs are
 provided, with a phase-shifted second output as a supported mode
 — the clock-generation section covers how that works; this
 section only names it so you know the second output is there on
@@ -108,13 +107,17 @@ anywhere in this list: the research prices are snapshots dated
 - 1 x pushbutton, normally-open momentary, through-hole: the
   STEP button. A second button, distinct from the Chapter 7
   RESET button.
+- 1 x pushbutton, normally-open momentary, through-hole: the
+  step-size cycle button, same type as STEP. Each press advances
+  the size 1 → 8 → 256 → 4096 → 1; the display shows the
+  current size.
 - 1 x toggle switch, SPST or SPDT, through-hole: RUN/STOP. A
   slide switch is the same thing in a different shape; the
   exact type is a build choice, not a part number.
-- 4 x resistor 10 kΩ, 1/4 W: external pull-ups — one each for
-  the encoder A/B channels, the STEP button, and the RUN/STOP
-  toggle (DESIGN VALUES). The inputs section uses external
-  pull-ups for all four, not the microcontroller's internal
+- 5 x resistor 10 kΩ, 1/4 W: external pull-ups — one each for
+  the encoder A/B channels, the STEP button, the step-size cycle
+  button, and the RUN/STOP toggle (DESIGN VALUES). The inputs section uses external
+  pull-ups for all five, not the microcontroller's internal
   ones, whose values are UNVERIFIED from a datasheet in the
   research; do not print a value for them.
 - 2 x resistor 10 kΩ, 1/4 W and 2 x capacitor 10 nF: the Bourns
@@ -138,7 +141,7 @@ its timing parts are set aside for this build: the module
 takes the 555's place as the bench clock, and the 555 parts
 stay in your parts box for reuse. The genuinely new purchases
 are the Nano, the LCD module, the encoder, the STEP button,
-and the toggle switch. There is NO level-shifter chip on this
+the step-size cycle button, and the toggle switch. There is NO level-shifter chip on this
 list. That absence is the point of the next section.
 
 ---
@@ -300,7 +303,7 @@ no input-only pins, and no pins reserved for flash memory —
 the three footnotes that take a third of an ESP32's pins
 out of the running simply do not exist on this chip. The
 pins you need are few: two clock outputs, two encoder
-channels, one STEP button, one RUN/STOP toggle, and two
+channels, one STEP button, one step-size cycle button, one RUN/STOP toggle, and two
 wires for the display. Twenty-two pins is far more than the
 module needs, which is exactly the point: pin count never
 constrains this build.
@@ -398,7 +401,7 @@ Pulses  1234/5000
 
 Line 1 carries status (3 characters), frequency (5
 characters), and unit (2 characters) — 13 of the 16
-characters. Line 2 carries the mode's second number. That
+characters. Line 2 carries the mode's second number. In stop mode that number is the step size (1, 8, 256, or 4096 pulses per press); in run mode it is the run-for-X progress in the example above. That
 layout is the worked example, not a promise about the final
 firmware's exact spacing; the point is only that nothing
 has to be hidden, cycled, or shown on a second look. A
@@ -585,23 +588,24 @@ nothing in this chapter needs a separate power supply.
 
 ### 1. What the inputs are for
 
-This chapter's module has three human inputs and one job for each:
+This chapter's module has four human inputs and one job for each:
 
 - the rotary encoder sets the frequency;
-- the STEP push-button gives exactly one clock pulse per press, in stop
+- the STEP push-button sends the selected number of clock pulses per press, in stop
   mode, so you can walk a counter forward one step at a time;
+- the step-size cycle button advances the step size 1 → 8 → 256 → 4096 → 1, and the display shows the current size;
 - the RUN/STOP toggle decides whether the clock runs at all.
 
-All three are contacts to ground with a pull-up to the supply. Pressed
+All four are contacts to ground with a pull-up to the supply. Pressed
 or closed reads LOW; released or open reads HIGH. That active-low
 convention is used everywhere in this chapter — keep it, and do not
 wire a mirror-image version (button to the supply, pull-down to
 ground) for any of them. The ATmega328P has no internal pull-down, so
 a pull-down wiring would need an external resistor for no benefit.
 
-Pin numbers for the encoder, STEP, and RUN/STOP are PROVISIONAL in
+Pin numbers for the encoder, STEP, the cycle button, and RUN/STOP are PROVISIONAL in
 this section and are not assigned here. They are named by function
-(`ENC_A`, `ENC_B`, `STEP`, `RUN_STOP`); the provisional assignment is
+(`ENC_A`, `ENC_B`, `STEP`, `STEP_SIZE`, `RUN_STOP`); the provisional assignment is
 given in the wiring section ("Provisional pin assignment"), and the
 final assignment is still to be fixed. The two clock-output pins are a different case:
 pins 9 and 10 are the ATmega328P's Timer1 outputs OC1A and OC1B, so
@@ -752,7 +756,7 @@ extracts — see the UNVERIFIED note below), which passes only
 wires. Enabling it in parallel with the external 10 kΩ is harmless
 (DERIVED: 10 kΩ in parallel with 50 kΩ is 8.33 kΩ; with 20 kΩ it is
 6.67 kΩ — a negligible change), but it must never be the only
-pull-up. The same 10 kΩ external pull-up rule applies to STEP and to
+pull-up. The same 10 kΩ external pull-up rule applies to STEP, to the cycle button, and to
 RUN/STOP (§§3–4).
 
 One general rule belongs here, because a reader who substitutes an
@@ -1612,6 +1616,7 @@ every build below depends on it.
 | D3 | Encoder B | PROVISIONAL |
 | D4 | STEP button | PROVISIONAL, polled, not interrupted |
 | D5 | RUN/STOP toggle | PROVISIONAL |
+| TBD | Step-size cycle button | PROVISIONAL — pin not yet assigned; 1 pin, pulled up, pressed LOW |
 | A4 | LCD SDA | PROVISIONAL — see MOD-U5 |
 | A5 | LCD SCL | PROVISIONAL — see MOD-U5 |
 | 5V, GND | Breadboard 5 V and GND rails | One power source at a time — see Gotchas |
@@ -1627,7 +1632,7 @@ at the end of this section.
 
 ### A note on schematics
 
-There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the parked level and mode-change behaviour for the two outputs are unsettled (MOD-U1); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); the selector switch part and wiring are unspecified (MOD-U10, MOD-U11); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
+There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the parked level and mode-change behaviour for the two outputs are unsettled (MOD-U1); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
 
 ### Build 1 — First clock: Nano + LCD + one output into feed point A
 
@@ -2011,9 +2016,7 @@ the step size at feed point A is a 4-position selector — 1, 8, 256, or 4096 pu
 
 **Step size — settled 2026-12-04 (was MOD-U9).** The selector offers 1, 8, 256, or 4096 pulses per press at feed point A. The values are powers of two, and each advances the counter by exactly one cycle of a divider stage: 1 is one clock pulse, 8 is one cycle of Q2 (÷8), 256 is one cycle of Q7 (÷256), and 4096 is one cycle of Q11 (÷4096) — one second-tick. The 20-press test at feed point A is run per setting, expecting 20·N/4096 ticks rounded down: 0 at the 1 and 8 settings, 1 at 256, 20 at 4096.
 
-> **UNVERIFIED — MOD-U10 (selector switch part).** The 4-position selector switch has not been selected: no part number, no datasheet, no mounting decision. Resolution: the drafting track selects a part with a verified datasheet and bench-friendly mounting, and the bench test proves it (all four settings step the expected counts).
->
-> **UNVERIFIED — MOD-U11 (selector wiring and read).** Which Nano pins the selector uses, how it is wired (one pin per position, 2-bit binary, or a resistor ladder into one analog pin), how many pull-ups it needs, and when the firmware reads it are all unspecified. Resolution: the firmware specification states the wiring and read behaviour, and the bench test proves the specified behaviour.
+**Step-size selector — settled 2026-12-04 (was MOD-U10, MOD-U11).** There is no selector switch. The step size is chosen with a second push-button, the same type as STEP (normally-open momentary, through-hole, debounced edge with re-arm — the same contract). Each press advances the size 1 → 8 → 256 → 4096 → 1, and the display shows the current size at all times (line 2's second number, in stop mode). It powers up at 1, the finest step. It takes 1 Nano pin — one side to ground, 10 kΩ external pull-up, pressed LOW, the same wiring as STEP — and the pin number itself is still provisional, part of the pin assignment above. The setting applies to the next STEP press.
 
 **Frequency checks without a scope — the ladder.** The seconds
 counter is a frequency meter with 1 Hz resolution at Q11. At
@@ -2239,8 +2242,7 @@ and every input that is not driven is tied. What is still open
 is the firmware contract (MOD-U1, MOD-U2), the
 provisional pin assignment (MOD-U5), the board-level current and
 backlight figures (MOD-U4, MOD-U6), the mounting questions
-(MOD-U7), the selector switch part and wiring (MOD-U10, MOD-U11),
-and the resonator's 10-minute comparison
+(MOD-U7), and the resonator's 10-minute comparison
 (MOD-U8) — each with its resolution path stated above.
 
 ## Extensions
