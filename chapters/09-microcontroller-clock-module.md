@@ -1608,7 +1608,7 @@ every build below depends on it.
 | Nano pin | Goes to | Note |
 |---|---|---|
 | D9 (OC1A) | Clock output 1 → HC14 gate 1 input (pin 1) | Timer1 output; verified as OC1A in DS40002061B |
-| D10 (OC1B) | Clock output 2 → feed point B path | Timer1 output; verified as OC1B in DS40002061B |
+| D10 (OC1B) | Clock output 2 → spare HC14 gate → 390 CP0 (feed point B) | Timer1 output; verified as OC1B in DS40002061B |
 | D2 | Encoder A | PROVISIONAL |
 | D3 | Encoder B | PROVISIONAL |
 | D4 | STEP button | PROVISIONAL, polled, not interrupted |
@@ -1628,7 +1628,7 @@ at the end of this section.
 
 ### A note on schematics
 
-There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the parked level and mode-change behaviour for the two outputs are unsettled (MOD-U1); whether the second output drives feed point B directly or through a spare HC14 gate is undecided (MOD-U3); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
+There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the parked level and mode-change behaviour for the two outputs are unsettled (MOD-U1); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
 
 ### Build 1 — First clock: Nano + LCD + one output into feed point A
 
@@ -1982,19 +1982,11 @@ and the book shows the jumper first:
   under the contract at the top of this section. Which level each
   output parks at, and what happens on a mode change mid-count,
   is MOD-U1 — unsettled. Whether output 2 goes direct to the 390
-  CP0 or through a spare HC14 gate is also unsettled (MOD-U3
-  below). Do not build option (b) as if the contract were
+  Output 2 drives the 390 CP0 through a spare HC14 gate (settled 2026-12-04). The gate inverts, so the level D10 parks at presents the opposite level at CP0 — the parked level (MOD-U1) must be stated with that inversion in mind. Do not build option (b) as if the contract were
   settled; build (a) first, and treat (b) as the firmware
   specification's decision.
 
-> **UNVERIFIED — MOD-U3 (feed point B buffer stage).** The
-> research specifies the feed point A path (Nano → HC14 gate →
-> 4040 CP) but does not specify whether the second output drives
-> the 390 CP0 directly or through a spare HC14 gate. The HC14
-> inverts, so the choice changes which edge the firmware's
-> parked level presents. Resolution: the firmware specification
-> states the path, and the bench test (20 presses = 20 counts,
-> plus the MOD-U1 park/flip test) proves it.
+**Feed point B buffer — settled 2026-12-04 (was MOD-U3).** The second output drives the 390 CP0 through a spare HC14 gate. The gate inverts, so the level the firmware parks D10 at presents the opposite level at CP0; the parked level itself is still unsettled (MOD-U1).
 
 **The 20-press test — at feed point B.** Module in stop mode,
 clock on feed point B. Press STEP 20 times, slowly and
@@ -2251,7 +2243,7 @@ one clock remaining the normal state. The whole bench draws
 about 30 mA from USB (DERIVED ESTIMATE with an explicit
 allowance), the clock wire is short, the clock goes in last,
 and every input that is not driven is tied. What is still open
-is the firmware contract (MOD-U1, MOD-U2, MOD-U3, MOD-U9), the
+is the firmware contract (MOD-U1, MOD-U2, MOD-U9), the
 provisional pin assignment (MOD-U5), the board-level current and
 backlight figures (MOD-U4, MOD-U6), the mounting questions
 (MOD-U7), and the resonator's 10-minute comparison
