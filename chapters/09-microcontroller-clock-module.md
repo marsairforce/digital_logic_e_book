@@ -2012,7 +2012,7 @@ the step size at feed point A is a 4-position selector — 1, 8, 256, or 4096 pu
 **Step size — settled 2026-12-04 (was MOD-U9).** The selector offers 1, 8, 256, or 4096 pulses per press at feed point A. The values are powers of two, and each advances the counter by exactly one cycle of a divider stage: 1 is one clock pulse, 8 is one cycle of Q2 (÷8), 256 is one cycle of Q7 (÷256), and 4096 is one cycle of Q11 (÷4096) — one second-tick. The 20-press test at feed point A is run per setting, expecting 20·N/4096 ticks rounded down: 0 at the 1 and 8 settings, 1 at 256, 20 at 4096.
 
 > **UNVERIFIED — MOD-U10 (selector switch part).** The 4-position selector switch has not been selected: no part number, no datasheet, no mounting decision. Resolution: the drafting track selects a part with a verified datasheet and bench-friendly mounting, and the bench test proves it (all four settings step the expected counts).
-
+>
 > **UNVERIFIED — MOD-U11 (selector wiring and read).** Which Nano pins the selector uses, how it is wired (one pin per position, 2-bit binary, or a resistor ladder into one analog pin), how many pull-ups it needs, and when the firmware reads it are all unspecified. Resolution: the firmware specification states the wiring and read behaviour, and the bench test proves the specified behaviour.
 
 **Frequency checks without a scope — the ladder.** The seconds
