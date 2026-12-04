@@ -7,7 +7,7 @@ drives it: the 555, a divider chain, and eight LEDs that prove the
 counting works. This chapter replaces the 555 with something that
 does what a 555 cannot. It is a small microcontroller module that
 sits beside your bench and acts as its clock — a clock you can set
-to any frequency with a knob, stop and single-step one pulse at a
+to any frequency with a knob, stop and single-step a selected burst at a
 time, run for an exact number of pulses, or run for an exact number
 of minutes. It shows you what it is doing on a small display, so
 you never have to guess whether it is running, stopped, or set to
@@ -25,9 +25,9 @@ a continuous clock at the frequency you set with the rotary
 encoder, in 1-2-5 steps per decade — the same 1-2-5 ladder you
 know from resistor values and oscilloscope knobs, so turning the
 knob always lands on a round number. In stop mode it waits, and
-each press of the STEP button sends exactly one pulse: one press,
-one pulse, no auto-repeat, so you can walk a counter forward one
-count at a time and watch each LED change. A RUN/STOP toggle
+each press of the STEP button sends a selected burst of pulses: one press,
+one burst, no auto-repeat, so you can walk a counter forward one step at a
+time and watch each LED change. A RUN/STOP toggle
 switch chooses the mode. Power-on is always STOP, whatever
 position the toggle is in, so the module never starts clocking
 your bench before you have told it to. The display shows the mode
@@ -851,7 +851,7 @@ the module — every debug step is a press — and it should be the
 longest-lived switch, not the shortest.
 
 Do not use a latching push-button (push-on/push-off) for STEP: it
-cannot express "one press, one pulse" without extra logic. Do not
+cannot express "one press, one step" without extra logic. Do not
 use a bare tactile switch with no datasheet from a kit bag: its
 bounce and force are unknown, and the counting test (§3.4) becomes
 its only specification.
@@ -904,13 +904,12 @@ bench circuit. The firmware contract is:
    (HIGH → LOW), not on the button being down. A level-triggered
    design — "while the button is down, emit pulses" — is a
    free-running clock gated by a finger, not a single-step.
-2. **Exactly one pulse per press.** The debounced edge enqueues one
-   pulse and one only.
-3. **Held button = one pulse, then nothing.** Hold STEP down for
-   5 seconds and the bench gets one pulse. No repeat, no auto-repeat,
+2. **Exactly the selected number of pulses per press.** The debounced edge enqueues the selected count and no more.
+3. **Held button = one burst, then nothing.** Hold STEP down for
+   5 seconds and the bench gets one burst (the selected count). No repeat, no auto-repeat,
    no pulse train. Auto-repeat after a hold ("press and hold to step
    quickly") is a plausible later feature and must not be in the first
-   firmware: it destroys the one-press-one-pulse contract the reader
+   firmware: it destroys the one-press-one-step contract the reader
    is using to debug, because the reader can no longer tell whether
    a state change came from one press or from a repeat.
 4. **Release emits nothing.** The debounced LOW → HIGH transition on
@@ -1530,7 +1529,7 @@ falling edge with the HIGH phase at least 20 ns before it and the LOW
 phase at least 20 ns after it — trivially satisfied by a 1 ms pulse.
 Input rise/fall is capped at 500 ns maximum at 4.5 V (TI SCLS160D);
 microcontroller GPIO edges are far faster, so that is not a
-constraint. The debounce contract that makes it exactly one pulse is
+constraint. The debounce contract that makes it exactly one burst is
 §3.3; the pulse width here is only half the story.
 
 The other half is where the pulse goes. **One pulse is not one
@@ -1628,7 +1627,7 @@ at the end of this section.
 
 ### A note on schematics
 
-There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the parked level and mode-change behaviour for the two outputs are unsettled (MOD-U1); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
+There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the parked level and mode-change behaviour for the two outputs are unsettled (MOD-U1); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); the selector switch part and wiring are unspecified (MOD-U10, MOD-U11); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
 
 ### Build 1 — First clock: Nano + LCD + one output into feed point A
 
@@ -1854,8 +1853,8 @@ so, or a reader will assume it must go somewhere.
 
 **STEP semantics — the firmware contract.** The firmware acts
 on the press *edge* (the debounced HIGH → LOW transition), not
-on the button being down. Exactly one pulse per press. Held
-down for 5 seconds: one pulse, then nothing — no auto-repeat.
+on the button being down. Exactly the selected number of pulses per press. Held
+down for 5 seconds: one burst, then nothing — no auto-repeat.
 Release emits nothing, and a new press cannot be accepted
 until the firmware has seen the debounced released state
 (HIGH, stable for the 20 ms window): that re-arm is what stops
@@ -1911,7 +1910,7 @@ changes speed live. Neither mode locks the encoder out.
 
 **Prove it.** With the clock still disconnected from the bench:
 turn the encoder and watch the display step 1-2-5; flip the
-toggle and watch the display say RUN and STOP; press STEP and
+toggle and watch the display say RUN and STOP; with the selector at 1, press STEP and
 watch the display (or a single LED on the clock output through
 1 kΩ) show one pulse per press. Then hold STEP for 5 seconds:
 exactly one pulse. Then press 20 times slowly: exactly 20
@@ -2008,19 +2007,13 @@ that arrives while MR is asserted (the counter sitting at 59
 and the reset firing) is swallowed — the counter clears instead
 of counting. That is correct behaviour: stepping through
 59 → 00, the step that lands on 60 shows 00, not 60. Second,
-whether the firmware offers a "4096 pulses per press" step mode
-at feed point A — one press, one second, through the divider —
-is a firmware feature, not a wiring fact (MOD-U9). The book
-must say which it is; until the firmware specification says so,
-assume one press is one pulse.
+the step size at feed point A is a 4-position selector — 1, 8, 256, or 4096 pulses per press — settled 2026-12-04 (was MOD-U9). At feed point B the selector does not apply: one pulse there is already one second.
 
-> **UNVERIFIED — MOD-U9 (4096-pulses-per-press step mode).**
-> Whether step mode at feed point A emits 1 pulse or 4096 pulses
-> per press was not established (bench track U8 — firmware
-> behaviour, bench track is bench-only). Resolution: the firmware
-> specification states it; the 20-press test at feed point A
-> (zero ticks for 1-pulse mode, 20 ticks for 4096-pulse mode)
-> distinguishes the two on the bench.
+**Step size — settled 2026-12-04 (was MOD-U9).** The selector offers 1, 8, 256, or 4096 pulses per press at feed point A. The values are powers of two, and each advances the counter by exactly one cycle of a divider stage: 1 is one clock pulse, 8 is one cycle of Q2 (÷8), 256 is one cycle of Q7 (÷256), and 4096 is one cycle of Q11 (÷4096) — one second-tick. The 20-press test at feed point A is run per setting, expecting 20·N/4096 ticks rounded down: 0 at the 1 and 8 settings, 1 at 256, 20 at 4096.
+
+> **UNVERIFIED — MOD-U10 (selector switch part).** The 4-position selector switch has not been selected: no part number, no datasheet, no mounting decision. Resolution: the drafting track selects a part with a verified datasheet and bench-friendly mounting, and the bench test proves it (all four settings step the expected counts).
+
+> **UNVERIFIED — MOD-U11 (selector wiring and read).** Which Nano pins the selector uses, how it is wired (one pin per position, 2-bit binary, or a resistor ladder into one analog pin), how many pull-ups it needs, and when the firmware reads it are all unspecified. Resolution: the firmware specification states the wiring and read behaviour, and the bench test proves the specified behaviour.
 
 **Frequency checks without a scope — the ladder.** The seconds
 counter is a frequency meter with 1 Hz resolution at Q11. At
@@ -2232,7 +2225,7 @@ in, 1 Hz out, 60 ticks in 60 seconds, with the LCD showing
 RUN/STOP and the set frequency — and the seconds counter, not
 the display, as the instrument that says whether the output is
 right. Build 2 proved the inputs: the encoder steps 1-2-5 with
-one click one step, STEP gives exactly one pulse per press with
+one click one step, STEP gives exactly the selected number of pulses per press with
 no auto-repeat, and the toggle is a level that reads STOP when
 pulled up. Build 3 proved the feed points: one pulse is one
 second at feed point B and 4096 pulses at feed point A, the
@@ -2243,10 +2236,11 @@ one clock remaining the normal state. The whole bench draws
 about 30 mA from USB (DERIVED ESTIMATE with an explicit
 allowance), the clock wire is short, the clock goes in last,
 and every input that is not driven is tied. What is still open
-is the firmware contract (MOD-U1, MOD-U2, MOD-U9), the
+is the firmware contract (MOD-U1, MOD-U2), the
 provisional pin assignment (MOD-U5), the board-level current and
 backlight figures (MOD-U4, MOD-U6), the mounting questions
-(MOD-U7), and the resonator's 10-minute comparison
+(MOD-U7), the selector switch part and wiring (MOD-U10, MOD-U11),
+and the resonator's 10-minute comparison
 (MOD-U8) — each with its resolution path stated above.
 
 ## Extensions
