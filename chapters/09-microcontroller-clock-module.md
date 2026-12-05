@@ -2128,18 +2128,7 @@ stable as the shared timer, which is one resonator, so the two
 outputs drift together and their *relative* phase holds even as
 their absolute frequency wanders by ±0.5%.
 
-> **UNVERIFIED — MOD-U8 (resonator variant and the 10-minute
-> comparison).** Whether the named Nano uses a crystal or a
-> ceramic resonator was not established from Arduino's own
-> schematic (clock-generation track U-6), and whether the
-> Nano module can resolve the 10-minute comparison at all is
-> unresolved (U-10): its 3 s per 10 min must be checked against
-> the 555's own 10-minute drift first. Resolution: read the
-> Nano schematic/BOM for the clock source, and compare the
-> resonator's 3 s/10 min against the 555 drift figures before
-> this chapter claims the Nano module can (or cannot) run that
-> comparison. Until then, the 10-minute run is a frequency
-> check for the module, not a verdict on the 555.
+**Resonator and the 10-minute comparison — settled 2026-12-05 (was MOD-U8).** The named Nano's clock source is a ceramic resonator, not a crystal: Arduino's Nano Rev 3.2 schematic (30 Dec 2014) shows Y1, 16 MHz, as a three-terminal device with its centre terminal grounded, wired to XTAL1/XTAL2 with no load capacitors. The part is the Murata CSTCE16M0V53 family (Nano 3.1 BOM); its datasheet tolerance is ±0.50%, so the module's clock wanders ±3 s in 10 minutes — and stacking the temperature shift (±0.15%) and aging (±0.10%) takes the worst case to ±0.75%, or ±4.5 s. A trimmed film 555 carries a 0.38–0.63% error over the same run (2.3–3.8 s) — the same size as the Nano's own error — so the module cannot serve as the reference that judges a trimmed 555 against a crystal. It can show its own drift against a crystal (about 3 s in 10 minutes, visible as 3 counts). The schematic prints no part number for Y1, so the exact variant on a given board (C or Z suffix) is a read-the-markings check; the ±0.50% tolerance is the same for both, and the Z variant's looser ±0.3% temperature stability only widens the stack. The 10-minute run for the module therefore stays a frequency check of the module itself, not a verdict on the 555.
 
 ---
 
@@ -2226,9 +2215,8 @@ allowance), the clock wire is short, the clock goes in last,
 and every input that is not driven is tied. What is still open
 is the firmware contract (MOD-U2), the
 provisional pin assignment (MOD-U5), the board-level current and
-backlight figures (MOD-U4, MOD-U6), the mounting questions
-(MOD-U7), and the resonator's 10-minute comparison
-(MOD-U8) — each with its resolution path stated above.
+backlight figures (MOD-U4, MOD-U6), and the mounting questions
+(MOD-U7) — each with its resolution path stated above.
 
 ## Extensions
 
@@ -2253,9 +2241,7 @@ bench — none of them promises anything further.
    4096 Hz into the 4040 for 10 minutes and count the ticks:
    600 expected. A 1% frequency error shows as 6 ticks' error.
    Compare that against the resonator's ±0.5% (3 s per 10 min)
-   and against the 555's drift — and remember MOD-U8: until the
-   comparison is resolved, this run measures the module, it does
-   not judge the 555.
+   and against the 555's drift. This run measures the module; it does not judge the 555 (settled 2026-12-05, was MOD-U8).
 4. **Try the anticipation experiment for run-for-X.** At 1 MHz,
    aim the stop interrupt a few pulses early (stop at X−4 instead
    of X) and see whether the overshoot becomes stable enough to
