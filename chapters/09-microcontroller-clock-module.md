@@ -1648,7 +1648,7 @@ at the end of this section.
 
 ### A note on schematics
 
-There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and was never verified against the Nano schematic; the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
+There is no schematic in this chapter yet. A schematic needs every wire specified with pin numbers given, and this research leaves several wires unspecified: the pin assignment in the table above is PROVISIONAL and has not been fully verified against the Nano schematic (A4/A5 are now verified — see MOD-U5 — the rest are not); the dual-phase-to-feed-point mapping is unspecified (MOD-U2); and the PEC11R's breadboard fit and the toggle's mounting are undecided (MOD-U7). Any schematic drawn now would invent the answers to those questions. The schematic becomes drawable when the firmware specification settles them and the pin assignment is confirmed — until then, the wiring is described in the builds below, pin by pin, with every provisional assignment marked as such.
 
 ### Build 1 — First clock: Nano + LCD + one output into feed point A
 
