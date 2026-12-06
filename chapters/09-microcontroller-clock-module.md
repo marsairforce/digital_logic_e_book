@@ -1152,11 +1152,10 @@ an arbitrary choice.
 > bench-test; until then use Ganssle's 20 ms window (§4.3), which
 > covers the measured range for toggles and slides in his study.
 >
-> **UNVERIFIED — C&K E101 order code.** The full order-code
-> breakdown of E101SD1CBE (actuator, bushing, contact material, seal
-> suffixes) was not verified. Resolution: read the C&K E series
-> datasheet ordering guide at build time and confirm the suffixes
-> spell an SPDT On-None-On with the intended actuator.
+> **C&K E101 order code — resolved 2026-12-06.**
+> E101SD1CBE is decoded in §4.1 and in the MOD-U7 note below:
+> E101 (SPDT On-None-On) + S actuator + D1 bushing + C PC
+> thru-hole termination + B gold contacts + E epoxy seal.
 
 ### 5. Clock generation: Timer1 on the ATmega328P
 
