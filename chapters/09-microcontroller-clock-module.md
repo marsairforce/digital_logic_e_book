@@ -103,7 +103,7 @@ anywhere in this list: the research prices are snapshots dated
   the first firmware — it is there for later, not for now. The
   detent and pulse counts of this exact variant (24 detents,
   24 pulses) are decoded from the Bourns ordering table
-  (PEC11R, REV. 09/19) in "The rotary encoder".
+  (PEC11R, REV. 04/26) in "The rotary encoder".
 - 1 x pushbutton, normally-open momentary, through-hole: the
   STEP button. A second button, distinct from the Chapter 7
   RESET button.
@@ -264,16 +264,18 @@ this chapter.
 
 One more honesty note, about the Nano's own clock source.
 The Uno's resonator is named on the Arduino store page; the
-classic Nano's clock source (resonator on most boards,
-crystal on some clones) was NOT verified from a primary
-source in the research (UNVERIFIED — the classic Nano's
-schematic was not read in the research; check the schematic
-before printing the Nano's clock source as a fact).
-The plus or minus 0.50% figure above is the Uno's resonator
-specification, quoted as the Uno's; the Nano is assumed to be
-of the same class until its schematic is checked. The
-432-seconds-a-day arithmetic holds for any plus or minus
-0.50% timebase, whichever board you hold.
+classic Nano's is now verified from Arduino's own schematic:
+Nano Rev. 3.2 (30 Dec 2014) shows Y1, 16 MHz, as a
+three-terminal device with its centre terminal grounded and no
+load capacitors — a ceramic resonator, not a crystal. The part
+is the Murata CSTCE16M0V53 family (the Nano 3.1 BOM lists
+CSTCE16M0V53-R0); its tolerance is ±0.50%, the same figure
+quoted for the Uno above, so the 432-seconds-a-day arithmetic
+holds for the Nano too. (Clones may fit a crystal instead; the
+schematic is the genuine board's.) See §5.3 and the settled
+MOD-U8 paragraph at the end of Build 4 for the
+temperature/ageing stack and what it means for the ten-minute
+comparison.
 
 ### The board: the classic Arduino Nano
 
@@ -319,10 +321,12 @@ with the arithmetic shown. Two cautions from the research,
 both stated plainly. First, the cable must be a data cable,
 not a charge-only cable (see "You will need"). Second, the
 classic Nano's 3.3 V pin is supplied from the USB interface
-chip rather than from a proper regulator, and its available
-current was NOT verified in the research (UNVERIFIED — the
-Nano schematic's 3V3 supply was not read in the research; do
-not print a current figure for that pin until it is). It
+chip rather than from a proper regulator: Arduino's Nano Rev.
+3.2 schematic shows the 3V3 net coming from the FT232RL's
+3V3OUT pin (IC1 pin 17), with a 100 nF decoupling capacitor
+(C6) to ground. Its available current was NOT verified in the
+research (the FT232RL datasheet was not read; do not print a
+current figure for that pin until it is). It
 does not matter for this module, which
 runs everything at 5 V and uses the 3.3 V pin for nothing —
 but do not plan a future use for that pin on the strength of
@@ -573,12 +577,15 @@ second-largest load after the bench LEDs. The LCD module
 draws 1.5 mA typical for its logic (Newhaven K1Z) plus its
 backlight, 7 mA typical for the red variant — about 9 mA
 in total (DERIVED: 1.5 + 7 = 8.5 mA, rounded to about 9 mA).
-The Nano itself draws a few tens of milliamps (the
-ATmega328P's own draw is 15–50 mA depending on clock and
-load, per the datasheet typicals; the board-level draw was
-NOT verified from the Arduino store page, which gives only
-the 500 mA polyfuse — UNVERIFIED, do not print a board
-number). The whole module stays comfortably inside a 500 mA
+The Nano itself draws a few tens of milliamps: the ATmega328P
+chip is about 10 mA typical at 16 MHz, 5 V (DS40002061B
+Fig. 31-333, graph-read estimate — see MOD-U4), and the board
+adds the FT232RL USB chip, the regulator, and the power LED on
+top of that. No board-level draw is published: the Arduino
+store page gives only the 500 mA polyfuse, and the Nano's own
+schematic confirms it (F1, MF-MSMF050-2, 500 mA) — so do not
+print a board number until the assembled board is metered
+(MOD-U4). The whole module stays comfortably inside a 500 mA
 USB port, with the bench LEDs on top of it. The 7-segment
 alternative would have added about 127 mA worst case; the
 LCD's frugality is part of why it won, and it is also why
@@ -622,7 +629,7 @@ incremental encoder, 24 detents and 24 pulses per 360°, with a
 push-switch fitted. Decoded from the Bourns ordering table: 4 = PC pin,
 horizontal/rear facing; 2 = 24 detents; 15 = 15.0 mm shaft; F = metal
 flatted shaft; S = push momentary switch; 0024 = 24 pulses per 360°
-(Bourns PEC11R datasheet, REV. 09/19).
+(Bourns PEC11R datasheet, REV. 04/26).
 
 A mechanical encoder is a switch, not a sensor. Two spring contacts
 drag across two offset tracks as you turn the shaft. The common
@@ -642,10 +649,10 @@ PEC11R per Product Change Notification details", and the two sheets
 differ in the numbers that matter here: the PEC11's contact rating is
 1 mA at 5 VDC with 5.0 ms maximum bounce at 15 RPM, against the
 PEC11R's 10 mA at 5 VDC with 2.0 ms maximum bounce at 15 RPM (Bourns
-PEC11R, REV. 09/19; Bourns PEC11, REV. 02/13). Any tutorial quoting
+PEC11R, REV. 04/26; Bourns PEC11, REV. 02/13). Any tutorial quoting
 "PEC11: 5 ms bounce" is describing the superseded part.
 
-Numbers for the PEC11R, all from Bourns PEC11R REV. 09/19: contact
+Numbers for the PEC11R, all from Bourns PEC11R REV. 04/26: contact
 rating 10 mA at 5 VDC; contact bounce 2.0 ms maximum at 15 RPM;
 maximum operating speed 60 RPM; rotational life 30,000 cycles minimum
 (one cycle is a full 360° turn); detent torque 30–90 gf-cm; running
@@ -769,7 +776,7 @@ not PEC11R-specific.
 Fit Bourns' suggested filter as well: on each of A and B, a 10 kΩ
 pull-up, then a 10 kΩ series resistor and a 0.01 µF (10 nF) capacitor
 to ground, with the filter components at the microcontroller pins,
-not at the encoder (Bourns PEC11R, REV. 09/19, "Suggested Filter
+not at the encoder (Bourns PEC11R, REV. 04/26, "Suggested Filter
 Circuit"). DERIVED time constants from those stated values:
 discharge (contact closes, capacitor empties through the 10 kΩ series
 resistor) τ = 10 kΩ × 0.01 µF = **0.10 ms**; charge (contact opens,
@@ -807,7 +814,7 @@ The specified PEC11R-4215F-S0024 includes a push momentary switch
 (SPST, contact push ON; power rating 10 mA at 5 VDC; travel
 0.5 ± 0.3 mm; actuation force 610 ± 306 gf; contact resistance
 100 mΩ at 5 VDC; switch life 20,000 cycles minimum — Bourns PEC11R,
-REV. 09/19). DERIVED: 610 gf ≈ 5.98 N, so the push takes roughly
+REV. 04/26). DERIVED: 610 gf ≈ 5.98 N, so the push takes roughly
 6 N — a firm press, about six times the 0.98 N of the STEP button
 (§3). It is fitted but **unused** in this design. It is the wrong
 button for single-stepping: it takes ~6 N, it is actuated by pushing
@@ -831,11 +838,17 @@ later feature, not a second STEP button.
 > decision in this section, since the pull-up current is set by the
 > 10 kΩ resistor, not by contact resistance.
 >
-> **UNVERIFIED — PEC11R revision currency.** REV. 09/19 was the
-> copy actually read. Whether a newer PEC11R revision exists was
-> not checked against bourns.com. Resolution: check bourns.com for
-> the current PEC11R datasheet at build time, and re-verify the
-> bounce (2.0 ms), contact rating (10 mA), and ordering table.
+> **PEC11R revision currency — resolved 2026-12-06.** A newer
+> revision exists: REV. 04/26 (Mouser-hosted copy, footer K2540
+> 05/26R). The numbers this chapter cites from the older REV. 09/19
+> copy were re-checked against the 04/26 copy and agree: contact
+> rating 10 mA at 5 VDC, bounce 2.0 ms maximum at 15 RPM, maximum
+> operating speed 60 RPM, rotational life 30,000 cycles minimum,
+> switch life 20,000 cycles minimum, switch travel 0.5 ± 0.3 mm,
+> actuation force 610 ± 306 gf, switch contact resistance 100 mΩ
+> at 5 VDC, and the ordering table (detent options, resolutions,
+> terminal configurations). Citations in this chapter now read
+> REV. 04/26.
 
 ### 3. The STEP push-button
 
@@ -1000,8 +1013,13 @@ phase (§5).
 
 The recommended part is a miniature toggle, SPDT On-None-On — the
 C&K E series, function E101 (the illustrated part number is
-E101SD1CBE). From the C&K E series datasheet (catalogue extract, no
-revision stated): B contact material rating 0.4 VA maximum at 20 V
+E101SD1CBE). It decodes as E101 (SPDT On-None-On) + S actuator
+.500" high + D1 bushing .250" high, unthreaded + C PC thru-hole
+termination + B gold contact material + E epoxy seal (C&K E
+series datasheet, Build-A-Switch p. F-17; switch-function table
+p. F-18; bushing p. F-19). From the same datasheet (catalogue
+extract, no revision stated): B contact material — copper alloy
+with gold plate over nickel — rating 0.4 VA maximum at 20 V
 AC or DC; electrical life for E1XX/E2XX models 40,000 make-and-break
 cycles at full load. For this module the electrical ratings are
 almost irrelevant: the toggle switches 0.50 mA at 5 V into a
@@ -1290,7 +1308,13 @@ DERIVED, from the ±0.50% tolerance alone:
   per second — visible on a stopwatch within a minute.
 
 Worst-case stack, Z-variant (0.50% + 0.30% + 0.20% = 1.0%):
-**6 seconds per 10 minutes**, 864 seconds per day. For scale, a
+**6 seconds per 10 minutes**, 864 seconds per day. Worst-case
+stack, C-variant (0.50% + 0.15% + 0.10% = 0.75%):
+**4.5 seconds per 10 minutes**, 648 seconds per day. The Nano
+BOM lists the part without a C/Z suffix and the schematic prints
+no part number, so which stack applies to a given board is a
+read-the-markings check; the book's worst case is the Z stack,
+6 s. For scale, a
 crystal at ±10 ppm would drift 6 ms per 10 minutes — roughly 500
 times better — which is why any claim in this chapter about "set the
 frequency and trust it" has to carry the resonator number with it,
@@ -1326,12 +1350,13 @@ quoted for it here.
 > Uno R3 board. The ±0.50% tolerance, which drives the headline
 > 3 s per 10 minutes, is the same for both variants.
 >
-> **UNVERIFIED — Nano resonator.** The Nano's resonator was not
-> verified directly from Arduino's own Nano schematic PDF (it rests
-> on a forum analysis of the Rev 3.2 schematic). Resolution: read
-> Arduino's Nano schematic. Until then, the Nano accuracy claim
-> rests on the same Murata part family as the Uno, not on a direct
-> schematic read.
+> **Nano resonator — settled 2026-12-05 (was MOD-U8).** Arduino's
+> Nano Rev. 3.2 schematic (30 Dec 2014) shows Y1, 16 MHz, as a
+> three-terminal device with its centre terminal grounded and no
+> load capacitors — a ceramic resonator, not a crystal. The part
+> is the Murata CSTCE16M0V53 family (Nano 3.1 BOM). See the
+> settled MOD-U8 paragraph at the end of Build 4 for the
+> variant-dependent worst case (C: 4.5 s, Z: 6 s per 10 minutes).
 >
 > **UNVERIFIED — Timer0 overflow interrupt duration.** The
 > duration of the Timer0 overflow interrupt behind `millis()` —
@@ -1498,7 +1523,8 @@ The duration error is the same resonator error as the frequency
 error (§5.3), because both come from the same 16 MHz source. DERIVED:
 
 - ±0.50% tolerance → **3 seconds per 10 minutes**; worst-case stack
-  1.0% → **6 seconds per 10 minutes**.
+  1.0% → **6 seconds per 10 minutes** (Z variant; the C variant
+  stacks to 0.75%, 4.5 s — see §5.3).
 - The *number of pulses* delivered in N minutes is accurate to the
   same ±0.5%–1.0%: at 1 kHz for 10 minutes, 600,000 pulses ± 3,000
   (tolerance alone).
@@ -1506,14 +1532,15 @@ error (§5.3), because both come from the same 16 MHz source. DERIVED:
 Whether the Nano module can run the Chapter 8 ten-minute comparison
 (555 against crystal) is therefore not promised here: its 3 s per
 10 minutes has to be compared against the 555's own 10-minute drift
-first. See the UNVERIFIED note below.
+first. See the settled note below.
 
-> **UNVERIFIED — the ten-minute comparison.** Whether the Nano
-> module can resolve the ten-minute 555-vs-crystal comparison is
-> not established in this section. Resolution: pull the 555 drift
-> numbers from the Chapter 8 555 research and compare them against
-> the module's 3 s per 10 minutes before this chapter claims the
-> Nano module can (or cannot) run that experiment.
+> **The ten-minute comparison — settled 2026-12-05 (was MOD-U8).**
+> The module cannot judge a trimmed 555 against a crystal: the
+> Nano's own error over 10 minutes is ±3 s from tolerance alone
+> (worst case 4.5 s for the C-variant resonator, 6 s for the Z
+> variant) against the trimmed 555's 2.3–3.8 s. The 10-minute run
+> stays a frequency check of the module itself; see the settled
+> MOD-U8 paragraph at the end of Build 4.
 
 ### 8. Single-step: one pulse is not one second
 
@@ -1720,40 +1747,54 @@ Murata CSTCE16M0V53-R0, tolerance ±0.50% maximum. DERIVED:
 0.005 × 86,400 = **432 s/day**; over the 10-minute comparison
 run, ±0.5% × 600 s = **3 s**, and the worst-case stack
 (tolerance + temperature + ageing) reaches 1.0%, or **6 s per
-10 minutes**. Your "4096 Hz" can genuinely be 4075–4117 Hz and
+10 minutes** (Z variant; 0.75%, 4.5 s for the C variant — see
+§5.3). Your "4096 Hz" can genuinely be 4075–4117 Hz and
 still be inside its specification — the 60-tick check will
 show it, and that is the check doing its job, not the module
 failing. See MOD-U8 for what this means for the 10-minute
 comparison.
 
-> **UNVERIFIED — MOD-U5 (backpack board details and the
-> provisional I²C pins).** Whether a given cheap backpack
-> actually fits pull-up resistors on SDA/SCL, and of what value,
-> plus its contrast trimpot value and backlight transistor type,
-> were not verified — they vary by backpack batch (display
-> track §10). The A4/A5 assignment for SDA/SCL was not verified
-> against the Nano schematic in this research. Resolution:
-> inspect the actual backpack board (or its seller's schematic,
-> if one exists) and read the Nano pinout at drafting time; do
-> not print pull-up values for "the" backpack.
+> **MOD-U5 (backpack board details) — half resolved 2026-12-06.**
+> The I²C pins are now verified against the Nano schematic:
+> Arduino's Nano Rev. 3.2 schematic shows header A4 wired to IC3
+> pin 27, PC4(ADC4/SDA), and A5 to pin 28, PC5(ADC5/SCL) — so
+> SDA = A4, SCL = A5 on the classic Nano, as this chapter prints.
+> What is still not verified — and cannot be, from any datasheet —
+> is a given cheap backpack's own board: whether it fits pull-up
+> resistors on SDA/SCL, and of what value, plus its contrast
+> trimpot value and backlight transistor type, which vary by
+> backpack batch (display track §10). That half stays open as an
+> inspect-your-board check: inspect the actual backpack board (or
+> its seller's schematic, if one exists); do not print pull-up
+> values for "the" backpack.
 >
-> **UNVERIFIED — MOD-U4 (whole-board Nano current).** Only the
-> ATmega328P chip row was read (5.2 mA typical / 9 mA maximum at
-> 8 MHz, 5 V, DS40002061B via search extract); no 16 MHz chip
-> row and no whole-board figure for the classic Nano were
-> established (bench track U10). The bench budget below is a
-> DERIVED ESTIMATE with an explicit allowance, not a measured
-> value. Resolution: direct read of DS40002061B §30 (electrical
-> characteristics) and a meter measurement in series with the
-> 5 V lead (10 A range first), per Build 1 step 2.
+> **MOD-U4 (whole-board Nano current) — resolved 2026-12-06, chip
+> half.** Direct read of Microchip DS40002061B §30.2.4, Table 30-5
+> (p. 325): the guaranteed current-consumption rows stop at 8 MHz
+> — Active 1 MHz/2 V 0.3 typ / 0.5 max mA, 4 MHz/3 V 1.7 / 2.5 mA,
+> 8 MHz/5 V 5.2 typ / 9.0 max mA. There is no 16 MHz row in the
+> table: no 16 MHz chip current is specified. The only 16 MHz
+> figure in the datasheet is the typical-characteristics graph,
+> Fig. 31-333 (§31.8.1, p. 502), read visually: the 5.0 V curve
+> sits at about 10 mA at 16 MHz (graph-read, ±~1 mA; §31 states
+> these figures are typical behaviour, not tested in
+> manufacturing — and the graph at 8 MHz reads ~6 mA against the
+> table's 5.2 mA typ, so treat any graph read as approximate). No
+> whole-board figure for the classic Nano is published by Arduino;
+> the board adds the FT232RL USB chip, the LM1117 regulator's
+> ground current, and the power LED on top of the chip. What
+> remains is a bench step: meter the assembled board in series
+> with the 5 V lead (10 A range first), per Build 1 step 2. The
+> budget below now uses the ~10 mA graph estimate for the chip.
 
 **Current budget (DERIVED ESTIMATES, arithmetic shown).** The
 logic bench draws about 10 mA running and under 20 mA even with
 every LED lit (8 BCD LEDs × 2.3 mA = 18.4 mA all-lit ceiling;
 worst real count 59 lights 4 LEDs = 9.2 mA). Adding the Nano:
-logic + LEDs ≈ 9.3 mA + ATmega328P chip 5.2 mA (8 MHz row) +
+logic + LEDs ≈ 9.3 mA + ATmega328P chip ~10 mA (16 MHz,
+Fig. 31-333 graph-read estimate, not a spec row — see MOD-U4) +
 board overhead allowance 15 mA (allowance, not a value) ≈
-**30 mA total — about 6% of the USB 2.0 ceiling of 500 mA**.
+**35 mA total — about 7% of the USB 2.0 ceiling of 500 mA**.
 The LCD logic adds 1.0–1.5 mA at 5 V (Winstar WH1602D spec,
 22 Aug 2006). The backlight is the swing item: 80–150 mA for
 the Winstar yellow-green variant against ≤15 mA for another
@@ -1780,7 +1821,7 @@ one job. No clock is connected to the bench yet in this build —
 prove the inputs on the display first, then connect the clock.
 
 **The encoder.** Bourns PEC11R-4215F-S0024 (Bourns PEC11R
-datasheet, REV. 09/19): 24 detents, 24 pulses per 360°, with
+datasheet, REV. 04/26): 24 detents, 24 pulses per 360°, with
 push-switch — one full quadrature cycle per click. Decoded from
 the ordering table: 4 = PC pin, horizontal/rear facing;
 2 = 24 detents; 15 = 15.0 mm shaft; F = metal flatted shaft;
@@ -1839,7 +1880,7 @@ One side to GND, the other to the Nano (PROVISIONAL D4) with
 a 10 kΩ pull-up to 5 V. Pressed reads LOW, released reads HIGH
 — the book's active-low convention everywhere. Do not use the
 encoder's built-in push-switch for STEP: it takes ~6 N to press
-(610 gf, Bourns PEC11R REV. 09/19 — DERIVED: 610 × 9.80665 mN
+(610 gf, Bourns PEC11R REV. 04/26 — DERIVED: 610 × 9.80665 mN
 ≈ 5.98 N), it is on the knob you are turning, and its life is
 20,000 actuations against the B3F's 1,000,000 — and STEP is the
 most-pressed input on the module. The push-switch is fitted
@@ -1867,9 +1908,9 @@ tick; do not wire a raw mechanical contact to an
 edge-triggered interrupt without debouncing.
 
 **RUN/STOP — a level, not an edge.** A maintained SPDT toggle,
-On-None-On (C&K E101 series, e.g. E101SD1CBE — series and
-function verified; full order-code breakdown not verified, see
-MOD-U7). Common to GND; one throw to the Nano (PROVISIONAL
+On-None-On (C&K E101 series, e.g. E101SD1CBE — decoded in §4.1:
+S actuator .500" high, D1 bushing .250" high unthreaded, C PC
+thru-hole termination, B gold contacts, E epoxy seal). Common to GND; one throw to the Nano (PROVISIONAL
 D5) with a 10 kΩ pull-up to 5 V; the other throw unconnected.
 The pin reads LOW in one position and HIGH in the other — and
 the pulled-up (open-throw, HIGH) position **must be STOP**, so
@@ -1889,15 +1930,18 @@ shows the set frequency; the bench is silent). While in RUN the
 encoder also still sets the frequency — the running clock
 changes speed live. Neither mode locks the encoder out.
 
-> **UNVERIFIED — MOD-U7 (encoder and toggle mounting).** The
-> PEC11R's breadboard fit (PC-pin pitch, panel-mount body on a
-> breadboard) was not established (inputs track U-6), and the
-> toggle is a panel-mount part whose mounting — panel, bracket,
-> or flying leads — is undecided (inputs track U-14). The C&K
-> E101SD1CBE order-code suffixes were not verified against the
-> C&K datasheet. Resolution: bench-test the PEC11R in a
-> breadboard and decide panel-mount versus breakout before any
-> layout is drawn; confirm the toggle suffixes at buy-list time.
+> **MOD-U7 (encoder and toggle mounting) — C&K half resolved
+> 2026-12-06.** The C&K E101SD1CBE order code is now decoded from
+> the C&K E series datasheet: E101 (SPDT On-None-On) + S actuator
+> .500" high + D1 bushing .250" high, unthreaded + C PC thru-hole
+> termination + B gold contact material + E epoxy seal
+> (Build-A-Switch p. F-17; switch-function table p. F-18; bushing
+> p. F-19). What is still open is the PEC11R's breadboard fit
+> (PC-pin pitch, panel-mount body on a breadboard — inputs track
+> U-6) and the toggle's mounting — panel, bracket, or flying
+> leads — which is undecided (inputs track U-14). Resolution:
+> bench-test the PEC11R in a breadboard and decide panel-mount
+> versus breakout before any layout is drawn.
 > The breadboard-friendly alternative for RUN/STOP is the C&K
 > SS-12D1305-G slide switch (1P2T, non-shorting), verified as a
 > part number — but note that a slide can be left halfway, which
@@ -2128,7 +2172,7 @@ stable as the shared timer, which is one resonator, so the two
 outputs drift together and their *relative* phase holds even as
 their absolute frequency wanders by ±0.5%.
 
-**Resonator and the 10-minute comparison — settled 2026-12-05 (was MOD-U8).** The named Nano's clock source is a ceramic resonator, not a crystal: Arduino's Nano Rev 3.2 schematic (30 Dec 2014) shows Y1, 16 MHz, as a three-terminal device with its centre terminal grounded, wired to XTAL1/XTAL2 with no load capacitors. The part is the Murata CSTCE16M0V53 family (Nano 3.1 BOM); its datasheet tolerance is ±0.50%, so the module's clock wanders ±3 s in 10 minutes — and stacking the temperature shift (±0.15%) and aging (±0.10%) takes the worst case to ±0.75%, or ±4.5 s. A trimmed film 555 carries a 0.38–0.63% error over the same run (2.3–3.8 s) — the same size as the Nano's own error — so the module cannot serve as the reference that judges a trimmed 555 against a crystal. It can show its own drift against a crystal (about 3 s in 10 minutes, visible as 3 counts). The schematic prints no part number for Y1, so the exact variant on a given board (C or Z suffix) is a read-the-markings check; the ±0.50% tolerance is the same for both, and the Z variant's looser ±0.3% temperature stability only widens the stack. The 10-minute run for the module therefore stays a frequency check of the module itself, not a verdict on the 555.
+**Resonator and the 10-minute comparison — settled 2026-12-05 (was MOD-U8).** The named Nano's clock source is a ceramic resonator, not a crystal: Arduino's Nano Rev 3.2 schematic (30 Dec 2014) shows Y1, 16 MHz, as a three-terminal device with its centre terminal grounded, wired to XTAL1/XTAL2 with no load capacitors. The part is the Murata CSTCE16M0V53 family (Nano 3.1 BOM); its datasheet tolerance is ±0.50%, so the module's clock wanders ±3 s in 10 minutes — and stacking the temperature shift and aging takes the worst case to ±0.75%, or ±4.5 s, for the C variant and ±1.0%, or ±6 s, for the Z variant. The Nano BOM lists the part without a C/Z suffix and the schematic prints no part number for Y1, so the variant on a given board is a read-the-markings check and the book's worst case is 6 s. (Correction, 2026-12-06: the 2026-12-05 version of this paragraph stated ±4.5 s as the worst case; that is the C-variant stack only. The Z variant stacks to ±1.0%, 6 s, and the earlier 6 s figures in §§5.3, 6 and 7 were the correct across-variant worst case.) A trimmed film 555 carries a 0.38–0.63% error over the same run (2.3–3.8 s) — the same size as the Nano's own error — so the module cannot serve as the reference that judges a trimmed 555 against a crystal. It can show its own drift against a crystal (about 3 s in 10 minutes, visible as 3 counts). The 10-minute run for the module therefore stays a frequency check of the module itself, not a verdict on the 555.
 
 ---
 
@@ -2260,13 +2304,15 @@ bench — none of them promises anything further.
 - TI, SN74HCT04, SCLS042D Rev. D (July 2003) — HCT TTL-compatible thresholds, the level-translation alternative.
 - Murata, CSTCE16M0V53-R0 ceramic resonator (updated 2 March 2025) — Uno resonator ±0.50% tolerance.
 - Murata, CSTCE16M0V53C-R0 ceramic resonator (updated 2 March 2025) — resonator tolerance and frequency/temperature behaviour, read via the clock-generation track.
+- Murata, CSTCE16M0V53Z-R0 ceramic resonator (updated 28 May 2024) — Z-variant tolerance and frequency/temperature behaviour; the Nano BOM lists the part without a C/Z suffix, so the worst-case stack in this chapter is the Z variant's.
+- Microchip, ATmega48A/PA/88A/PA/168A/PA/328/P, DS40002061B Rev. B (August 2020) — Table 30-5, §30.2.4 (no 16 MHz current row; 8 MHz/5 V 5.2 typ / 9.0 max mA) and Fig. 31-333, §31.8.1 (16 MHz typical current, graph-read).
 - Hitachi, HD44780U — HD44780 instruction set, timing, execution times; no revision date on the copy read.
 - Newhaven, NHD-0216K1Z, Rev. 6 (8 August 2016) — 16×2 LCD module supply current and backlight current (red and green variants).
 - Winstar, WH1602D specification (22 August 2006) — generic 1602 module dimensions and pinout, corroboration.
 - TI, PCF8574, SCPS068J Rev. J (March 2015) — PCF8574 I²C expander: address range 0x20–0x27, P7 backlight bit.
 - TI, PCF8574A, SCPS069D Rev. D (October 2005) — PCF8574A address range 0x38–0x3F.
 - NXP, PCA8574, Rev. 02 (14 May 2007) — PCA8574 address range 0x20–0x27, corroboration.
-- Bourns, PEC11R series, REV. 09/19 — encoder: ordering table, detent and pulse options, contact rating, bounce, filter circuit, dimensions.
+- Bourns, PEC11R series, REV. 04/26 — encoder: ordering table, detent and pulse options, contact rating, bounce, filter circuit, dimensions.
 - Bourns, PEC11 series, REV. 02/13 — predecessor part, used only to show what changed and to catch the trap of citing the old sheet.
 - Alps Alpine, EC11E catalogue pages (crawled 19 November 2026) — EC11E detents-per-pulse options and bounce, the encoder alternative.
 - Omron, B3F series, Cat. No. A070-E1-08 — STEP button: bounce 5 ms maximum, operating force, durability.
