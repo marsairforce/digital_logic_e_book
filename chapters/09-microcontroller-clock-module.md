@@ -739,16 +739,7 @@ recommended method where the chosen pins allow them; polling from a
 `delay()` in it is the trap: one slow display write is enough to lose
 an edge.
 
-> **UNVERIFIED — which channel leads clockwise.** The PEC11R
-> datasheet's Quadrature Output Table is a figure whose text
-> extraction did not render its clockwise/counter-clockwise rows as
-> readable text, so which channel (A or B) leads on clockwise
-> rotation could not be confirmed from this reading. Resolution:
-> read the table figure directly from the PEC11R PDF, or bench-test
-> it (turn clockwise, note which line falls first), before the
-> firmware's direction constant is written. Getting this backwards
-> inverts the knob — frequency goes down when you turn it up — which
-> is a one-line fix once noticed and a baffling fault until then.
+**Which channel leads clockwise — settled 2026-12-06.** On clockwise rotation, channel A leads channel B. Read left to right along the CW arrow in the Quadrature Output Table (Bourns PEC11R datasheet, REV. 09/19, figure read visually from the PDF), A's edge comes first: the state sequence is 00 → 10 → 11 → 01 → 00 clockwise, reversed counter-clockwise, so at A's rising edge B is still low. Wire A to D2 and B to D3, as printed in the provisional pin assignment; the direction constant in the firmware follows from this table, and the bench test in §2.5 — 20 clicks clockwise raises the displayed frequency — checks it. If the knob ever runs backwards on a substitute encoder, swap the two wires: that is the one-line fix.
 
 #### 2.5 Pull-ups and the filter
 
@@ -829,14 +820,7 @@ later feature, not a second STEP button.
 > affect this design, since STEP is a separate button (§3) and the
 > encoder push is unused.
 >
-> **UNVERIFIED — PEC11R A/B closed-circuit resistance.** The
-> electrical-characteristics table as extracted garbles the
-> encoder-contact closed-circuit resistance line, so no figure is
-> claimed for the A/B contacts here (the 100 mΩ figure is read
-> clearly only for the push-switch). Resolution: read the table
-> directly from the PEC11R PDF. It does not affect any design
-> decision in this section, since the pull-up current is set by the
-> 10 kΩ resistor, not by contact resistance.
+**PEC11R A/B closed-circuit resistance — settled 2026-12-06.** The datasheet specifies no closed-circuit resistance for the encoder (A/B) contacts: the Electrical Characteristics table has no such row — read visually from the REV. 09/19 copy. The 100 mΩ @ 5 VDC figure in the sheet is the push-switch's contact resistance (Switch Characteristics), not the encoder's, and it is not claimed for the A/B contacts here. No figure is needed: the pull-up current is set by the 10 kΩ resistor, not by contact resistance.
 >
 > **PEC11R revision currency — resolved 2026-12-06.** A newer
 > revision exists: REV. 04/26 (Mouser-hosted copy, footer K2540
@@ -1803,13 +1787,7 @@ specification (MOD-U6) and meter the total; even the hungriest
 combination stays under the 500 mA ceiling with margin, but
 only if you budget for the module you actually bought.
 
-> **UNVERIFIED — MOD-U6 (LCD backlight current).** There is no
-> single "1602 backlight current": 80–150 mA (Winstar WH1602D)
-> versus ≤15 mA (generic module spec), because the backlight LED
-> configuration differs by module. Resolution: read the figure
-> off the reader's own module specification, or measure it
-> (meter in series with the 5 V lead); do not print either
-> figure as universal.
+**LCD backlight current — settled 2026-12-06 (was MOD-U6).** There is no single "1602 backlight current": 80–150 mA (Winstar WH1602D yellow-green) versus ≤15 mA (generic module spec) — a 10× spread for parts sold under the same "1602" name, because the backlight LED configuration differs by module. Read the figure off your own module's specification, or meter it in series with the 5 V lead; do not print either figure as universal. Either way the whole module stays inside the 500 mA USB ceiling with margin — see the current budget above.
 
 ---
 
@@ -2257,8 +2235,7 @@ about 30 mA from USB (DERIVED ESTIMATE with an explicit
 allowance), the clock wire is short, the clock goes in last,
 and every input that is not driven is tied. What is still open
 is the firmware contract (MOD-U2), the
-provisional pin assignment (MOD-U5), the board-level current and
-backlight figures (MOD-U4, MOD-U6), and the mounting questions
+provisional pin assignment (MOD-U5), the board-level current figure (MOD-U4), and the mounting questions
 (MOD-U7) — each with its resolution path stated above.
 
 ## Extensions
@@ -2312,6 +2289,7 @@ bench — none of them promises anything further.
 - TI, PCF8574A, SCPS069D Rev. D (October 2005) — PCF8574A address range 0x38–0x3F.
 - NXP, PCA8574, Rev. 02 (14 May 2007) — PCA8574 address range 0x20–0x27, corroboration.
 - Bourns, PEC11R series, REV. 04/26 — encoder: ordering table, detent and pulse options, contact rating, bounce, filter circuit, dimensions.
+- Bourns, PEC11R series, REV. 09/19 — Quadrature Output Table figure and Electrical Characteristics table, read visually from the PDF; no encoder-contact resistance row (the 100 mΩ figure is the push-switch's).
 - Bourns, PEC11 series, REV. 02/13 — predecessor part, used only to show what changed and to catch the trap of citing the old sheet.
 - Alps Alpine, EC11E catalogue pages (crawled 19 November 2026) — EC11E detents-per-pulse options and bounce, the encoder alternative.
 - Omron, B3F series, Cat. No. A070-E1-08 — STEP button: bounce 5 ms maximum, operating force, durability.
