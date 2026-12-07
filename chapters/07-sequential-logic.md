@@ -371,6 +371,189 @@ In one view, the toggle table the chapter actually needs:
 | 74HC109 (JK) | rising | J = 1, K = 0 | J = 0, K = 1 | Preset, clear, active-LOW |
 | 74HC112 (JK) | falling | J = K = 1 | J = K = 0 | Preset, clear, active-LOW |
 
+### How to read a timing diagram
+
+Every datasheet in this book, and every microcontroller manual
+you will ever open, speaks in timing diagrams. The chapter has
+been using the words for a while — setup, hold, propagation
+delay — and the next section gives you the numbers. But the
+numbers are only half the language. A timing diagram is the
+other half, and nobody is born knowing how to read one. This
+section teaches it, using the same two parts the rest of the
+chapter uses: the 74HC74 flip-flop and the 74HC4040 divider.
+
+A timing diagram is a graph. Time runs left to right, and each
+horizontal line is one signal — one pin, or one named wire. A
+signal is either HIGH, drawn up, or LOW, drawn down; the diagram
+does not care about exact voltages, only about which side of
+halfway the signal is on. What the diagram shows is order:
+which edge happened first, which change followed which, and how
+long the gaps were. It does not show exact shape — a real edge
+is a ramp, not a vertical line — and it is almost never drawn to
+scale. The gaps are drawn wide enough to read, not wide enough
+to measure with a ruler.
+
+![Anatomy of a timing diagram: CLK, D and Q. The arrow from the
+clock's rising edge to Q's rising edge is the propagation delay;
+the X on D is a change whose value is not specified; the shaded
+band at the start of Q is unknown; the dashed line is the 50%
+level at which edges are timed.](../images/ch07-timing-anatomy.svg)
+
+That picture has five things to learn, and they are the whole
+vocabulary:
+
+- **Signals, named on the left.** CLK, D, Q — one line each.
+  The line is HIGH when it is up, LOW when it is down.
+- **Edges.** A rising edge is LOW going HIGH; a falling edge is
+  HIGH going LOW. A part reacts to one edge or the other —
+  never to both, and never to a level. The 74HC74 reacts to the
+  rising edge of its clock; the 4040 reacts to the falling edge
+  of its clock. The edge is the event; everything else is
+  waiting.
+- **Arrows mean cause.** An arrow drawn from one edge to another
+  says "this edge caused that change". The horizontal gap
+  between the two edges is the propagation delay, called t_PLH
+  when the output goes LOW to HIGH and t_PHL when it goes HIGH
+  to LOW. No arrow, no claimed cause: two signals changing at
+  the same time in a diagram are not necessarily related.
+- **The 50% line.** Datasheets time an edge at the halfway
+  voltage — the point where the signal crosses 50% of the
+  supply. TI marks 50% on the edges in its setup/hold,
+  pulse-width and propagation-delay figures (Figures 7-3, 7-4
+  and 7-5). Using one agreed level is what makes the numbers
+  comparable between parts; the 50% point is the convention,
+  and it is what the numbers in the tables assume.
+- **Shading and X's mean "not shown".** A shaded or hatched
+  stretch means the signal's value there is unknown, or not
+  relevant to what the diagram is saying. An X — two lines
+  crossing — is the same idea for a changing input: the signal
+  changes at that point, but the diagram does not say whether it
+  goes HIGH or LOW, because the point being made does not depend
+  on it. Do not read a value out of a shaded region or an X;
+  there is nothing to read.
+
+With that vocabulary, the flip-flop's timing is one picture.
+
+![A D flip-flop's setup and hold windows: D is HIGH and stable
+through the first rising clock edge, so Q goes HIGH after t_PLH;
+D changes mid-cycle, far from any edge, so the second rising
+edge captures LOW and Q falls after t_PHL. The shaded bands are
+the setup window (15 ns) and the hold window (3 ns), the
+Nexperia 74HC74-Q100 minimums at 4.5 V; the hold band is a fifth
+as wide as the setup band, as 3 ns is a fifth of 15 ns, but the
+widths of the bands against the clock period are not to scale.](../images/ch07-timing-dff.svg)
+
+Read it left to right. D is HIGH, and it has been HIGH for a
+while. The clock rises. A little later — the propagation delay,
+t_PLH — Q rises to match. Half a cycle later D changes to LOW,
+in the middle of the cycle, far from any clock edge. The clock
+rises again, and Q falls to match, after t_PHL this time, the
+HIGH-to-LOW delay. The shaded bands around the first clock edge
+are the point of the picture. The band before the edge is the
+setup time, t_su; the band after it is the hold time, t_h. D
+must be stable — not changing — through both bands. If D is
+stable, the flip-flop captures the value D held at the edge, and
+Q follows. If D changes inside either band, the flip-flop may
+capture the old value, the new value, or neither cleanly; that
+last case is metastability, covered in the note below.
+
+The windows in the drawing are the Nexperia 74HC74-Q100
+minimums at 4.5 V: 15 ns setup, 3 ns hold. TI's figures for the
+same part are 25 ns setup and 0 ns hold — the table in the next
+section lists them all, and the design rule there says which one
+to use. The Q delay in the drawing, t_PLH, is the clock-to-Q
+delay: typically 17 ns, 44 ns maximum, for the Nexperia part.
+And the honest scale note, again: the windows are drawn far
+wider than 15 ns. At the chapter's 1 Hz clock the whole diagram
+would be a second wide and the setup window would be fifteen
+billionths of it — invisible. Timing diagrams compress time
+shamelessly; the widths are for reading, not for measuring.
+
+The same vocabulary on the counter makes the price of ripple
+visible.
+
+![The 74HC4040 counting from 3 to 4 to 5: the clock falls, Q0
+follows 14 ns later, Q1 8 ns after that, Q2 8 ns after that, so
+the clock edge reaches Q2 30 ns after it happened. By Q11 it is
+14 + 11 × 8 ≈ 102 ns. The second clock edge moves only Q0.
+Delays are typical figures at 5 V, CL = 15 pF (Nexperia
+74HC4040 Rev. 8, Table 7); the flat stretches are shortened,
+not to scale.](../images/ch07-timing-ripple.svg)
+
+The counter is counting 3, and the clock's falling edge moves it
+to 4. Watch the staircase: the clock falls; 14 ns later Q0
+falls; 8 ns after that Q1 falls; 8 ns after that Q2 rises. The
+clock edge reaches Q2 30 ns after it happened — 14 + 8 + 8. By
+the eleventh stage it is 14 + 11 × 8, about 102 ns. The diagram
+makes the price of a ripple counter visible: the outputs do not
+change together, they cascade, each stage waiting for the one
+before it. On the way from 3 to 4 the counter briefly holds 2,
+then briefly 0, then 4 — values that are neither the old count
+nor the new one — and anything decoding the outputs can see
+them. At the chapter's 1 Hz the 30 ns staircase is utterly
+invisible: an LED cannot show it and a multimeter cannot measure
+it. It matters when the outputs drive other logic, which is why
+the synchronous counters later in this chapter clock every
+flip-flop from the same edge. Two smaller things to notice in the
+same picture: the second clock edge moves only Q0, from 4 to 5,
+because only the lowest bit toggles on every count; and the
+clock's rising edges do nothing at all, because the 4040 clocks
+on the falling edge only. Always check which edge a part uses —
+the diagram shows it, if you look.
+
+#### Reading a real datasheet figure
+
+Open TI's 74HC74 datasheet, SCLS094F Rev. F, section 7,
+"Parameter Measurement Information", on page 9. It has five
+figures, and they are all worth ten minutes of your time.
+
+Figure 7-3, "Voltage Waveforms Setup and Hold Times", is the
+flip-flop picture from above, drawn the way TI draws it. The
+Clock Input is a single rising edge, marked 50% at the crossing.
+The Data Input is drawn as an X at each transition — the data
+changes there, and the figure does not say to what, because the
+measurement does not depend on it. t_su is the gap from the
+data's 50% crossing to the clock's 50% crossing; t_h is the gap
+from the clock edge to the next data transition. That is all
+t_su and t_h are: two gaps on this picture, measured between 50%
+points. The numbers in §6.7 of the same datasheet are the
+guaranteed sizes of those gaps.
+
+Figure 7-5, "Voltage Waveforms Propagation Delays", shows the
+same idea for outputs. There are two output rows: one that
+follows the input (input rises, output rises after t_PLH; input
+falls, output falls after t_PHL) and one that inverts it (input
+rises, output falls after t_PHL; input falls, output rises after
+t_PLH). The note under the figure says the larger of t_PLH and
+t_PHL is used for t_pd, the single propagation-delay number. The
+dashed lines mean "stays at this level" — the figure shows one
+transition at a time, not a continuous waveform.
+
+Figure 7-2, "Voltage Waveforms Transition Times", is the reminder
+that real edges are ramps: the rise and fall times t_r and t_f
+are measured between the 10% and 90% levels, and t_t is the
+greater of the two. Figure 7-4, "Voltage Waveforms Pulse Width",
+measures a pulse's width t_w between its two 50% crossings. And
+Figure 7-1 is the load circuit the measurements are made into:
+C_L = 50 pF, including probe and jig capacitance — the delay
+numbers assume that load.
+
+Two notes at the top of the section deserve reading. First:
+"Phase relationships between waveforms were chosen arbitrarily."
+The diagrams show the relationships the measurement needs, not a
+real operating sequence — do not copy the phase relationships
+into a design. Second: the test conditions — pulses from a
+generator with PRR ≤ 1 MHz, Z_O = 50 Ω, transition time under
+6 ns. A datasheet timing figure is a measurement setup as much as
+a picture; the numbers belong to the setup.
+
+Once you can read Figure 7-3, you can read any timing diagram in
+any datasheet. They all use the same five pieces of vocabulary,
+and from here on this book will assume you can. Chapter 8's 555
+waveforms use the same language with an analogue signal added —
+the capacitor voltage is a curve rather than a step, but the
+edges and delays work the same way.
+
 ### Timing without tears
 
 Setup and hold time sound forbidding, and the datasheet tables
@@ -1848,6 +2031,10 @@ which it should be at each count.
 - Setup and hold are bench rules, not fine print: be stable before the
   edge, stay stable just after it, and when vendors disagree, use your
   chip's datasheet, else the worst number.
+- A timing diagram is read left to right: edges are the events, arrows
+  are causes, the 50% line is where edges are timed, and shading and
+  X's mean the value is not shown. Once you can read TI's Figure 7-3,
+  you can read any datasheet's timing figures.
 - Registers hold bytes; shift registers move them one wire at a time.
   The 595's latch is what makes a shifted display readable, and its
   package current limit is what decides how bright its LEDs may be.
