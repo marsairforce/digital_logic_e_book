@@ -118,8 +118,10 @@ anywhere in this list: the research prices are snapshots dated
   the encoder A/B channels, the STEP button, the step-size cycle
   button, and the RUN/STOP toggle (DESIGN VALUES). The inputs section uses external
   pull-ups for all five, not the microcontroller's internal
-  ones, whose values are UNVERIFIED from a datasheet in the
-  research; do not print a value for them.
+  ones, which are 20–50 kΩ with no typical value specified
+  (Microchip DS40002061B Rev. B, Table 30-1) — too weak against
+  noise on breadboard jumpers, which is why the external 10 kΩ
+  rule stands; do not print a typical value for them.
 - 2 x resistor 10 kΩ, 1/4 W and 2 x capacitor 10 nF: the Bourns
   suggested RC filter for the encoder channels, one resistor
   and one capacitor per channel (DESIGN VALUES). The inputs
@@ -460,15 +462,23 @@ Newhaven figures as
 the anchor and tells you to meter your own module's
 backlight current rather than printing a number for a
 module nobody has measured. Second, the Clear Display
-instruction's execution time did NOT survive text
-extraction cleanly in the research read (UNVERIFIED —
-Return Home's 1.52 ms is verified; Clear Display's
-commonly quoted 1.52 ms is not confirmed from this read).
-The firmware section must either confirm it from the
-HD44780U Table 6 by a visual read or wire R/W and poll
-the busy flag instead of relying on a delay. The library
-handles this for you; the flag is here so nobody prints
-the number first and checks later.
+instruction's execution time is not stated in the HD44780U's
+Table 6 at all — the cell is blank (Hitachi HD44780U,
+ADE-207-272(Z), Table 6, p. 24, read visually; Return Home's
+1.52 ms is verified from the same table). The commonly quoted
+1.52 ms for Clear Display therefore cannot be cited to that
+table. KS0066-based datasheets give 1.53 ms for both
+instructions at 270 kHz. The firmware section must therefore
+wire R/W and poll the busy flag, or allow 2 ms after a clear
+— a delay that covers both figures with margin. The library
+handles this for you.
+
+> **Clear Display execution time — resolved 2026-12-08.**
+> Hitachi's Table 6 leaves the Clear Display cell blank, so
+> the commonly quoted 1.52 ms cannot be cited to it;
+> KS0066-based datasheets give 1.53 ms for both instructions
+> at 270 kHz. The chapter now says: poll the busy flag, or
+> allow 2 ms after a clear.
 
 The backpack is what makes the LCD a two-pin display. It
 is a small PCB that solders to the LCD's 16-pin header and
@@ -539,10 +549,13 @@ nothing, or garbage, at the right address, with no error
 message. `hd44780` detects the mapping instead of assuming
 it, which is why this chapter uses it and why the older
 library is named here only so you know why it is not the
-one. The library's version, maintenance status, and exact
-behaviour were NOT pinned as a versioned fact in the
-research (UNVERIFIED — check the Library Manager entry at
-drafting time). The built-in `LiquidCrystal` library (for
+one. The library is `hd44780` 1.3.2, current as of 8 December
+2026: version 1.3.2 was released 15 November 2020 and no
+newer version exists. It is feature-complete but dormant —
+its last release and last commit were both 1.3.2 on
+15 November 2020, with no changes since — stable and widely
+used, but the book should not imply it is actively
+developed. The built-in `LiquidCrystal` library (for
 the parallel interface, six MCU pins, no backpack) is the
 fallback if the backpack route fails, and the firmware
 section says when to reach for it.
@@ -748,14 +761,19 @@ Bourns' own suggested value, and the arithmetic is DERIVED: a closed
 contact through 10 kΩ at 5 V passes 0.50 mA, which is 5% of the
 PEC11R's 10 mA contact rating — no rating concern. Do not rely on
 the ATmega328P's internal pull-up (`INPUT_PULLUP`): it is 20–50 kΩ
-(Microchip ATmega328P datasheet DS40002061B, Table 30-1, via search
-extracts — see the UNVERIFIED note below), which passes only
-0.10–0.25 mA at 5 V and is weak against noise on breadboard jumper
-wires. Enabling it in parallel with the external 10 kΩ is harmless
+(Microchip ATmega328P datasheet DS40002061B, Rev. B, §30.2,
+Table 30-1, p. 323, read directly — no typical value is
+specified), which passes only 100–250 µA at 5 V and is weak
+against noise on breadboard jumper wires. Enabling it in parallel
+with the external 10 kΩ is harmless
 (DERIVED: 10 kΩ in parallel with 50 kΩ is 8.33 kΩ; with 20 kΩ it is
 6.67 kΩ — a negligible change), but it must never be the only
 pull-up. The same 10 kΩ external pull-up rule applies to STEP, to the cycle button, and to
 RUN/STOP (§§3–4).
+
+> **Internal pull-up value — resolved 2026-12-08.** 20–50 kΩ,
+> no typical value (DS40002061B Rev. B, Table 30-1, p. 323,
+> read directly from the Microchip PDF); 100–250 µA at 5 V.
 
 One general rule belongs here, because a reader who substitutes an
 encoder will meet it: check the minimum current on your encoder's
@@ -1322,8 +1340,9 @@ is 7 × 62.5 ns = **437.5 ns** to the first interrupt-routine
 instruction, and 250 ns to return. A clock interrupt can also be
 delayed by an in-progress interrupt — principally the Timer0 overflow
 interrupt behind `millis()` — by that routine's remaining run time.
-That duration is UNVERIFIED (see below), so no jitter magnitude is
-quoted for it here.
+That duration is about 6 µs (see below), so an interrupt-counted
+feature can be delayed by up to ~6 µs when it loses the race with
+the `millis()` tick.
 
 > **UNVERIFIED — Uno resonator variant.** The Uno bill of materials
 > lists "CSTCE16M0V53-R0" without the C/Z suffix, so the exact
@@ -1341,13 +1360,19 @@ quoted for it here.
 > settled MOD-U8 paragraph at the end of Build 4 for the
 > variant-dependent worst case (C: 4.5 s, Z: 6 s per 10 minutes).
 >
-> **UNVERIFIED — Timer0 overflow interrupt duration.** The
-> duration of the Timer0 overflow interrupt behind `millis()` —
-> hence the jitter floor for interrupt-counted features on the AVR —
-> was not measured. Resolution: read the Arduino core source
-> (`wiring.c`) or measure on hardware. For the output pin itself
-> this does not matter when CTC/Fast PWM generates the waveform in
-> hardware; it matters only for the counting and stopping in §§6–7.
+> **Timer0 overflow interrupt duration — resolved 2026-12-08.**
+> The Timer0 overflow interrupt behind `millis()` costs about
+> 6 µs at 16 MHz — 98 clock cycles (6.1 µs) on the usual path,
+> 103 cycles (about 6.4 µs) on the roughly one-in-forty-two
+> overflows where the fractional-millisecond carry fires.
+> DERIVED: the Arduino AVR core source (ArduinoCore-avr,
+> `wiring.c`, `TIMER0_OVF_vect`) compiled with avr-gcc 7.3.0
+> (`-Os -mmcu=atmega328p -DF_CPU=16000000L`) and counted
+> instruction by instruction — a static count of the real code,
+> exact on the AVR, not a hardware measurement. For the output
+> pin itself this does not matter when CTC/Fast PWM generates
+> the waveform in hardware; it matters only for the counting
+> and stopping in §§6–7.
 
 #### 5.4 The 1-2-5 frequency steps
 
@@ -1484,7 +1509,7 @@ a DERIVED estimate, not a measured t_stop. One tempting fix does not
 work as a guarantee: stopping early by the expected overshoot
 (for example, aiming the interrupt at pulse X−4 when running at
 8 MHz) works only if t_stop is *stable*, which it is not when a
-competing interrupt (Timer0/`millis()`, duration UNVERIFIED — §5.3)
+competing interrupt (Timer0/`millis()`, about 6 µs — §5.3)
 can interpose. Present that anticipation trick as an experiment, not
 a guarantee.
 
