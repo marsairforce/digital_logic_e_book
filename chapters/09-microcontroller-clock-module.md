@@ -1341,8 +1341,13 @@ not a crystal number. The internal RC oscillator is far worse
 source for this module.
 
 Short-term (cycle-to-cycle) resonator jitter is not specified in the
-Murata datasheet — its magnitude is UNVERIFIED, and unmeasurable on
-a no-scope bench anyway. The 74HC load's own propagation delay
+Murata datasheet — the specification table lists only frequency
+tolerance, temperature shift, aging, resonant impedance, and load
+capacitance, and neither the C- nor the Z-variant datasheet specifies
+any short-term stability figure (Murata CSTCE16M0V53C-R0 /
+CSTCE16M0V53Z-R0, Arrow-hosted copies, read directly) — so there is
+no jitter number to print, and it is unmeasurable on a no-scope bench
+anyway. The 74HC load's own propagation delay
 (4040 CP→Q0 17 ns typical / 30 ns maximum at 4.5 V, Nexperia
 74HC4040-Q100 Rev. 2) is a *delay*, not jitter: every edge is delayed
 by the same amount, so the counter still sees a clean clock.
