@@ -832,11 +832,17 @@ an accidental step while turning), and its 20,000-actuation life is
 far shorter than the dedicated button's. It is a spare input for a
 later feature, not a second STEP button.
 
-> **UNVERIFIED — PEC11R push-switch bounce.** No bounce figure is
-> specified for the PEC11R's push-switch in the datasheet as read.
-> Resolution: ask Bourns, or bench-test the switch. It does not
-> affect this design, since STEP is a separate button (§3) and the
-> encoder push is unused.
+> **PEC11R push-switch bounce — resolved 2026-12-09.** No bounce
+> figure is specified for the PEC11R's push-switch: the Switch
+> Characteristics table in Bourns PEC11R REV. 04/26 (Mouser-hosted
+> copy, footer K2540 05/26R, read 2026-12-09) lists switch type,
+> power rating, travel, actuation force and contact resistance —
+> no bounce row. The 2.0 ms maximum contact bounce in the sheet
+> is the encoder contacts (Electrical Characteristics, at 15 RPM),
+> not the push-switch. It does not affect this design, since STEP
+> is a separate button (§3) and the encoder push is unused; if a
+> later feature uses the push, debounce it like a tactile switch
+> (B3F 5 ms maximum, §3).
 >
 **PEC11R A/B closed-circuit resistance — settled 2026-12-06.** The datasheet specifies no closed-circuit resistance for the encoder (A/B) contacts: the Electrical Characteristics table has no such row — read visually from the REV. 09/19 copy. The 100 mΩ @ 5 VDC figure in the sheet is the push-switch's contact resistance (Switch Characteristics), not the encoder's, and it is not claimed for the A/B contacts here. No figure is needed: the pull-up current is set by the 10 kΩ resistor, not by contact resistance.
 >
@@ -981,18 +987,24 @@ wiring is intermittent. This counting test is the same shape as the
 Chapter 7 20-press test for the hardware debouncer, deliberately:
 you already know it.
 
-> **UNVERIFIED — B3F pull-up position.** With a 10 kΩ pull-up at
-> 5 V the closed-contact current is 0.50 mA, which is below the
-> bottom of the B3F-1000's 1–50 mA rated envelope — though far above
-> Omron's separate 10 µA at 1 VDC minimum applicable load, given as
-> a reference value. A 4.7 kΩ pull-up puts 5 V operation inside the
-> envelope (DERIVED: 5 V ÷ 4.7 kΩ = 1.06 mA). This is a
-> footnote-level point, not a reason to change the 10 kΩ standard —
-> tactile switches at logic currents are universally run this way —
-> but the book must not claim 10 kΩ is inside Omron's rated envelope
-> for the B3F-1000. Resolution: read Omron's application guidance on
-> low-current switching of the B3F, or accept the reference minimum
-> as operative and note the envelope position in a footnote.
+> **B3F pull-up position — resolved 2026-12-09.** With a 10 kΩ
+> pull-up at 5 V the closed-contact current is 0.50 mA, below the
+> bottom of the B3F-1000's 1–50 mA rated envelope but far above
+> Omron's separate 10 µA at 1 VDC minimum applicable load, given
+> as a reference value. Omron defines the minimum applicable load
+> as a reference value — the malfunction reference level at 60%
+> reliability (λ60, JIS C5003) — not a guaranteed operating point,
+> and its precautions say the switch must be practically tested
+> under the actual load conditions before use (Omron, Precautions
+> for Correct Use of Safety Switches, "Using Switches for
+> Microloads"). The book therefore does not claim 10 kΩ is inside
+> the rated envelope. It keeps the 10 kΩ standard — tactile
+> switches at logic currents are universally run this way, and the
+> 20 ms stability window absorbs contact behaviour — and a reader
+> who wants a guaranteed envelope can use a 4.7 kΩ pull-up
+> (DERIVED: 5 V ÷ 4.7 kΩ = 1.06 mA, inside the envelope) or the
+> gold-plated B3F-G, rated from 100 µA — Omron's own guidance is
+> that gold-plated contacts are the choice for minute loads.
 
 ### 4. The RUN/STOP toggle
 
@@ -1086,8 +1098,8 @@ negotiable. The book must never describe the toggle as "on" or
 #### 4.3 Bounce, and the halfway problem
 
 No bounce time is specified for the C&K E/T toggle series or the
-C&K/NKK SS slide series in the extracts read for this chapter
-(see the UNVERIFIED note below). Ganssle's study included toggle
+C&K/NKK SS slide series in the datasheets read for this chapter
+(see the note below). Ganssle's study included toggle
 and slide switches among its 18, so design for the same range as
 the push-button: 1–6 ms typical, with the same 20 ms stability
 window (§4.4). Because the toggle is a level input read continuously,
@@ -1148,10 +1160,14 @@ an arbitrary choice.
   without touching the toggle, because the toggle's position is the
   only other indicator and it can be misread.
 
-> **UNVERIFIED — toggle and slide bounce.** No bounce time is
-> specified for the C&K E/T toggle series or the C&K/NKK SS slide
-> series in the extracts read. Resolution: ask the manufacturer, or
-> bench-test; until then use Ganssle's 20 ms window (§4.3), which
+> **Toggle and slide bounce — resolved 2026-12-09.** No bounce
+> time is specified for the C&K E/T toggle series or the C&K/NKK
+> SS slide series: the C&K E series and T series specification
+> tables list contact rating, electrical life, contact resistance,
+> insulation, dielectric strength, temperature and solderability —
+> no bounce row — and the C&K SS series and NKK SS series
+> specification tables likewise list no bounce figure. Until a
+> figure is measured, use Ganssle's 20 ms window (§4.3), which
 > covers the measured range for toggles and slides in his study.
 >
 > **C&K E101 order code — resolved 2026-12-06.**
@@ -2318,8 +2334,11 @@ bench — none of them promises anything further.
 - Bourns, PEC11 series, REV. 02/13 — predecessor part, used only to show what changed and to catch the trap of citing the old sheet.
 - Alps Alpine, EC11E catalogue pages (crawled 19 November 2026) — EC11E detents-per-pulse options and bounce, the encoder alternative.
 - Omron, B3F series, Cat. No. A070-E1-08 — STEP button: bounce 5 ms maximum, operating force, durability.
-- C&K, E series catalogue extract (no revision) — alternative push-button: bounce 5 ms maximum.
-- C&K, SS series catalogue extract (dated 3 January 2023) — RUN/STOP toggle: bounce 5 ms maximum.
+- Omron, Precautions for Correct Use of Safety Switches — "minimum applicable load" defined as the N-level reference value (λ60, JIS C5003); gold-plated contacts recommended for minute loads.
+- C&K, E series catalogue extract (no revision) — RUN/STOP toggle: contact rating, electrical life, contact resistance; no bounce time specified.
+- C&K, T series catalogue extract (no revision) — subminiature toggle sibling: contact rating, electrical life; no bounce time specified.
+- C&K, SS series catalogue extract (dated 3 January 2023) — RUN/STOP slide: contact rating, contact resistance, operating life, travel; no bounce time specified.
+- NKK, SS series datasheet (copy dated 23 February 2018) — RUN/STOP slide alternative: electrical capacity, contact resistance, life, contact timing; no bounce time specified.
 - Jack Ganssle, "A Guide to Debouncing", Rev. 4 (March 2014) — debounce theory and the 1 ms sampling rule.
 - Nexperia, 74HC4040, Rev. 8 (16 February 2024) — 4040 pin list, Q11 = ÷4096.
 - Nexperia, 74HC4040-Q100, Rev. 2 (8 June 2020) — 4040 clock pulse width, 16 ns at 25 °C, 20 ns over temperature.
