@@ -233,6 +233,13 @@ shift registers), new writing
   2026-10-24 from manufacturer outline drawings; power figures are
   order-of-magnitude bands tied to named parts, and anything unverified
   is marked as such rather than filled in.
+- **Appendix F — Getting started with an oscilloscope.** The optional
+  on-ramp: a two-channel USB scope (author's Hantek 6022BE +
+  OpenHantek6022 on Arch Linux as the worked example), grounding and
+  safety, probes, the five controls that matter, and first
+  measurements tied to the book's own builds. Drafted 2026-12-16 at
+  Travis's request; the Preface bench section now lists a scope as
+  nice-to-have with a pointer here, keeping the no-scope promise.
 
 ## Where the existing fragments land
 

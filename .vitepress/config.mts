@@ -111,6 +111,10 @@ export default defineConfig({
             text: 'E — Package reference',
             link: '/appendices/E-package-reference',
           },
+          {
+            text: 'F — Getting started with an oscilloscope',
+            link: '/appendices/F-oscilloscope',
+          },
         ],
       },
       {

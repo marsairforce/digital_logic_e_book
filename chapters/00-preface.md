@@ -102,13 +102,17 @@ those builds are built with.
 - **Magnifier.** A loupe or a head-mounted magnifier for reading the
   tiny markings on surface-mount parts and for checking solder joints.
   A phone camera works in a pinch.
+- **Oscilloscope.** Not needed — this book is designed so a meter is
+  enough, and where a measurement seems to need a scope, the chapter
+  shows a way to bring the answer down to where a meter can read it.
+  But a two-channel USB scope driven by software on your computer is
+  the accessible first scope, and it turns several chapters into
+  things you can watch: switch bounce, a Schmitt trigger snapping, a
+  counter dividing. [Appendix F](../appendices/F-oscilloscope.md) is
+  the on-ramp when you get one.
 
 **Not needed:**
 
-- **Oscilloscope.** This book is designed so a meter is enough. Where a
-  measurement seems to need a scope — the carry delay in Chapter 5, for
-  instance — the chapter shows a way to bring the answer down to where
-  a meter can read it.
 - **Hot-air rework station.** As above: a fine-tip iron covers
   everything this book asks you to solder.
 
