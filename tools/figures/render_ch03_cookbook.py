@@ -124,6 +124,36 @@ def draw_comp(ax, comp):
         ax.add_patch(Rectangle((x - 5.08, y - 3.81), 10.16, 7.62,
                                facecolor="white", edgecolor="black",
                                lw=LW, zorder=3))
+    elif kind == "OPAMP":
+        poly(ax, [(-3.81, 3.81), (-3.81, -3.81), (3.81, 0)], comp)
+        line(ax, [(-5.08, 2.54), (-3.81, 2.54)], comp)
+        line(ax, [(-5.08, -2.54), (-3.81, -2.54)], comp)
+        line(ax, [(3.81, 0), (6.35, 0)], comp)
+        ax.text(x - 2.8, y + 2.54, "−", fontsize=13, ha="center",
+                va="center", zorder=4)
+        ax.text(x - 2.8, y - 2.54, "+", fontsize=11, ha="center",
+                va="center", zorder=4)
+    elif kind == "INV":
+        poly(ax, [(-3.81, 2.54), (-3.81, -2.54), (3.81, 0)], comp)
+        line(ax, [(-5.08, 0), (-3.81, 0)], comp)
+        ax.add_patch(Circle((x + 4.445, y), 0.635, facecolor="white",
+                            edgecolor="black", lw=LW, zorder=3))
+        line(ax, [(x + 5.08, y), (x + 6.35, y)])
+    elif kind == "L":
+        pts = [(0, 2.54)]
+        for i in range(4):
+            cy = 1.905 - i * 1.27
+            for j in range(1, 13):
+                a = math.pi / 2 - j * math.pi / 12
+                pts.append((0.635 * math.cos(a), cy + 0.635 * math.sin(a)))
+        pts.append((0, -2.54))
+        line(ax, pts, comp)
+    elif kind == "XTAL":
+        line(ax, [(0, 2.54), (0, 0.635)], comp)
+        line(ax, [(-1.905, 0.635), (1.905, 0.635)], comp)
+        line(ax, [(-1.27, 0), (1.27, 0)], comp)
+        line(ax, [(-1.905, -0.635), (1.905, -0.635)], comp)
+        line(ax, [(0, -0.635), (0, -2.54)], comp)
     elif kind in ("IN", "OUT"):
         ax.add_patch(Circle((x, y), 1.27, facecolor="white",
                             edgecolor="black", lw=LW, zorder=3))
@@ -131,6 +161,29 @@ def draw_comp(ax, comp):
             line(ax, [(x + 1.27, y), (x + 3.81, y)])
         else:
             line(ax, [(x - 3.81, y), (x - 1.27, y)])
+    elif kind == "LM386":
+        # IC box 25.4 x 20.32, pin tips x +/-15.24,
+        # y offsets 7.62/2.54/-2.54/-7.62 (matches kigen ic_box_def).
+        ax.add_patch(Rectangle((x - 12.7, y - 10.16), 25.4, 20.32,
+                               facecolor="white", edgecolor="black",
+                               lw=LW, zorder=3))
+        left = [("1", "GAIN"), ("2", "−IN"), ("3", "+IN"), ("4", "GND")]
+        right = [("8", "GAIN"), ("7", "BYPASS"), ("6", "VS"),
+                 ("5", "OUT")]
+        for i, (num, name) in enumerate(left):
+            py = y + 7.62 - i * 5.08
+            line(ax, [(x - 15.24, py), (x - 12.7, py)])
+            ax.text(x - 12.0, py, f"{num} {name}", fontsize=8.5,
+                    ha="left", va="center", zorder=4)
+        for i, (num, name) in enumerate(right):
+            py = y + 7.62 - i * 5.08
+            line(ax, [(x + 12.7, py), (x + 15.24, py)])
+            ax.text(x + 12.0, py, f"{name} {num}", fontsize=8.5,
+                    ha="right", va="center", zorder=4)
+    elif kind == "VCC" and comp["angle"] == 180:
+        # Negative rail: arrow pointing down, pin tip above centre.
+        line(ax, [(x, y + 2.54), (x, y + 0.54)])
+        line(ax, [(x - 0.9, y + 1.34), (x, y + 0.54), (x + 0.9, y + 1.34)])
     elif kind == "VCC":
         line(ax, [(x, y - 2.54), (x, y - 0.54)])
         line(ax, [(x - 0.9, y - 1.34), (x, y - 0.54), (x + 0.9, y - 1.34)])

@@ -32,6 +32,14 @@ LIBS = {
     "ZENER": kigen.zener_def, "C": kigen.capacitor_def,
     "LOAD": kigen.load_def, "IN": kigen.in_port_def,
     "OUT": kigen.out_port_def, "VCC": kigen.vcc_def, "GND": kigen.gnd_def,
+    "OPAMP": kigen.opamp_def, "L": kigen.inductor_def,
+    "XTAL": kigen.crystal_def, "INV": kigen.inverter_def,
+    "LM386": lambda: kigen.ic_box_def(
+        "my:LM386", "U", "LM386 low-voltage audio power amplifier",
+        left=[("1", "GAIN", "passive"), ("2", "-IN", "input"),
+              ("3", "+IN", "input"), ("4", "GND", "power_in")],
+        right=[("8", "GAIN", "passive"), ("7", "BYPASS", "passive"),
+               ("6", "VS", "power_in"), ("5", "OUT", "output")]),
 }
 LIB_ID = {k: "my:" + k for k in LIBS}
 

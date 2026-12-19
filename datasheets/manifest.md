@@ -59,6 +59,16 @@ Verified 19 December 2026.
 | DN2530 | Microchip | N-Channel Depletion-Mode Vertical DMOS FET | DS20005451A, 2016 | microchip.com, document DS20005451A | microchip-dn2530.pdf | Ch. 3 Recipe 5 |
 | LND150 | Microchip | LND150/LND250 N-Channel Depletion-Mode DMOS FETs | DS20005454A, 2018 | microchip.com, document DS20005454A | microchip-lnd150.pdf | Ch. 3 Recipe 5 |
 
+## Chapter 4 — audio amplifiers
+
+Verified 19 December 2026.
+
+| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
+| --- | --- | --- | --- | --- | --- | --- |
+| LM386 | Texas Instruments | LM386 Low Voltage Audio Power Amplifier | SNAS545D, May 2004, rev. Aug 2023 | ti.com, document SNAS545D | ti-lm386.pdf | Ch. 4 bench build (N-3 grade, gain, power conditions) |
+| TL071 | Texas Instruments | TL07xx Low-Noise, FET-Input Operational Amplifiers | SLOS080W, rev. Jul 2025 | ti.com, document SLOS080W | ti-tl07xx.pdf | Ch. 4 author's-bench example (AC figures maker/package-dependent) |
+| BD139 / BD140 | STMicroelectronics | BD135–BD140 Complementary Low Voltage Transistor | Rev. 5, May 2008 | st.com, BD139 product page | st-bd139-bd140.pdf | Ch. 4 speaker output stage extension (onsemi BD140 discontinued — specify ST) |
+
 ## Chapter 6 — logic families (formerly Chapter 3)
 
 Verified 23–24 October 2026.

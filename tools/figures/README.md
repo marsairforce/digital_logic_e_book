@@ -58,6 +58,7 @@ content-free diff. Build only the panel you changed when you can
 | `render_ch02.py` + `build_ch02.py` | Chapter 2 RTL/CMOS NAND |
 | `render_ch02_schmitt.py` + `build_ch02_schmitt.py` | Chapter 2 Schmitt trigger |
 | `render_ch03_cookbook.py` + `build_ch03_cookbook.py` | Chapter 3 cookbook recipes |
+| `render_ch04_amp.py` + `build_ch04_amp.py` | Chapter 4 audio amplifiers |
 | `render_ch03.py` + `build_ch03.py` | Logic-family gates (now Chapter 6) |
 | `render_ch04.py` + `build_ch04.py` | 74-series figures (now Chapter 7) |
 | `render_ch05_adder.py` + `build_ch05_adder.py` | 4-bit adder (now Chapter 9) |
