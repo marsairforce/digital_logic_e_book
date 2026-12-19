@@ -440,6 +440,77 @@ def gnd_def():
     )
 
 
+def opamp_def():
+    # Triangle pointing right: inverting input top-left, non-inverting
+    # bottom-left, output right. Pin tips: - (-5.08, 2.54),
+    # + (-5.08, -2.54), OUT (6.35, 0). Power pins omitted (drawn
+    # separately or noted in text, as in many textbook figures).
+    graphics = [
+        polygon([(-3.81, 3.81), (-3.81, -3.81), (3.81, 0)]),
+        polyline([(-3.3, 2.54), (-2.3, 2.54)]),               # minus sign
+        polyline([(-3.3, -2.54), (-2.3, -2.54)]),             # plus sign
+        polyline([(-2.8, -3.04), (-2.8, -2.04)]),
+    ]
+    return LibSymbol(
+        "my:OPAMP", "U", "Operational amplifier",
+        graphics,
+        [Pin("2", "-", "input", -5.08, 2.54, 0),
+         Pin("3", "+", "input", -5.08, -2.54, 0),
+         Pin("6", "OUT", "output", 6.35, 0, 180, length=2.54)],
+    )
+
+
+def inductor_def():
+    # Vertical inductor: four semicircular bumps to the right.
+    import math as _m
+    pts = [(0, 2.54)]
+    for i in range(4):
+        cy = 1.905 - i * 1.27
+        for j in range(1, 7):
+            a = _m.pi / 2 - j * _m.pi / 6
+            pts.append((0.635 * _m.cos(a), cy + 0.635 * _m.sin(a)))
+    pts.append((0, -2.54))
+    return LibSymbol(
+        "my:L", "L", "Inductor",
+        [polyline(pts)],
+        [Pin("1", "1", "passive", 0, 2.54, 270),
+         Pin("2", "2", "passive", 0, -2.54, 90)],
+    )
+
+
+def crystal_def():
+    # Vertical crystal: two plates with a bar between (the quartz slab).
+    graphics = [
+        polyline([(-1.905, 0.635), (1.905, 0.635)]),
+        polyline([(-1.27, 0.0), (1.27, 0.0)]),
+        polyline([(-1.905, -0.635), (1.905, -0.635)]),
+    ]
+    return LibSymbol(
+        "my:XTAL", "Y", "Crystal",
+        graphics,
+        [Pin("1", "1", "passive", 0, 2.54, 270),
+         Pin("2", "2", "passive", 0, -2.54, 90)],
+    )
+
+
+def inverter_def():
+    # Logic inverter: triangle + output bubble. Pin tips:
+    # IN (-5.08, 0), OUT (6.35, 0).
+    import math as _m
+    circle = [(4.445 + 0.635 * _m.cos(a), 0.635 * _m.sin(a))
+              for a in [i * _m.pi / 6 for i in range(13)]]
+    graphics = [
+        polygon([(-3.81, 2.54), (-3.81, -2.54), (3.81, 0)]),
+        polyline(circle),
+    ]
+    return LibSymbol(
+        "my:INV", "U", "Logic inverter",
+        graphics,
+        [Pin("1", "IN", "input", -5.08, 0, 0),
+         Pin("2", "OUT", "output", 6.35, 0, 180, length=1.27)],
+    )
+
+
 # ------------------------------------------------------------- schematic
 
 class Placed:
