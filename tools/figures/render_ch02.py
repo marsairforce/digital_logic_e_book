@@ -18,8 +18,9 @@ def pmos(ax, x, y):
     line(ax, [x + 0.635, x + 0.635], [y - 2.54, y + 2.54])
     line(ax, [x + 0.635, x + 1.905], [y + 1.905, y + 3.81])
     line(ax, [x + 0.635, x + 1.905], [y - 1.905, y - 3.81])
-    ax.add_patch(Polygon([[x + 0.85, y + 2.22], [x + 1.294, y + 3.609],
-                          [x + 1.961, y + 3.164]], closed=True,
+    # body arrow OUT, away from channel (NMOS in, PMOS out)
+    ax.add_patch(Polygon([[x + 1.25, y + 2.82], [x + 0.617, y + 2.272],
+                          [x + 0.983, y + 2.028]], closed=True,
                          facecolor="black", zorder=4))
     ax.text(x - 4.6, y + 3.4, "G", fontsize=9, ha="center")
     ax.text(x + 3.6, y + 4.3, "S", fontsize=9, ha="center")

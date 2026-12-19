@@ -182,8 +182,9 @@ def pmos_def():
         polyline([(0.635, -2.54), (0.635, 2.54)]),            # channel bar
         polyline([(0.635, 1.905), (1.905, 3.81)]),            # source (top)
         polyline([(0.635, -1.905), (1.905, -3.81)]),          # drain (bottom)
-        polygon([(0.85, 2.22), (1.294, 3.609), (1.961, 3.164)],
-                fill="outline"),  # source arrow toward channel, on lead axis
+        polygon([(1.25, 2.82), (0.617, 2.272), (0.983, 2.028)],
+                fill="outline"),  # body arrow OUT, away from channel
+        # (body-arrow convention: NMOS in, PMOS out — see Chapter 1)
     ]
     return LibSymbol(
         "my:PMOS", "Q", "P-channel MOSFET",
