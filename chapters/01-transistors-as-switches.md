@@ -489,7 +489,10 @@ reverse-biased and invisible — but "off" never means "blocks both
 ways," and two later circuits are built on exactly this diode: the
 reverse-polarity guard in Chapter 3, Recipe 6, and the BSS138 level
 shifter in Chapter 7. When a MOSFET behaves as if a diode were wired
-across it, that is because one is.
+across it, that is because one is. For the wider symbol zoo — every
+diode, transistor and gate variant on a few pages — see SparkFun's
+[How to Read a Schematic](https://learn.sparkfun.com/tutorials/how-to-read-a-schematic/schematic-symbols-part-2),
+also listed in Appendix D.
 
 A MOSFET is **voltage-controlled**. Voltage on the gate creates an
 electric field through that oxide, and the field opens or closes a

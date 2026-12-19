@@ -15,6 +15,14 @@ are usually fine, and often much cheaper second-hand.
   build first. A complete first course in 128 hand-drawn pages,
   ending with 100 circuits to build.
 
+## Online resources
+
+- SparkFun, *How to Read a Schematic* — a friendly symbol-by-symbol
+  tour (diodes, transistors, logic gates, ICs and the miscellany)
+  for the reader who wants the whole symbol zoo on a few pages,
+  including the fuller MOSFET symbol forms Chapter 1 introduces.
+  <https://learn.sparkfun.com/tutorials/how-to-read-a-schematic/schematic-symbols-part-2>
+
 ## The standard texts
 
 - Paul Horowitz and Winfield Hill, *The Art of Electronics*,
