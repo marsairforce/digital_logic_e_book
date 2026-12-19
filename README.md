@@ -1,5 +1,7 @@
 # A Book to Learn Digital Logic and Electronics
 
+📖 **Read it online:** <https://marsairforce.github.io/digital_logic_e_book/>
+
 A practical handbook of digital logic, written from the bench up: starting
 with the transistor as a switch, putting transistors to work in practical
 circuits, amplifiers and oscillators, building logic gates from real
@@ -11,12 +13,10 @@ The approach is plain language and hands-on, in the spirit of Forrest Mims'
 it up: every rating is checked against a manufacturer datasheet, and every
 chapter ends with its sources.
 
-> Status: early draft. The chapter skeletons and the writing plan exist;
-> the chapter text is being built up from the notes. See
-> [BOOK_OUTLINE.md](BOOK_OUTLINE.md) for the full plan, and `notes/` for
-> the raw material the chapters are drawn from. Publishing target: a
-> VitePress site on GitHub Pages, built by GitHub Actions on merge —
-> see the Publishing section of the outline.
+> Status: twelve chapters and six appendices drafted and published;
+> the microcontroller clock module chapter is still provisional. See
+> [BOOK_OUTLINE.md](BOOK_OUTLINE.md) for the full plan. The VitePress
+> site on GitHub Pages is built by GitHub Actions on merge to main.
 
 ## Contents
 
