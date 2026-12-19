@@ -12,7 +12,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon
 from render_ch01 import (line, zigzag_v, zigzag_h, gnd, vcc, led, npn,
-                          nmos, label, LW)
+                          label, LW)
+from render_ch02 import mosfet_circled
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
 
@@ -339,8 +340,15 @@ def nmos_not():
     line(ax, [51.905, 65.81], [32, 32])
 
     vcc_lbl(ax, 51.905, 46.46, "VDD (+3.3 V)")
-    nmos(ax, 50, 40); label(ax, 54.6, 40, "Q1", "BSS126", dx=0, dy=0.4)
-    nmos(ax, 50, 20); label(ax, 54.6, 20, "Q2", "NTS4409N", dx=0, dy=0.4)
+    # Circled fuller symbols, as in the Chapter 2 CMOS diagram:
+    # Q1's solid channel bar says depletion-mode, Q2's segmented
+    # channel says enhancement-mode. Body diode omitted, matching
+    # the CMOS figure. The KiCad source keeps the simplified
+    # uncircled symbols (no circles in schematics).
+    mosfet_circled(ax, 50, 40, depletion=True)
+    label(ax, 56.2, 40, "Q1", "BSS126", dx=0, dy=0.4)
+    mosfet_circled(ax, 50, 20)
+    label(ax, 56.2, 20, "Q2", "NTS4409N", dx=0, dy=0.4)
     gnd(ax, 51.905, 12.54)
     dot(ax, 51.905, 32); dot(ax, 40, 32)
     port(ax, 22, 20, "IN"); line(ax, [23.27, 25.81], [20, 20])

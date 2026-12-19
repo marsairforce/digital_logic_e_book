@@ -12,7 +12,7 @@ from render_ch01 import line, zigzag_v, zigzag_h, gnd, vcc, led, npn, label, LW
 OUT = str(Path(__file__).resolve().parents[2] / "images")
 
 
-def mosfet_circled(ax, x, y, pmos=False):
+def mosfet_circled(ax, x, y, pmos=False, depletion=False):
     """Circled, segmented-channel MOSFET in the fuller Chapter 1
     symbol style (body diode omitted: these are integrated devices
     inside the 74HC00, drawn as a teaching diagram). Same external
@@ -20,7 +20,9 @@ def mosfet_circled(ax, x, y, pmos=False):
     (x - 3.81, y), drain/source column at x + 1.905 -- so the
     surrounding wiring is unchanged. NMOS: drain up, source down,
     body arrow IN toward the channel. PMOS: source up, drain down,
-    body arrow OUT away from it."""
+    body arrow OUT away from it. depletion=True draws a solid
+    channel bar (channel exists at zero gate voltage) instead of
+    the segmented enhancement-mode channel."""
     px = x + 1.905          # drain/source column
     gx = x - 1.0            # gate plate
     cx = x + 0.45           # segmented channel
@@ -30,8 +32,11 @@ def mosfet_circled(ax, x, y, pmos=False):
     ax.plot([gx, gx], [y - 2.5, y + 2.5], color="black",
             lw=LW + 0.7, solid_capstyle="round", zorder=3)
     line(ax, [x - 4.7, gx], [y, y])
-    # segmented channel: breaks say enhancement-mode
-    for y0, y1 in [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]:
+    # segmented channel: breaks say enhancement-mode; a solid bar
+    # says depletion-mode (channel already there at Vgs = 0)
+    segments = [(-2.55, 2.55)] if depletion else \
+        [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]
+    for y0, y1 in segments:
         ax.plot([cx, cx], [y + y0, y + y1], color="black",
                 lw=LW + 0.7, solid_capstyle="round", zorder=3)
     # channel stubs to the drain/source column

@@ -241,7 +241,11 @@ def ecl_nor():
 def nmos_not():
     """Depletion-load NMOS inverter: BSS126 load with gate tied to
     source over an NTS4409N switch, 3.3 V. The 1.0 k resistor from the
-    notes' diagrams is deliberately absent (it was shorted out)."""
+    notes' diagrams is deliberately absent (it was shorted out).
+    The rendered figure draws circled fuller symbols (solid channel
+    for the depletion load, segmented for the switch); this KiCad
+    source keeps the simplified uncircled symbols, per the book's
+    no-circles-in-schematics rule. Same circuit, same routing."""
     sch = Schematic()
     for d in (kigen.vcc_def(), kigen.gnd_def(), kigen.nmos_def(),
               kigen.dmos_def(), kigen.in_port_def()):
