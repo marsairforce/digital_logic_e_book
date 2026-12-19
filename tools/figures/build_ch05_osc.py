@@ -13,6 +13,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kigen
 from build_ch03_cookbook import C, W, build_panel
 
+# Rendered figures draw transistors in the circled symbol style
+# (Chapters 1-2 presentation); KiCad sources keep simplified
+# uncircled symbols. Same circuits and routing.
+
 OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 
 PANELS = []
@@ -48,7 +52,9 @@ PANELS.append(dict(
            W((72, 41.19), (72, 39)) + W((72, 39), (72, 37.81)) +
            W((26, 30.19), (26, 25.54)) + W((72, 30.19), (72, 25.54)) +
            W((14, 45.46), (14, 34)) + W((14, 34), (20.285, 34)) +
-           W((84, 45.46), (84, 34)) + W((66.285, 34), (84, 34)) +
+           # R4 joins Q2's base node via the C1 vertical at x=60,
+           # routing over the top instead of through Q2's symbol
+           W((84, 45.46), (84, 42)) + W((84, 42), (60, 42)) +
            # C1: Q1 collector -> Q2 base (upper route)
            W((26, 39), (38, 39)) + W((38, 39), (38, 46)) +
            W((38, 46), (46.46, 46)) + W((51.54, 46), (60, 46)) +
@@ -186,7 +192,7 @@ def lc_panel(figure, file, title, tank_comps, tank_wires, texts):
     base (24.285,30). Tank node (44,44), rail +5 V at y=58."""
     comps = [
         C("VCC", "#PWR01", "+5 V", 44, 62, ldx=2.2, ldy=1.2),
-        C("NPN", "Q1", "2N3904", 28.095, 30, ldx=-4.5, ldy=-6.8),
+        C("NPN", "Q1", "2N3904", 28.095, 30, ldx=-4.5, ldy=7.5),
         C("R", "R1", "47 kΩ", 16, 44, ldx=-3.2),
         C("R", "R2", "10 kΩ", 16, 22, ldx=-3.2),
         C("C", "Cb", "100 nF", 20, 20, ldx=3.2),
@@ -239,7 +245,7 @@ PANELS.append(lc_panel(
     W((54, 44), (54, 38.54)) + W((54, 33.46), (54, 28.54)) +
     W((44, 58), (62, 58)) + W((62, 58), (62, 53.54)) +
     W((62, 48.46), (62, 44)),
-    [(46, 34, "tap to emitter", "left")]))
+    [(46, 32, "tap to emitter", "left")]))
 
 # Clapp: Colpitts with C3 in series with L; frequency set mostly
 # by L and C3, tap ratio by C1/C2.
@@ -255,7 +261,7 @@ PANELS.append(lc_panel(
     W((44, 34.46), (44, 32.5)) + W((44, 32.5), (34, 32.5)) +
     W((34, 32.5), (34, 24)) + W((30, 24), (34, 24)) +
     W((44, 32.5), (44, 30.54)) + W((44, 25.46), (44, 21.54)),
-    [(52, 46, "C3 sets f", "left")]))
+    [(54, 46.5, "C3 sets f", "left")]))
 
 # Armstrong: tank L1/C1 at collector, tickler L2 coupled to L1
 # feeding the emitter.

@@ -468,8 +468,10 @@ the source lead with the opposite sense (NMOS out, PMOS in). It is the
 same device either way, so check which convention a datasheet is using
 before reading the polarity off the arrow alone. This is the
 simplified three-terminal symbol that discrete datasheets use, and
-the one this book's schematics keep — but it hides something. Here is
-the fuller symbol, with everything drawn in:
+the one this book's KiCad sources keep. The rendered figures draw
+the circled fuller form — segmented channel, body arrow, body diode
+omitted — for a consistent presentation throughout. But even that
+hides something. Here is the fuller symbol, with everything drawn in:
 
 ![MOSFET symbols — fuller form, body diode shown](../images/ch01-mosfet-body-diode.svg)
 

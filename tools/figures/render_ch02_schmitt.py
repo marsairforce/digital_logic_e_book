@@ -12,7 +12,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
-from render_ch01 import line, zigzag_v, zigzag_h, gnd, vcc, led, npn, label, LW
+from render_ch01 import (line, zigzag_v, zigzag_h, gnd, vcc, led, npn,
+                        npn_circled, label, LW)
 from render_ch03 import dot, save
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
@@ -23,21 +24,6 @@ def port(ax, x, y, name):
     ax.text(x, y + 3.3, name, fontsize=11, ha="center", fontweight="bold")
 
 
-def npn_no_b(ax, x, y):
-    """NPN without the B pin letter: Q2's base wire drops onto the pin
-    from above, right where the helper puts the B, so it would strike
-    through the letter. C and E letters are unaffected."""
-    from matplotlib.patches import Polygon
-    line(ax, [x, x], [y - 2.54, y + 2.54])                    # base bar
-    line(ax, [x - 3.81, x], [y, y])                           # base lead
-    line(ax, [x, x + 1.905], [y + 1.905, y + 3.81])           # collector
-    line(ax, [x, x + 1.905], [y - 1.905, y - 3.81])           # emitter
-    ax.add_patch(Polygon([[x + 1.905, y - 3.81], [x + 0.547, y - 3.046],
-                          [x + 1.141, y - 2.452]], closed=True,
-                         facecolor="black", zorder=4))
-    ax.text(x + 3.4, y + 4.3, "C", fontsize=9, ha="center")
-    ax.text(x + 3.4, y - 4.9, "E", fontsize=9, ha="center")
-
 
 def schmitt():
     fig, ax = plt.subplots(figsize=(9.6, 6.7))
@@ -47,8 +33,12 @@ def schmitt():
     line(ax, [41.905, 41.905], [41.46, 37.81])
     line(ax, [41.905, 49.46], [37.81, 37.81])
     line(ax, [54.54, 58], [37.81, 37.81])
-    line(ax, [58, 62.19], [37.81, 37.81])
-    line(ax, [62.19, 62.19], [37.81, 34])
+    # drop to Q2's base at x=59.5, clear of its circle (left edge
+    # 61.7), then straight in along the base lead; dropping at the
+    # base pin x=62.19 would vanish inside the circle
+    line(ax, [58, 59.5], [37.81, 37.81])
+    line(ax, [59.5, 59.5], [37.81, 34])
+    line(ax, [59.5, 62.19], [34, 34])
     # R2: Q2-base node -> GND
     line(ax, [58, 58], [37.81, 28.54])
     line(ax, [58, 58], [23.46, 16.54])
@@ -94,9 +84,9 @@ def schmitt():
     label(ax, 58, 26, "R2", "4.7 kΩ", dx=-11.5)
     gnd(ax, 58, 16.54)
 
-    npn(ax, 40, 34); label(ax, 44.6, 34, "Q1", "2N3904", dx=0, dy=0.4)
-    npn_no_b(ax, 66, 34)
-    label(ax, 70.6, 34, "Q2", "2N3904", dx=0, dy=-10)
+    npn_circled(ax, 40, 34); label(ax, 45.8, 34, "Q1", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 66, 34)
+    label(ax, 71.8, 34, "Q2", "2N3904", dx=0, dy=-12.5)
     zigzag_v(ax, 54.905, 4.54, -0.54)
     label(ax, 54.905, 2, "Re", "1.0 kΩ", dx=-11.5)
     gnd(ax, 54.905, -1.46)
@@ -111,7 +101,7 @@ def schmitt():
 
     port(ax, 84, 41.46, "Y")
 
-    npn(ax, 92.35, 24); label(ax, 96.95, 24, "Q3", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 92.35, 24); label(ax, 98.2, 24, "Q3", "2N3904", dx=0, dy=0.4)
     zigzag_h(ax, 24, 79.46, 84.54)
     label(ax, 82, 24, "Rb3", "10 kΩ", dx=-1.5, dy=3.4)
     zigzag_v(ax, 94.255, 36.54, 31.46)

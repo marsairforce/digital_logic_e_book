@@ -342,10 +342,12 @@ KiCad source:
 [ch03-nmos-not.kicad_sch](https://github.com/marsairforce/digital_logic_e_book/blob/main/schematics/ch03-nmos-not.kicad_sch)
 
 The gate-source tie on Q1 is the whole circuit: it is what makes
-the BSS126 a depletion load rather than a switch. This book's
-KiCad symbols draw depletion and enhancement MOSFETs with the same
-solid channel bar, so the part number and the tie carry the
-meaning here.
+the BSS126 a depletion load rather than a switch. The figure
+draws the difference in the channel bar — solid for Q1, whose
+channel exists at zero gate voltage, segmented for Q2, whose
+channel the gate must create. The KiCad source keeps the
+simplified symbols, where the part number and the tie carry the
+meaning.
 
 But a depletion load is **ratioed logic**. The output low voltage
 is set by the *ratio* of the load's strength to the switch's

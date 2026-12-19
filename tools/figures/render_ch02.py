@@ -7,12 +7,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon
-from render_ch01 import line, zigzag_v, zigzag_h, gnd, vcc, led, npn, label, LW
+from render_ch01 import (line, zigzag_v, zigzag_h, gnd, vcc, led, npn,
+                        npn_circled, label, LW)
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
 
 
-def mosfet_circled(ax, x, y, pmos=False):
+def mosfet_circled(ax, x, y, pmos=False, depletion=False):
     """Circled, segmented-channel MOSFET in the fuller Chapter 1
     symbol style (body diode omitted: these are integrated devices
     inside the 74HC00, drawn as a teaching diagram). Same external
@@ -20,7 +21,9 @@ def mosfet_circled(ax, x, y, pmos=False):
     (x - 3.81, y), drain/source column at x + 1.905 -- so the
     surrounding wiring is unchanged. NMOS: drain up, source down,
     body arrow IN toward the channel. PMOS: source up, drain down,
-    body arrow OUT away from it."""
+    body arrow OUT away from it. depletion=True draws a solid
+    channel bar (channel exists at zero gate voltage) instead of
+    the segmented enhancement-mode channel."""
     px = x + 1.905          # drain/source column
     gx = x - 1.0            # gate plate
     cx = x + 0.45           # segmented channel
@@ -30,8 +33,11 @@ def mosfet_circled(ax, x, y, pmos=False):
     ax.plot([gx, gx], [y - 2.5, y + 2.5], color="black",
             lw=LW + 0.7, solid_capstyle="round", zorder=3)
     line(ax, [x - 4.7, gx], [y, y])
-    # segmented channel: breaks say enhancement-mode
-    for y0, y1 in [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]:
+    # segmented channel: breaks say enhancement-mode; a solid bar
+    # says depletion-mode (channel already there at Vgs = 0)
+    segments = [(-2.55, 2.55)] if depletion else \
+        [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]
+    for y0, y1 in segments:
         ax.plot([cx, cx], [y + y0, y + y1], color="black",
                 lw=LW + 0.7, solid_capstyle="round", zorder=3)
     # channel stubs to the drain/source column
@@ -86,8 +92,8 @@ def rtl():
     vcc(ax, 61.905, 49.46)
     zigzag_v(ax, 61.905, 46.54, 41.46)
     label(ax, 61.905, 44, "R1", "4.7 kΩ", dx=-11.5)
-    npn(ax, 60, 34); label(ax, 64.6, 34, "Q1", "2N3904", dx=0, dy=0.4)
-    npn(ax, 60, 20); label(ax, 64.6, 20, "Q2", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 60, 34); label(ax, 65.8, 34, "Q1", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 60, 20); label(ax, 65.8, 20, "Q2", "2N3904", dx=0, dy=0.4)
     gnd(ax, 61.905, 12.54)
     ax.add_patch(Circle((61.905, 41.46), 0.42, facecolor="black", zorder=5))
     ax.text(66.5, 43.9, "Y (output)", fontsize=10, va="center", fontweight="bold")
@@ -130,9 +136,14 @@ def cmos():
     line(ax, [36, 36], [40, 24]); line(ax, [36, 50.19], [24, 24])
     # B wiring: to Q4 gate below, and over the top to Q2 gate so
     # the wire does not run through Q1's circle (crossings without
-    # a dot are not connections)
+    # a dot are not connections). The drop to Q2's gate is at
+    # x=57.5, clear of Q2's circle (left edge 59.7), then straight
+    # in along the gate lead; dropping at the gate pin x=60.19
+    # would vanish inside the circle and leave the gate stub
+    # dangling.
     line(ax, [23.81, 38], [26, 26]); line(ax, [38, 38], [26, 46.3])
-    line(ax, [38, 60.19], [46.3, 46.3]); line(ax, [60.19, 60.19], [46.3, 40])
+    line(ax, [38, 57.5], [46.3, 46.3]); line(ax, [57.5, 57.5], [46.3, 40])
+    line(ax, [57.5, 60.19], [40, 40])
     line(ax, [30, 30], [26, 10]); line(ax, [30, 50.19], [10, 10])
     for jx, jy in [(36, 40), (30, 26)]:     # A and B split points
         ax.add_patch(Circle((jx, jy), 0.42, facecolor="black", zorder=5))

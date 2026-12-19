@@ -31,7 +31,8 @@ def line(ax, pts, comp=None, **kw):
         pts = [(comp["x"] + rot(p, comp["angle"])[0],
                 comp["y"] + rot(p, comp["angle"])[1]) for p in pts]
     xs, ys = zip(*pts)
-    ax.plot(xs, ys, color="black", lw=LW, solid_capstyle="round",
+    kw.setdefault("lw", LW)
+    ax.plot(xs, ys, color="black", solid_capstyle="round",
             zorder=2, **kw)
 
 
@@ -95,7 +96,71 @@ def fet(ax, comp, pmos=False):
              comp, fill="black")
 
 
-def draw_comp(ax, comp):
+def _circle(ax, comp):
+    cx, cy = rot((0.25, 0), comp["angle"])
+    ax.add_patch(Circle((comp["x"] + cx, comp["y"] + cy), 4.55,
+                        facecolor="white", edgecolor="black", lw=LW,
+                        zorder=2))
+
+
+def bjt_circled(ax, comp, pnp=False):
+    """Circled BJT in the Chapter 1 symbol-figure style (see
+    npn_circled() in render_ch01.py): base lead left of the bar,
+    collector/emitter legs on the opposite side, emitter arrow
+    OUT for NPN, IN toward the base for PNP. Same external pin
+    coordinates as bjt(), so panel wiring is unchanged; the KiCad
+    sources keep the simplified symbol."""
+    _circle(ax, comp)
+    line(ax, [(0, -2.54), (0, 2.54)], comp, lw=LW + 0.7)   # base bar
+    line(ax, [(-4.7, 0), (0, 0)], comp)                    # base lead
+    line(ax, [(0, 1.905), (1.905, 3.81)], comp)            # top leg
+    line(ax, [(0, -1.905), (1.905, -3.81)], comp)          # bottom leg
+    # pin-column stubs out of the circle (its white face would
+    # otherwise occlude the load-chain wires inside it)
+    line(ax, [(1.905, 3.81), (1.905, 5.0)], comp)
+    line(ax, [(1.905, -5.0), (1.905, -3.81)], comp)
+    if pnp:   # emitter on top, arrow toward base
+        poly(ax, [(0.5, 2.405), (1.264, 3.763), (1.858, 3.169)], comp,
+             fill="black")
+    else:     # emitter at bottom, arrow away, tip at the pin
+        poly(ax, [(1.905, -3.81), (0.547, -3.046), (1.141, -2.452)],
+             comp, fill="black")
+
+
+def fet_circled(ax, comp, pmos=False, depletion=False):
+    """Circled MOSFET matching mosfet_circled() in render_ch02.py:
+    segmented channel (solid for depletion-mode), gate left,
+    drain/source column right, body arrow IN for NMOS, OUT for
+    PMOS, body diode omitted. Same external pin coordinates as
+    fet(); KiCad sources keep the simplified symbol."""
+    _circle(ax, comp)
+    gx, cx, px = -1.0, 0.45, 1.905   # gate plate, channel, D/S column
+    line(ax, [(gx, -2.5), (gx, 2.5)], comp, lw=LW + 0.7)   # gate plate
+    line(ax, [(-4.7, 0), (gx, 0)], comp)                   # gate lead
+    segments = [(-2.55, 2.55)] if depletion else \
+        [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]
+    for y0, y1 in segments:
+        line(ax, [(cx, y0), (cx, y1)], comp, lw=LW + 0.7)
+    line(ax, [(cx, 1.9), (px, 1.9)], comp)    # stub to top terminal
+    line(ax, [(cx, -1.9), (px, -1.9)], comp)  # stub to bottom terminal
+    # D/S terminals reaching out of the circle; the source side runs
+    # to the body line at y=0, the drain side stops at its stub
+    if pmos:                # source up, drain down
+        line(ax, [(px, 0), (px, 5.0)], comp)
+        line(ax, [(px, -5.0), (px, -1.9)], comp)
+    else:                   # drain up, source down
+        line(ax, [(px, 1.9), (px, 5.0)], comp)
+        line(ax, [(px, -5.0), (px, 0)], comp)
+    line(ax, [(cx, 0), (px, 0)], comp)        # body connection
+    if pmos:                # arrow OUT, away from the channel
+        tip, base = px - 0.1, cx + 0.55
+    else:                   # arrow IN, toward the channel
+        tip, base = cx + 0.3, px - 0.35
+    poly(ax, [(tip, 0), (base, 0.55), (base, -0.55)], comp,
+         fill="black")
+
+
+def draw_comp(ax, comp, circled=False):
     kind, x, y = comp["kind"], comp["x"], comp["y"]
     if kind == "R":
         zigzag(ax, comp)
@@ -106,13 +171,15 @@ def draw_comp(ax, comp):
     elif kind == "ZENER":
         diode_body(ax, comp, zener=True)
     elif kind == "NPN":
-        bjt(ax, comp)
+        bjt_circled(ax, comp) if circled else bjt(ax, comp)
     elif kind == "PNP":
-        bjt(ax, comp, pnp=True)
-    elif kind in ("NMOS", "DMOS"):
-        fet(ax, comp)
+        bjt_circled(ax, comp, pnp=True) if circled else bjt(ax, comp, pnp=True)
+    elif kind == "NMOS":
+        fet_circled(ax, comp) if circled else fet(ax, comp)
+    elif kind == "DMOS":
+        fet_circled(ax, comp, depletion=True) if circled else fet(ax, comp)
     elif kind == "PMOS":
-        fet(ax, comp, pmos=True)
+        fet_circled(ax, comp, pmos=True) if circled else fet(ax, comp, pmos=True)
     elif kind == "C":
         line(ax, [(0, 2.54), (0, 0.635)], comp)
         line(ax, [(-1.905, 0.635), (1.905, 0.635)], comp)
@@ -234,13 +301,13 @@ def draw_comp(ax, comp):
                 va="center")
 
 
-def draw_panel(ax, panel):
+def draw_panel(ax, panel, circled=False):
     ax.set_aspect("equal")
     ax.axis("off")
     for p1, p2 in panel["wires"]:
         line(ax, [p1, p2])
     for comp in panel["comps"]:
-        draw_comp(ax, comp)
+        draw_comp(ax, comp, circled=circled)
     for jx, jy in t_junctions(panel["wires"]):
         ax.add_patch(Circle((jx, jy), 0.42, facecolor="black", zorder=5))
     for tx, ty, s, ha in panel["texts"]:
@@ -268,7 +335,9 @@ def main():
         axes = axes[0]
         fig.patch.set_facecolor("white")
         for ax, panel in zip(axes, panels):
-            draw_panel(ax, panel)
+            # Cookbook figures use the circled transistor style
+            # (KiCad sources keep simplified symbols).
+            draw_panel(ax, panel, circled=True)
         fig.tight_layout()
         base = f"{OUT}/ch03-cookbook-{name}"
         fig.savefig(base + ".svg", bbox_inches="tight")

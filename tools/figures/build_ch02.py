@@ -6,6 +6,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kigen
 from kigen import Schematic
 
+# Rendered figures draw transistors in the circled symbol style
+# (Chapters 1-2 presentation); KiCad sources keep simplified
+# uncircled symbols. Same circuits and routing.
+
 OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 
 
@@ -88,8 +92,11 @@ def cmos_nand():
     sch.wire((23.81, 26.0), (30.0, 26.0))
     sch.wire((30.0, 26.0), (38.0, 26.0))
     sch.wire((38.0, 26.0), (38.0, 46.3))
-    sch.wire((38.0, 46.3), (60.19, 46.3))
-    sch.wire((60.19, 46.3), (60.19, 40.0))
+    sch.wire((38.0, 46.3), (57.5, 46.3))
+    # drop clear of the figure's circled Q2 symbol (left edge
+    # x=59.7), then straight in along the gate lead
+    sch.wire((57.5, 46.3), (57.5, 40.0))
+    sch.wire((57.5, 40.0), (60.19, 40.0))
     sch.wire((30.0, 26.0), (30.0, 10.0))
     sch.wire((30.0, 10.0), (50.19, 10.0))
     return sch

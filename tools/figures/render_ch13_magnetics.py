@@ -35,7 +35,7 @@ def schematics():
         height = panel["ylim"][1] - panel["ylim"][0]
         fig, ax = plt.subplots(figsize=(8.5, 8.5 * height / width))
         fig.patch.set_facecolor("white")
-        draw_panel(ax, panel)
+        draw_panel(ax, panel, circled=True)
         fig.tight_layout()
         save(fig, panel["figure"])
 
