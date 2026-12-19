@@ -180,8 +180,9 @@ startup and amplitude limiting, relaxation oscillators (two-transistor
 astable, Schmitt RC, 555 pointer, ring oscillator), RC sine oscillators
 (phase-shift, Wien bridge), LC topologies (Colpitts, Hartley, Clapp,
 Armstrong), crystal/Pierce oscillators coordinated with Chapter 11 so
-the circuit is taught once, VCOs and PLLs as systems. Skeleton in
-`chapters/05-oscillators.md`.
+the circuit is taught once, VCOs and PLLs as systems. Drafted
+2026-12-19 on branch `ch05-oscillators-draft`
+(`chapters/05-oscillators.md`).
 
 ### Chapter 6 — Logic families through history
 

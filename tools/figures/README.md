@@ -63,6 +63,7 @@ content-free diff. Build only the panel you changed when you can
 | `render_ch04.py` + `build_ch04.py` | 74-series figures (now Chapter 7) |
 | `render_ch05_adder.py` + `build_ch05_adder.py` | 4-bit adder (now Chapter 9) |
 | `render_ch05_alu.py` + `build_ch05_alu.py` | 7-chip ALU (now Chapter 9) |
+| `render_ch05_osc.py` + `build_ch05_osc.py` | Chapter 5 oscillators |
 | `render_ch07_bench.py` + `build_ch07_bench.py` | Seconds counter (now Chapter 10) |
 | `render_ch07_timing.py` | Timing diagrams (now Chapter 10) |
 | `render_ch08_555.py` + `build_ch08_555.py` | 555 astable (now Chapter 11) |
