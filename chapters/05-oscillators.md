@@ -4,7 +4,7 @@ Status: draft
 
 ## Purpose
 
-Chapter 4 ended with a warning: feedback with the wrong sign turns
+Chapter 4 carried a warning: feedback with the wrong sign turns
 an amplifier into an oscillator. This chapter walks through that
 door on purpose. An oscillator is an amplifier that copies its own
 output back to its input, in phase, with just enough gain to

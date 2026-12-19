@@ -159,7 +159,8 @@ drivers (NPN/PNP, enhancement NMOS/PMOS), relay/solenoid/motor drivers
 with flyback protection, followers and Darlington/Sziklai boosters,
 constant-current sources and sinks including depletion-mode devices,
 reverse-polarity protection and load switches, open-collector/open-drain
-interfacing. Skeleton in `chapters/03-transistor-circuits-cookbook.md`.
+interfacing. Drafted and merged 2026-12-19
+(`chapters/03-transistor-circuits-cookbook.md`).
 
 ### Chapter 4 — Audio amplifiers
 
@@ -178,8 +179,9 @@ startup and amplitude limiting, relaxation oscillators (two-transistor
 astable, Schmitt RC, 555 pointer, ring oscillator), RC sine oscillators
 (phase-shift, Wien bridge), LC topologies (Colpitts, Hartley, Clapp,
 Armstrong), crystal/Pierce oscillators coordinated with Chapter 11 so
-the circuit is taught once, VCOs and PLLs as systems. Skeleton in
-`chapters/05-oscillators.md`.
+the circuit is taught once, VCOs and PLLs as systems. Drafted
+2026-12-19 on branch `ch05-oscillators-draft`
+(`chapters/05-oscillators.md`).
 
 ### Chapter 6 — Logic families through history
 
