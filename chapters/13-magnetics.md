@@ -81,7 +81,11 @@ The KiCad sources for the schematics live in `schematics/`
 - Your usual 5 V supply, current-limited if it can be
 - An isolated low-voltage AC source: a 12 V AC wall transformer
   (a finished enclosed unit; you use only its low-voltage output
-  leads) or a function generator
+  leads) or a function generator. The wall transformer's label
+  must say its output is AC — a 12 V DC adapter is not a
+  substitute, however similar it looks. Measure its actual
+  output voltage before trusting the label: unregulated adapters
+  sit noticeably high with no load connected
 - A 470 µH radial inductor rated around an amp — the worked
   example uses Bourns' RLB0914-471KL (470 µH ±10 %, 560 mA rated
   current, 1.0 A saturation current, 1.3 Ω maximum DC resistance)
@@ -89,8 +93,14 @@ The KiCad sources for the schematics live in `schematics/`
   from its datasheet or label, turns ratio somewhere between 2:1
   and 20:1 — a small audio or low-voltage power type is ideal
 - A logic-level MOSFET (IRLZ44N from Chapter 3), a 1N4007 or
-  Schottky diode, resistors including 100 Ω and a low-value sense
-  resistor around 0.47 Ω, a 100 nF capacitor
+  Schottky diode, resistors including a 100 Ω load resistor
+  rated 2 W or better (it dissipates Vs²/100, which is 1.44 W
+  if the full 12 V ever appears across it — a standard ¼ W part
+  would cook) and a low-value sense resistor around 0.47 Ω,
+  also suitably rated: it dissipates about 0.47 W at 1 A and
+  would see about 1.9 W at Build 2's 2 A supply limit, so use a
+  2 W or better part there too, not a ¼ W one. Plus a 100 nF
+  capacitor
 - A multimeter that reads AC volts; an oscilloscope (Appendix F)
   turns two of the three bench builds from inference into
   watching
@@ -203,7 +213,9 @@ flux and adding its own aligned domains. Inductance grows with
 the *square* of turns, L = AL × N², where **AL** is the core's
 inductance factor, quoted by core makers in nanohenries per turn
 squared. A Ferroxcube EFD20 core in 3C95 ferrite, for example,
-has AL ≈ 1540 nH/turn²: 10 turns gives 154 µH, 17 turns about
+has AL ≈ 1540 nH/turn² (±25 % is a typical tolerance for an
+ungapped core like this, so treat the arithmetic as nominal):
+10 turns gives 154 µH, 17 turns about
 445 µH, 20 turns 616 µH. That square law is why transformer
 windings are counted so carefully, and why one extra turn is
 never a small change on a few-turn winding.
@@ -234,9 +246,15 @@ whatever is switching it — transistor, diode, fuse — meets
 currents nobody budgeted for. The figure below is that story
 twice: current against time under a constant 5 V, and inductance
 against current, for a 470 µH part whose saturation region sits
-around 1 A.
+around 1 A. It is an illustrative model, drawn from a smooth
+invented L(I) curve to show the shape of the behaviour — not a
+measurement, and not datasheet behaviour of the Bourns part
+named in this chapter. In particular, the model's knee is not
+tied to that part's Isat definition; where a real part's
+inductance has fallen by the stated percentage is a datasheet
+footnote, as the next section insists.
 
-![Inductor current ramp bending into saturation, and inductance falling with current](../images/ch13-magnetics-saturation-ramp.svg)
+![Inductor current ramp bending into saturation, and inductance falling with current (illustrative model)](../images/ch13-magnetics-saturation-ramp.svg)
 
 Core materials are chosen by where they sit in this picture:
 
@@ -244,7 +262,8 @@ Core materials are chosen by where they sit in this picture:
   saturates, no hysteresis loss, feeble inductance. Radio coils
   and any inductor that must stay linear at large current.
 - **Ferrite**: a ceramic of iron oxide with other metals, µr in
-  the thousands, but Bsat only around 0.3–0.5 T. Ferroxcube's
+  the thousands, but Bsat only a few hundred milliteslas,
+  around 0.3–0.55 T. Ferroxcube's
   3C95 power ferrite, for instance, saturates near 530 mT at
   25 °C and only about 410 mT at 100 °C — saturation falls as the
   core heats, so design for the hot number. Ferrite's saving
@@ -343,13 +362,16 @@ source delivers 1.2 V. Hang a 100 Ω load on the secondary: it
 draws 12 mA and dissipates 14.4 mW. From the primary, that load
 looks like 100 Ω × 10² = 10 kΩ, and the primary current is
 12 V / 10 kΩ = 1.2 mA — a tenth of the secondary current, as the
-gearbox promises. Run it backwards (1:10, still at bench
-voltage) and 12 V becomes 120 V AC on the secondary: *low
-voltage in does not guarantee low voltage out*, which is why the
-safety section insists on identified windings and known ratios
-before anything is energised. In this chapter we step down or
-stay near 1:1 on the bench, and leave step-up ratios to the
-recognition sections.
+gearbox promises. Now a purely hypothetical piece of
+arithmetic, labelled as such because it must not become a bench
+experiment: run that same transformer backwards (1:10) and
+12 V in would become 120 V AC on the secondary. Do not do this
+on the bench. The point of the numbers is the warning — *low
+voltage in does not guarantee low voltage out* — which is why
+the safety section insists on identified windings and known
+ratios before anything is energised. In this chapter we step
+down or stay near 1:1 on the bench, and leave step-up ratios to
+the recognition sections.
 
 The impedance square law earns its keep in audio: to match a
 1000 Ω source to an 8 Ω loudspeaker you need an impedance ratio
@@ -530,8 +552,8 @@ timing.
 
 Chapter 1 introduced the varactor with a warning: "not to be
 confused with a variac, which is a mains autotransformer and
-belongs to a future magnetics chapter." This is that chapter, so
-here is the variac, recognised and respected.
+belongs to Chapter 13". This is that chapter, so here is the
+variac, recognised and respected.
 
 A variac is a **variable autotransformer**: one single winding
 on a toroidal core, with a sliding brush contact that taps the
@@ -542,13 +564,18 @@ equipment gently, and it contains a trap that has bitten
 generations of technicians: **an autotransformer does not
 isolate.** Primary and secondary are the same winding; the output
 shares a direct connection with the mains. A variac turned down
-to 12 V output is *not* a 12 V isolated supply — both output
-leads sit at mains potential relative to earth, one of them
-connected straight to the mains conductor. Equipment powered
-from a variac is mains-referenced equipment, scope ground clips
-and fingers must treat it accordingly, and the only cure is a
-separate isolating transformer, which is mains work this book
-does not teach.
+to 12 V output is *not* a 12 V isolated supply. Precisely:
+neither output lead is isolated from the mains, so the output
+must be treated as mains-referenced. The common lead sits near
+earth potential only if the building wiring is correct — neutral
+and earth properly bonded, no reversed or faulty connections —
+and that can never be assumed from the bench; the other lead
+carries the tapped fraction of mains voltage on top of whatever
+the common lead is doing. Turned down is not safe low voltage.
+Equipment powered from a variac is mains-referenced equipment,
+scope ground clips and fingers must treat it accordingly, and
+the only cure is a separate isolating transformer, which is
+mains work this book does not teach.
 
 The autotransformer idea itself is sound and useful where
 isolation is not required: one winding means less copper, less
@@ -561,13 +588,15 @@ and never mistake "turned down" for "safe".
 ## A gallery of transformers
 
 Transformers are one idea — windings sharing flux — stretched
-over about fifteen orders of magnitude of power and six of
-frequency. This gallery is for flipping through: find the kind
-you have just met in the wild, read its entry, and know what it
-is doing there. It runs from grams to hundreds of tonnes. They
-exist; we won't touch most of them; they are all transformers,
-and the turns-ratio physics of the bench build above is the
-physics of every one.
+over many orders of magnitude of power and frequency, from
+signal transformers handling milliwatts to generator step-ups
+handling hundreds of megavolt-amperes, and from 50/60 Hz iron
+to ferrite running at megahertz. This gallery is for flipping
+through: find the kind you have just met in the wild, read its
+entry, and know what it is doing there. It runs from grams to
+hundreds of tonnes. They exist; we won't touch most of them;
+they are all transformers, and the turns-ratio physics of the
+bench build above is the physics of every one.
 
 | Kind | Core | Frequency | What it's for | Where you've met one |
 | --- | --- | --- | --- | --- |
@@ -702,7 +731,8 @@ and the last transformer between the grid and your house.
 Inside the oil-filled steel tank: a laminated core and windings
 stepping distribution voltage — 7200 V is a common North
 American primary — down to 120/240 V centre-tapped secondary,
-a 30:1 ratio. Ratings run from about 10 kVA to a few hundred
+a 30:1 ratio across the full 240 V secondary (60:1 to either
+120 V half). Ratings run from about 10 kVA to a few hundred
 kVA; a 25 kVA unit delivers about 104 A on its 240 V secondary
 while drawing about 3.5 A at 7200 V, which is the entire
 argument for distributing at high voltage in one worked example.
@@ -750,10 +780,13 @@ pair. Sweep frequency: the voltage peaks at resonance,
 f = 1/(2π√(LC)) = 1/(2π√(470 µH × 100 nF)) ≈ 23.2 kHz.
 Rearrange to solve for L from your measured peak and compare
 with the label — expect agreement within the part's ±10 %
-tolerance plus the capacitor's. No function generator? A
-74HC14 Schmitt oscillator (Chapter 5) with the LC as its timing
-network is a fine substitute, and measuring its frequency is
-Chapter 10 work.
+tolerance plus the capacitor's. No function generator? You
+could try a 74HC14 Schmitt oscillator (Chapter 5) with the LC
+as its timing network, but treat that as an untested experiment,
+not a known substitute: this book has not verified that it
+starts reliably with this LC pair or that its frequency reads
+the resonance cleanly. Measuring whatever frequency it does
+produce is Chapter 10 work.
 
 **By time constant.** Drive the inductor in series with 100 Ω
 from a square wave (a 555 or a microcontroller pin through a
@@ -770,11 +803,20 @@ suspicion of any single measurement.
 This is the saturation-ramp figure, live. Circuit: 5 V supply
 (current limit set to about 2 A) to the 470 µH inductor, in
 series with a 0.47 Ω sense resistor and an IRLZ44N MOSFET to
-ground, gate driven by a pulse source — function generator, 555,
-or microcontroller — with a 1N4007 diode across the
+ground, gate driven by a 5 V pulse source — function generator,
+555, or microcontroller; the IRLZ44N is logic-level, so 5 V on
+the gate is a proper on — with a 10 kΩ pull-down resistor from
+gate to source, so the MOSFET stays off if the pulse source is
+disconnected or still booting, and a 1N4007 diode across the
 inductor-and-sense-resistor series pair, cathode to the supply
 side, to catch the flyback at switch-off (Recipe 3, earning its
-keep). Scope across the sense resistor: 0.47 V means 1 A.
+keep). Scope across the sense resistor: 0.47 V means 1 A. The
+sense resistor dissipates about 0.47 W at that 1 A, and would
+see about 1.9 W if current ever reached the 2 A supply limit,
+which is why the parts list asks for a 2 W or better part: the
+low duty cycle below keeps average heating small, but the
+rating is what stands between a slipped pulse width and a
+cooked resistor.
 
 Start with a 20 µs pulse at a low repetition rate — a few
 hundred hertz, so average power stays trivial — and lengthen
@@ -793,21 +835,42 @@ a cremation — keep all three.
 
 ![Turns-ratio bench: 12 V AC source, transformer, loaded secondary](../images/ch13-magnetics-transformer-bench.svg)
 
-Feed the primary of your identified small transformer from the
-12 V AC source (or a function generator at a few volts, 1 kHz,
-if the transformer is an audio type). Measure primary voltage
-Vp and secondary voltage Vs, both AC volts, secondary unloaded:
-the ratio Vs/Vp is the turns ratio Ns/Np, near enough. Then
-connect the 100 Ω load and measure again: Vs sags a little —
-winding resistance and leakage, the regulation of the real-
-transformer section, in person. Measure primary current if your
-meter allows, and check the gearbox: secondary current Vs/100 Ω
-should be roughly the primary current times the inverse ratio,
-plus the magnetising current that was there all along. Finally,
-confirm isolation with the power off and the meter on ohms:
-primary to secondary should read open circuit. That open
-circuit, maintained by insulation you cannot see, is the most
-important component in the chapter.
+First, the guard against the one wiring mistake this build can
+make. Identify from the datasheet or label which winding is the
+intended higher-voltage winding, and feed *that* winding as the
+primary: this build only ever steps down. Then prove the
+identification at reduced voltage before the 12 V source goes
+anywhere near it. Energise the intended primary at a few volts
+only — a function generator (1 kHz suits an audio type; mains
+frequency suits a power type), or a lower-voltage AC adapter —
+and measure primary voltage Vp and secondary voltage Vs, both
+AC volts, secondary unloaded. You must see Vs below Vp. If Vs
+comes out *higher* than Vp, stop: switch off, you have the
+windings the wrong way round, and feeding that arrangement
+12 V would step the voltage up instead of down. Swap your
+identification of the windings and repeat the reduced-voltage
+check. Only once Vs < Vp is confirmed do you feed the primary
+from the 12 V AC source — and check that source's label really
+says AC output, not DC: a DC adapter would produce no secondary
+voltage and would drive the core into saturation while cooking
+the winding. Measure the actual Vp rather than trusting the
+label, because an unregulated wall transformer sits high with
+no load; the ratio Vs/Vp from your measured voltages is the
+turns ratio Ns/Np, near enough.
+
+Then connect the 100 Ω load and measure again: Vs sags a
+little — winding resistance and leakage, the regulation of the
+real-transformer section, in person. Before leaving the load
+connected, check its dissipation, Vs²/100, against its rating:
+at 12 V across it that is 1.44 W, which is why the parts list
+specified a 2 W or better resistor. Measure primary current if
+your meter allows, and check the gearbox: secondary current
+Vs/100 Ω should be roughly the primary current times the
+inverse ratio, plus the magnetising current that was there all
+along. Finally, confirm isolation with the power off and the
+meter on ohms: primary to secondary should read open circuit.
+That open circuit, maintained by insulation you cannot see, is
+the most important component in the chapter.
 
 ## From coils to waves
 
@@ -866,8 +929,10 @@ ends at the speed of light. Magnetics was never a side topic.
   60 Hz iron on 50 Hz, or a 100 kHz ferrite design run at
   20 kHz, saturates. V, f, N, A and Bmax travel together.
 - **The variac that "only outputs 12 V".** Autotransformer, no
-  isolation, mains potential on both leads. Turned down is not
-  safe.
+  isolation: neither lead is isolated, so treat the output as
+  mains-referenced — the common lead is near earth only if the
+  building wiring is correct, which cannot be assumed. Turned
+  down is not safe low voltage.
 - **Open-circuited current transformer.** The burden resistor
   is part of the device. Secondary open, voltage unbounded.
 - **Scope ground clip as a second earth.** On any
@@ -884,7 +949,7 @@ ends at the speed of light. Magnetics was never a side topic.
 
 ## Summary
 
-Travis's three takeaways, and they really are the chapter:
+Three takeaways, and they really are the chapter:
 
 - **Turns ratios.** Voltage scales with Ns/Np, current
   inversely, impedance with the square. One number describes
@@ -902,7 +967,7 @@ Travis's three takeaways, and they really are the chapter:
 - **Permeability of cores.** µr is the multiplier between the
   effort you apply (H, ampere-turns) and the flux you get (B) —
   thousands in ferrite and steel, 1 in air, collapsing toward 1
-  at saturation, where Bsat (about 0.3–0.5 T for ferrite,
+  at saturation, where Bsat (about 0.3–0.55 T for ferrite,
   1.5–2.0 T for silicon steel, falling with temperature) sets
   the cliff edge. L = AL N², the B–H loop, hysteresis,
   remanence, gaps storing energy: all of it is permeability,
@@ -926,11 +991,15 @@ range as far as they like.
   AC source, secondary open, current measured. Then load the
   secondary in steps and separate load current from magnetising
   current in your notebook.
-- Find the magnetics in a dead piece of equipment — unplugged,
-  low-voltage side only, recognition rules — and identify every
-  transformer and inductor against the gallery. The Ethernet
-  jack's magnetics and the supply's flyback transformer are the
-  usual finds.
+- Find the magnetics in equipment that is already open, or in
+  battery-powered or other low-voltage equipment, and identify
+  every transformer and inductor against the gallery; magnetics
+  you can see from outside a closed case count too. The
+  Ethernet jack's magnetics and a supply's flyback transformer
+  are the usual finds. The boundary is the Preface's, unchanged:
+  nothing here asks you to open anything mains-powered, so a
+  sealed mains supply stays sealed — recognition from the
+  outside only.
 - Compute the quarter-wave antenna length for a frequency you
   listen to, and pace it out. Then ask what the coil in a
   crystal radio (Chapter 5's tank, grown up) is doing to a wave

@@ -80,7 +80,10 @@ Deliberately out of scope, at least for a first edition:
   74-series design maps onto an FPGA equivalent
 - RF design beyond oscillator topology and recognition material — a
   natural companion volume
-- Power electronics beyond an appendix pointer (GaN, SiC, IGBTs)
+- Power electronics design: Chapter 13 covers magnetics and
+  switching-converter topologies at recognition level, with
+  low-voltage bench builds only; designing mains power supplies
+  or converters (GaN, SiC, IGBTs included) is out of scope
 
 ## Structure
 

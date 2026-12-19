@@ -91,6 +91,9 @@ def bh_loop():
 
 
 def saturation_ramp():
+    # Illustrative model only: not measured, and not datasheet
+    # behaviour of the Bourns RLB0914-471KL named in the chapter;
+    # the model's knee is not tied to that part's Isat definition.
     # Constant 5 V across a 470 uH inductor whose inductance falls
     # as current approaches its 1 A saturation region. Model:
     # L(I) = L0 / (1 + (I/Isat)^6); integrate dI/dt = V / L(I).
@@ -117,7 +120,8 @@ def saturation_ramp():
                  arrowprops=dict(arrowstyle="->", lw=1.1), fontsize=9.5)
     ax1.set_xlabel("time after switch-on (µs)")
     ax1.set_ylabel("inductor current (A)")
-    ax1.set_title("Current ramp into saturation (5 V, 470 µH)",
+    ax1.set_title("Current ramp into saturation (5 V, 470 µH, "
+                  "illustrative model)",
                   fontweight="bold")
     ax1.set_ylim(0, 2.6)
     ax1.set_xlim(0, 105)
