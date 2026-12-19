@@ -2,7 +2,7 @@
 
 Status: draft
 
-Builds for [Chapter 8](05-combinational-building-blocks.md) — the
+Builds for [Chapter 8](08-combinational-building-blocks.md) — the
 theory is there, the wiring is here.
 
 ## Purpose
@@ -465,4 +465,4 @@ as the delay element.
 ## References
 
 - Datasheet citations for every part in this chapter are in
-  [Chapter 8, References](05-combinational-building-blocks.md).
+  [Chapter 8, References](08-combinational-building-blocks.md).

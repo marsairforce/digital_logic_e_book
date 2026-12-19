@@ -1242,7 +1242,7 @@ around VCC/2. The signal at the inverter input is a small wiggle
 around VCC/2, hundreds of millivolts, far smaller than the
 hysteresis band, so a Schmitt gate biased by RF either sits stuck
 at a rail or chatters unpredictably. The HC14 is right for Chapter
-7's RC oscillator, where the capacitor ramps rail to rail and the
+10's RC oscillator, where the capacitor ramps rail to rail and the
 hysteresis is the timing mechanism. For a crystal it is the wrong
 gate. Its legitimate crystal role is after the oscillator: as a
 buffer and squarer fed from the oscillator output, where its

@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-// Verify that book-manifest.json, the chapter files, their headings and
-// the README contents list all agree. Chapter numbers are derived from
-// manifest order (Preface is 0), so this is the check that makes
-// inserting or renumbering chapters safe: if anything still points at
-// the old numbering, it fails here instead of on the published site.
+// Verify that book-manifest.json, the chapter files, their headings,
+// the README contents list and relative links between book files all
+// agree. Chapter numbers are derived from manifest order (Preface is
+// 0), so this is the check that makes inserting or renumbering
+// chapters safe: if a link still points at an old chapter filename,
+// it fails here instead of on the published site.
 import { readFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -16,6 +17,38 @@ let failures = 0
 const fail = (msg) => {
   failures++
   console.error(`FAIL: ${msg}`)
+}
+
+const checkRelativeLinks = (file) => {
+  const path = join(root, file)
+  if (!existsSync(path)) return
+
+  const text = readFileSync(path, 'utf8')
+  for (const match of text.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
+    const raw = match[1].trim()
+    const destination = raw.startsWith('<')
+      ? raw.slice(1, raw.indexOf('>'))
+      : raw.split(/\s+/)[0]
+    if (
+      !destination ||
+      destination.startsWith('#') ||
+      destination.startsWith('/') ||
+      /^[a-z][a-z0-9+.-]*:/i.test(destination)
+    ) {
+      continue
+    }
+
+    let target
+    try {
+      target = decodeURIComponent(destination.split('#')[0].split('?')[0])
+    } catch {
+      target = destination.split('#')[0].split('?')[0]
+    }
+    if (target && !existsSync(join(dirname(path), target))) {
+      const line = text.slice(0, match.index).split('\n').length
+      fail(`${file}:${line} links to missing file ${destination}`)
+    }
+  }
 }
 
 const seenIds = new Set()
@@ -51,6 +84,14 @@ for (const appendix of manifest.appendices) {
   if (!readme.includes(`](${appendix.file})`)) {
     fail(`README contents does not link ${appendix.file}`)
   }
+}
+
+for (const file of [
+  'README.md',
+  ...manifest.chapters.map((chapter) => chapter.file),
+  ...manifest.appendices.map((appendix) => appendix.file),
+]) {
+  checkRelativeLinks(file)
 }
 
 if (failures > 0) {
