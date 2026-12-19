@@ -13,8 +13,9 @@ from kigen import Schematic
 OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 
 # Shared layout (sheet coordinates; y decreases downward on the page):
-#   +5V (50.8,45) -> LED D1 (50.8,35) -> R1 150R (50.8,25) -> Q1 (50.8,15)
-#   Q1 top pin (52.705,18.81), bottom pin (52.705,11.19) -> GND (52.705,5)
+#   Load chain aligned with Q1 C/D-E/S pin column x=52.705:
+#   +5V (52.705,45) -> LED D1 (52.705,35) -> R1 150R (52.705,25)
+#   -> Q1 C/D pin (52.705,18.81); Q1 origin (50.8,15), E/S -> GND.
 #   CTRL port J1 (20.32,15) pin (24.13,15) -> R2 horizontal (35,15)
 #   -> Q1 control pin (46.99,15). MOSFET version adds R3 100k pull-down
 #   at x=41 from the gate node to GND (41,-1).
@@ -34,17 +35,16 @@ def base(transistor):
         sch.add_lib(kigen.nmos_def())
         sch.place("my:NMOS", "Q1", "2N7002", 50.8, 15.0)
         r2val = "100"
-    sch.place("my:VCC", "#PWR01", "+5V", 50.8, 45.0, ref_hide=True)
-    sch.place("my:LED", "D1", "LED_RED", 50.8, 35.0)
-    sch.place("my:R", "R1", "150", 50.8, 25.0)
+    sch.place("my:VCC", "#PWR01", "+5V", 52.705, 45.0, ref_hide=True)
+    sch.place("my:LED", "D1", "LED_RED", 52.705, 35.0)
+    sch.place("my:R", "R1", "150", 52.705, 25.0)
     sch.place("my:GND", "#PWR02", "GND", 52.705, 5.0, ref_hide=True)
     sch.place("my:IN", "J1", "CTRL", 20.32, 15.0)
     sch.place("my:R", "R2", r2val, 35.0, 15.0, angle=90)
     # top chain
-    sch.wire((50.8, 42.46), (50.8, 38.81))      # VCC -> LED anode
-    sch.wire((50.8, 31.19), (50.8, 27.54))      # LED cathode -> R1.1
-    sch.wire((50.8, 22.46), (50.8, 18.81))      # R1.2 -> across
-    sch.wire((50.8, 18.81), (52.705, 18.81))    # -> Q1 C/D
+    sch.wire((52.705, 42.46), (52.705, 38.81))  # VCC -> LED anode
+    sch.wire((52.705, 31.19), (52.705, 27.54))  # LED cathode -> R1.1
+    sch.wire((52.705, 22.46), (52.705, 18.81))  # R1.2 -> Q1 C/D
     sch.wire((52.705, 11.19), (52.705, 7.54))   # Q1 E/S -> GND
     # control chain
     sch.wire((24.13, 15.0), (32.46, 15.0))      # J1 -> R2

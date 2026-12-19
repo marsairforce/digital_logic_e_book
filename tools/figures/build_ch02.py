@@ -14,14 +14,13 @@ def rtl_nand():
     for d in (kigen.resistor_def(), kigen.led_def(), kigen.vcc_def(),
               kigen.gnd_def(), kigen.npn_def(), kigen.in_port_def()):
         sch.add_lib(d)
-    # main stack, x=60/61.905
-    sch.place("my:VCC", "#PWR01", "+5V", 60.0, 52.0, ref_hide=True)
-    sch.place("my:R", "R1", "4.7k", 60.0, 44.0)
+    # main stack on Q1/Q2 pin column x=61.905 (transistor origins x=60)
+    sch.place("my:VCC", "#PWR01", "+5V", 61.905, 52.0, ref_hide=True)
+    sch.place("my:R", "R1", "4.7k", 61.905, 44.0)
     sch.place("my:NPN", "Q1", "2N3904", 60.0, 34.0)
     sch.place("my:NPN", "Q2", "2N3904", 60.0, 20.0)
     sch.place("my:GND", "#PWR02", "GND", 61.905, 10.0, ref_hide=True)
-    sch.wire((60.0, 49.46), (60.0, 46.54))        # VCC -> R1
-    sch.wire((60.0, 41.46), (61.905, 41.46))      # output bus (split at Q1 tap)
+    sch.wire((61.905, 49.46), (61.905, 46.54))    # VCC -> R1
     sch.wire((61.905, 41.46), (80.0, 41.46))
     sch.wire((61.905, 41.46), (61.905, 37.81))    # bus -> Q1 C
     sch.wire((61.905, 30.19), (61.905, 23.81))    # Q1 E -> Q2 C
