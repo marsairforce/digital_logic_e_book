@@ -19,6 +19,11 @@ OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 #   CTRL port J1 (20.32,15) pin (24.13,15) -> R2 horizontal (35,15)
 #   -> Q1 control pin (46.99,15). MOSFET version adds R3 100k pull-down
 #   at x=41 from the gate node to GND (41,-1).
+#
+# The rendered bench-build figures draw Q1 in the circled fuller
+# symbol style of the Chapter 1 symbol figures (teaching figures);
+# this KiCad source keeps the simplified uncircled symbols, per the
+# book's schematics convention. Same circuit, same routing.
 
 def base(transistor):
     sch = Schematic()

@@ -105,6 +105,63 @@ def nmos(ax, x, y):
     ax.text(x + 3.4, y - 4.9, "S", fontsize=9, ha="center")
 
 
+def npn_circled(ax, x, y):
+    """Circled NPN in the Chapter 1 symbol-figure style, for the
+    bench-build teaching figures. Same external pin coordinates as
+    npn() -- base pin at (x - 3.81, y), collector/emitter column at
+    x + 1.905 -- so the surrounding wiring is unchanged. Base lead
+    on the left of the base bar, C/E legs on the opposite side,
+    emitter arrow pointing OUT, away from the base."""
+    px = x + 1.905
+    ax.add_patch(Circle((x + 0.25, y), 4.55, facecolor="white",
+                        edgecolor="black", lw=LW, zorder=2))
+    ax.plot([x, x], [y - 2.54, y + 2.54], color="black",
+            lw=LW + 0.7, solid_capstyle="round", zorder=3)  # base bar
+    line(ax, [x - 4.7, x], [y, y])                          # base lead
+    line(ax, [x, px], [y + 1.905, y + 3.81])                # collector
+    line(ax, [x, px], [y - 1.905, y - 3.81])                # emitter
+    # pin-column stubs out of the circle (the white circle face
+    # would otherwise occlude the load-chain wires inside it)
+    line(ax, [px, px], [y + 3.81, y + 5.0])
+    line(ax, [px, px], [y - 5.0, y - 3.81])
+    ax.add_patch(Polygon([[px, y - 3.81], [x + 0.547, y - 3.046],
+                          [x + 1.141, y - 2.452]], closed=True,
+                         facecolor="black", zorder=4))
+    ax.text(x - 5.4, y + 1.7, "B", fontsize=9, ha="center")
+    ax.text(px + 1.6, y + 4.5, "C", fontsize=9, ha="center")
+    ax.text(px + 1.6, y - 5.1, "E", fontsize=9, ha="center")
+
+
+def nmos_circled(ax, x, y):
+    """Circled, segmented-channel NMOS matching mosfet_circled() in
+    render_ch02.py (body diode omitted, as in the CMOS/NMOS NOT
+    figures). Same external pin coordinates as nmos(): gate pin at
+    (x - 3.81, y), drain/source column at x + 1.905, drain up,
+    source down, body arrow IN toward the channel."""
+    px = x + 1.905          # drain/source column
+    gx = x - 1.0            # gate plate
+    cx = x + 0.45           # segmented channel
+    ax.add_patch(Circle((x + 0.25, y), 4.55, facecolor="white",
+                        edgecolor="black", lw=LW, zorder=2))
+    ax.plot([gx, gx], [y - 2.5, y + 2.5], color="black",
+            lw=LW + 0.7, solid_capstyle="round", zorder=3)
+    line(ax, [x - 4.7, gx], [y, y])
+    for y0, y1 in [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]:
+        ax.plot([cx, cx], [y + y0, y + y1], color="black",
+                lw=LW + 0.7, solid_capstyle="round", zorder=3)
+    line(ax, [cx, px], [y + 1.9, y + 1.9])      # channel stub to drain
+    line(ax, [cx, px], [y - 1.9, y - 1.9])      # channel stub to source
+    line(ax, [px, px], [y + 1.9, y + 5.0])      # drain, out of circle
+    line(ax, [px, px], [y - 5.0, y])            # source, out of circle
+    line(ax, [cx, px], [y, y])                  # body connection
+    ax.add_patch(Polygon([[cx + 0.3, y], [px - 0.35, y + 0.55],
+                          [px - 0.35, y - 0.55]], closed=True,
+                         facecolor="black", zorder=4))
+    ax.text(x - 5.4, y + 1.7, "G", fontsize=9, ha="center")
+    ax.text(px + 1.6, y + 4.5, "D", fontsize=9, ha="center")
+    ax.text(px + 1.6, y - 5.1, "S", fontsize=9, ha="center")
+
+
 def label(ax, x, y, ref, val, dx=2.2, dy=0.0):
     ax.text(x + dx, y + dy + 0.9, ref, fontsize=10.5, va="center",
             fontweight="bold")
@@ -137,12 +194,15 @@ def build(kind):
     label(ax, 52.705, 35.0, "D1", "LED (red)", dx=4.9)
     zigzag_v(ax, 52.705, 27.54, 22.46)
     label(ax, 52.705, 25.0, "R1", "150 Ω")
+    # Bench-build teaching figures: Q1 in the circled symbol style
+    # of the Chapter 1 symbol figures (KiCad source keeps the
+    # simplified symbol; see build_ch01.py).
     if mos:
-        nmos(ax, 50.8, 15.0)
-        label(ax, 55.6, 15.0, "Q1", "2N7002", dx=0, dy=0.4)
+        nmos_circled(ax, 50.8, 15.0)
+        label(ax, 57.4, 15.0, "Q1", "2N7002", dx=0, dy=0.4)
     else:
-        npn(ax, 50.8, 15.0)
-        label(ax, 55.6, 15.0, "Q1", "MMBT3904", dx=0, dy=0.4)
+        npn_circled(ax, 50.8, 15.0)
+        label(ax, 57.4, 15.0, "Q1", "MMBT3904", dx=0, dy=0.4)
     gnd(ax, 52.705, 7.54)
 
     # control input
