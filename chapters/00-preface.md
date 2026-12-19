@@ -195,7 +195,7 @@ Three behaviours explain almost every capacitor in this book:
   a capacitor charging through a resistor until a threshold trips.
 - A capacitor blocks steady direct current once charged, but passes
   *changes*. It is why a capacitor across a chip's power pins — the
-  decoupling capacitor of Chapter 7can swallow a sudden gulp of
+  decoupling capacitor of Chapter 7 — can swallow a sudden gulp of
   current demand without the supply voltage sagging.
 - A polarised capacitor (most electrolytics) must be connected the right
   way round. Reversed, they can vent or burst. Respect the stripe.

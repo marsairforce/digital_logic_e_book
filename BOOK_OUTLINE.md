@@ -282,6 +282,30 @@ bench: STEP bursts, dual-phase clocks, encoder control. Drafted in
 still provisional, seven UNVERIFIED flags awaiting bench measurements
 or author decisions.
 
+### Parked future chapters (not numbered yet)
+
+Raised 2026-12-19, deliberately not inserted into the current numbering
+until their place in the ladder is decided:
+
+- **Transformers, inductors and magnetics** — inductance beyond the
+  Preface flywheel, cores and saturation, transformers, isolation,
+  flyback and forward converters at recognition level, and the variac
+  (variable autotransformer — not a varactor) with its mains-safety
+  consequences. This chapter would break the book's current
+  low-voltage-only promise, so it needs an explicit safety decision
+  before drafting.
+- **Power supplies** — rectification, filtering, linear regulation,
+  switch-mode conversion and bench supplies; the natural companion to
+  magnetics.
+- **Discrete-component field guide** — resistors, capacitors and
+  inductors as purchasable parts: types, tolerance, voltage/power
+  ratings, ESR, dielectric behaviour, saturation and selection. The
+  working decision is to teach selection at point of use (cookbook,
+  amplifiers, oscillators) and collect the reference tables in an
+  appendix, rather than front-load a components catalogue before
+  Chapter 2's gates. The Preface refresher already assumes the reader
+  has met these parts, Mims-style.
+
 ### Appendices
 
 - **Appendix A — 74xx reference table.** The active, in-production device

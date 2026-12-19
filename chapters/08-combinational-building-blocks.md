@@ -11,7 +11,7 @@ inputs — selecting, routing, comparing and adding — and finish with
 the design of a multi-bit adder growing into an ALU.
 
 The builds themselves are in Chapter 9, which stands apart on
-purpose: if you are reading for the ideas, skip ahead to Chapter 10nothing later in the book requires having built the Chapter 9
+purpose: if you are reading for the ideas, skip ahead to Chapter 10 — nothing later in the book requires having built the Chapter 9
 circuits.
 
 ## Prerequisites

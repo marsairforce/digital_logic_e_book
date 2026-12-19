@@ -2463,7 +2463,7 @@ need the same clock signal, fanned out, not two outputs
 of one counter.
 
 A synchronous counter — the 74HC161 and 74HC163 of
-Chapter 10clocks all its flip-flops from one shared
+Chapter 10 — clocks all its flip-flops from one shared
 edge, so its outputs change together. That simultaneity
 matters when the count word is read or decoded while
 counting, when several counters must stay in step, when
@@ -3657,7 +3657,7 @@ the tap does not exist.
 Chain A: the Chapter 10 chain, 555 to 1 Hz. The NE555 astable at
 about 4096 Hz - RA 1 kΩ, RB 15 kΩ fixed plus the 10 kΩ trimmer, C 10
 nF film or ceramic, THRES shorted to TRIG, RESET tied to VCC, CONT
-to ground through 10 nF, as wired in Chapter 10feeds one spare
+to ground through 10 nF, as wired in Chapter 10 — feeds one spare
 74HC14 gate, and that gate's output feeds the 4040 CP (pin 10). The
 buffer is not decorative. A bipolar NE555 output is not guaranteed
 into HC inputs, as Chapter 10 establishes in its output-level
@@ -3805,7 +3805,7 @@ The setup. Two 1 Hz clocks side by side, each driving its own
 seconds counter: Clock A is the 555 clock of Build 1, trimmed to 1
 Hz at the start of the run; Clock B is the crystal clock of Builds 2
 and 3, untrimmed, because it needs no trim. Each clock drives one
-CD74HC390 wired as in Chapter 10units decade and tens decade on
+CD74HC390 wired as in Chapter 10 — units decade and tens decade on
 eight BCD LEDs - so each side has its own two-digit seconds display.
 Start both counters together: wire all four MR pins, both decades of both 390s, to the same
 debounced RESET output from Chapter 10 (10 kΩ pull-up, 10 kΩ series
