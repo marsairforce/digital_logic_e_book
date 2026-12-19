@@ -59,17 +59,6 @@ Verified 19 December 2026.
 | DN2530 | Microchip | N-Channel Depletion-Mode Vertical DMOS FET | DS20005451A, 2016 | microchip.com, document DS20005451A | microchip-dn2530.pdf | Ch. 3 Recipe 5 |
 | LND150 | Microchip | LND150/LND250 N-Channel Depletion-Mode DMOS FETs | DS20005454A, 2018 | microchip.com, document DS20005454A | microchip-lnd150.pdf | Ch. 3 Recipe 5 |
 
-## Chapter 5 — oscillators
-
-Verified 19 December 2026.
-
-| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
-| --- | --- | --- | --- | --- | --- | --- |
-| SN74HC14 | Texas Instruments | Hex Schmitt-Trigger Inverters | SCLS085L | ti.com, document SCLS085 | ti-sn74hc14.pdf | Ch. 5 Schmitt RC oscillator (thresholds at 4.5 V) |
-| SN74HCU04 | Texas Instruments | Hex Inverters (unbuffered) | SCLS079E, rev. Mar 2004 | ti.com, document SCLS079 | ti-sn74hcu04.pdf | Ch. 5 Pierce crystal oscillator |
-| CD4046B | Texas Instruments | CMOS Micropower Phase-Locked Loop | SCHS043B, rev. Jul 2003 | ti.com, document SCHS043 | ti-cd4046b.pdf | Ch. 5 PLL recognition (Active) |
-| TL071 | Texas Instruments | TL07xx Low-Noise, FET-Input Operational Amplifiers | SLOS080W, rev. Jul 2025 | ti.com, document SLOS080W | ti-tl07xx.pdf | Ch. 5 Wien / phase-shift oscillators |
-
 ## Chapter 6 — logic families (formerly Chapter 3)
 
 Verified 23–24 October 2026.
@@ -82,6 +71,17 @@ Verified 23–24 October 2026.
 | BSS126 | Infineon | BSS126I, SIPMOS Small-Signal Transistor | Rev. 2.2, 1 Jul 2022 | infineon.com, document BSS126I | infineon-bss126.pdf | Ch. 3 NMOS depletion load |
 | NTS4409N | onsemi | NTS4409N/D, MOSFET Single N-Channel Small Signal, ESD Protection | NTS4409N/D | onsemi.com, document NTS4409N/D | onsemi-nts4409n.pdf | Ch. 3 NMOS NOT switch |
 | NTJD4401N | onsemi | NTJD4401N/D, Dual N-Channel 20 V MOSFET, SC-88 / SOT-363 | NTJD4401N/D | onsemi.com, document NTJD4401N/D | onsemi-ntjd4401n.pdf | Ch. 3 NMOS NAND switches |
+
+## Chapter 5 — oscillators
+
+Verified 19 December 2026.
+
+| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
+| --- | --- | --- | --- | --- | --- | --- |
+| SN74HC14 | Texas Instruments | Hex Schmitt-Trigger Inverters | SCLS085L | ti.com, document SCLS085 | ti-sn74hc14.pdf | Ch. 5 Schmitt RC oscillator (thresholds at 4.5 V) |
+| SN74HCU04 | Texas Instruments | Hex Inverters (unbuffered) | SCLS079E, rev. Mar 2004 | ti.com, document SCLS079 | ti-sn74hcu04.pdf | Ch. 5 Pierce crystal oscillator |
+| CD4046B | Texas Instruments | CMOS Micropower Phase-Locked Loop | SCHS043B, rev. Jul 2003 | ti.com, document SCHS043 | ti-cd4046b.pdf | Ch. 5 PLL recognition (Active) |
+| TL071 | Texas Instruments | TL07xx Low-Noise, FET-Input Operational Amplifiers | SLOS080W, rev. Jul 2025 | ti.com, document SLOS080W | ti-tl07xx.pdf | Ch. 5 Wien / phase-shift oscillators |
 
 ## Later chapters
 
