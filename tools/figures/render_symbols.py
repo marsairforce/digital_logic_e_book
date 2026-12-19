@@ -196,12 +196,12 @@ def draw_mosfet_full(ax, pmos=False):
         top, bottom = "D", "S"
     # body diode on the right, between the rails, pointing up:
     # triangle (anode, bottom) -> bar (cathode, top)
-    ax.plot([1.05, 1.05], [-1.08, -0.20], color=EDGE, lw=LW)
-    ax.plot([1.05, 1.05], [0.20, 1.08], color=EDGE, lw=LW)
-    ax.add_patch(plt.Polygon([(0.88, -0.20), (1.22, -0.20),
-                              (1.05, 0.14)], closed=True,
+    ax.plot([1.05, 1.05], [-1.08, -0.10], color=EDGE, lw=LW)
+    ax.plot([1.05, 1.05], [0.10, 1.08], color=EDGE, lw=LW)
+    ax.add_patch(plt.Polygon([(0.965, -0.10), (1.135, -0.10),
+                              (1.05, 0.07)], closed=True,
                              facecolor="white", edgecolor=EDGE, lw=LW))
-    ax.plot([0.88, 1.22], [0.20, 0.20], color=EDGE, lw=LW + 0.6)
+    ax.plot([0.965, 1.135], [0.10, 0.10], color=EDGE, lw=LW + 0.6)
     ax.text(-1.48, 0, "G", ha="center", va="center",
             fontsize=13, fontweight="bold")
     ax.text(0.68, 1.28, top, ha="center", va="center",
