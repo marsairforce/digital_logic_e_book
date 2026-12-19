@@ -104,7 +104,7 @@ Written, in `chapters/00-preface.md`.
 The foundation. Transistors are analogue devices; digital logic is what
 happens when we only use the fully-off and fully-on states.
 
-Approved expansion (2026-12-19), at the front of the chapter: the p-n
+Expansion drafted 2026-12-19 on branch `ch01-diode-expansion`, at the front of the chapter: the p-n
 junction and the diode properly introduced before transistor geometry —
 depletion region, forward/reverse bias, breakdown, the diode I-V curve,
 forward voltage at a stated current, dynamic resistance, leakage and

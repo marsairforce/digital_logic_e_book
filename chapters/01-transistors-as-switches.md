@@ -12,9 +12,17 @@ transistor fully off or fully on and it stops being an amplifier and
 becomes a switch — a switch with no moving parts, controlled by a signal
 far smaller than the one it switches.
 
-After this chapter you can pick a small bipolar transistor or MOSFET
-from a datasheet, calculate what it needs to switch a real load, and
-build the switch without cooking anything.
+But a transistor is not where the story starts. It starts one step
+earlier, with a single p-n junction: the **diode**. Diodes do logic in
+Chapter 6, protect transistors in Chapter 3, clamp signals, rectify
+power, emit light, tune radios and stand guard over every inductive
+load in this book. So this chapter begins with the junction and the
+diode, properly, and only then puts two junctions together and calls
+the result a transistor.
+
+After this chapter you can read a diode's I–V curve, pick a small
+bipolar transistor or MOSFET from a datasheet, calculate what it needs
+to switch a real load, and build the switch without cooking anything.
 
 ## Prerequisites
 
@@ -27,7 +35,10 @@ build the switch without cooking anything.
 - A red LED and resistors (sized in the worked example below)
 - One small NPN transistor (MMBT3904, or a through-hole 2N3904 to start)
 - One small N-channel MOSFET (2N7002 family, or a through-hole BS170)
-- A multimeter
+- A few diodes if you have them: a 1N4148 small-signal diode and a
+  1N400x rectifier cover most of the measuring below; a Schottky diode
+  (1N5817 or BAT54) makes the comparison interesting
+- A multimeter, ideally with a diode-test range
 
 ## Theory
 
@@ -55,6 +66,238 @@ What "fully on" is called, and exactly where the in-between lies,
 depends on which kind of transistor you are holding. This is the single
 most confusing piece of vocabulary in the subject, so each kind gets its
 own careful treatment below.
+
+### First, one junction: the diode
+
+The Preface introduced doping: p-type silicon has holes looking for
+electrons, n-type silicon has surplus electrons looking for somewhere
+to go. Put the two side by side in one crystal and something
+inevitable happens at the boundary. Electrons near the junction fall
+into holes near the junction. Both disappear as free carriers, leaving
+behind a thin region with almost no mobile charge at all — the
+**depletion region** — and the fixed dopant ions on either side set up
+an electric field across it. That field is a barrier. It stops the
+process that created it, and the junction settles into equilibrium:
+a built-in voltage across the depletion region, no net current, and a
+device that cares deeply about which way you push.
+
+That device is a **diode**. It has two terminals: the **anode** (the
+p side) and the **cathode** (the n side). The schematic symbol is an
+arrowhead pointing at a bar, and conventional current flows the way
+the arrow points: anode to cathode. On a real part, a stripe marks
+the cathode end. Learn that stripe now; half of all diode mistakes
+are a part soldered in backwards.
+
+![A p-n junction with no bias, forward bias and reverse bias](../images/ch01-pn-junction.svg)
+
+Now push on it.
+
+**Forward bias** — anode positive relative to cathode — lowers the
+barrier. The depletion region narrows, holes and electrons are
+injected across the junction in growing numbers, and current flows.
+Not linearly: exponentially. Each extra increment of voltage
+multiplies the current by a fixed factor, which is why the forward
+curve has a "knee" rather than a threshold. There is no magic voltage
+below which a silicon diode is off and above which it is on; there is
+a current that doubles roughly every 18 mV and grows tenfold roughly
+every 60 mV at room temperature, starting from almost nothing. The
+familiar "0.7 V diode drop" is just where that exponential crosses
+the milliampere range for a typical small silicon diode. At microamps
+the same diode drops nearer 0.5 V; at an amp, nearer 1 V. A diode
+drop is always a drop *at a stated current*, and any circuit that
+forgets this will be surprised.
+
+**Reverse bias** — cathode positive — raises the barrier and widens
+the depletion region. Majority carriers are pulled away from the
+junction and essentially no current flows: a small **leakage** current
+of nanoamps to microamps, depending on the part and the temperature.
+Keep raising the reverse voltage and eventually the field across the
+depletion region is strong enough to tear carriers loose in an
+avalanche. Current rises sharply at the **breakdown voltage**. For an
+ordinary diode that is a limit to stay away from; for a Zener diode,
+below, it is the whole point.
+
+![Diode current against voltage: reverse breakdown, leakage, the forward knee, and the forward exponential on a log scale](../images/ch01-diode-iv.svg)
+
+The curve is worth reading slowly, because every semiconductor device
+in this book has a curve like it, and Chapter 4's amplifiers are
+designed on curves of exactly this kind. Three regions, three
+personalities:
+
+- **Reverse:** nearly an open circuit, until breakdown.
+- **Forward, below the knee:** nearly an open circuit the other way,
+  but creeping — microamps matter when the circuit is a high-impedance
+  node or a battery that must last years.
+- **Forward, above the knee:** a voltage clamp with attitude. The
+  voltage moves slowly while the current moves enormously, which is
+  why a diode in series with a supply drops a fairly predictable
+  voltage, and why a diode across a supply, with nothing to limit
+  current, destroys itself trying to clamp it.
+
+The idealised mathematics is the Shockley diode equation:
+
+$$I = I_S \left( e^{V/(nV_T)} - 1 \right)$$
+
+You do not need to wield it daily, but two numbers inside it are
+worth meeting. $V_T$, the thermal voltage, is about 26 mV at room
+temperature; it is where the "60 mV per decade" comes from
+($V_T \times \ln 10 \approx 60$ mV). And $I_S$, the saturation
+current, is absurdly small — femtoamps to picoamps for a small silicon
+diode — which is why the exponential needs roughly 0.6 V before it
+reaches currents you can measure with a bench meter. Real diodes add
+bulk resistance in series, so at high current the curve bends away
+from the exponential and the drop keeps climbing. Temperature moves
+the whole curve: at a fixed current, a silicon diode's forward drop
+falls by roughly 2 mV for every degree Celsius it warms. That is a
+nuisance in a voltage reference and a gift in a thermometer, and it is
+why two diodes in parallel do not share current politely — the warmer
+one drops less voltage, takes more current, and gets warmer still.
+
+The slope of the curve at your operating point is the diode's
+**dynamic resistance**: roughly $V_T / I$, about 26 Ω at 1 mA and
+2.6 Ω at 10 mA, before bulk resistance adds its share. It is why a
+diode clamp gets stiffer the harder you drive it, and why a Zener's
+dynamic resistance, below, is specified at a stated current.
+
+Two more properties, both of which return later wearing working
+clothes:
+
+- **Junction capacitance.** The depletion region is an insulator
+  between two conductors, which is to say a capacitor, and its width
+  changes with reverse voltage — so its capacitance changes too,
+  typically picofarads, falling as reverse bias rises. Usually this is
+  a parasitic to be minimised. In a varactor diode it is the product.
+- **Recovery.** A forward-conducting diode has injected carriers
+  stored near the junction. Reverse the voltage and that charge must
+  be swept out before the diode blocks, so for a brief **reverse
+  recovery time** current flows backwards. Nanosecond-scale in a
+  small-signal diode, microseconds in a lazy rectifier — and the
+  reason rectifier diodes make poor high-frequency switches.
+
+#### Measuring a diode
+
+Your multimeter's diode-test range pushes a small known current
+through the part and displays the resulting voltage. Forward, a
+silicon diode reads roughly 0.5–0.8 V depending on the meter's test
+current; a Schottky reads lower; an LED reads higher and may glow
+faintly. Reversed, the meter should show open circuit. That one test
+identifies the cathode, distinguishes silicon from Schottky from LED,
+and finds dead parts. It does not tell you the current rating, the
+reverse voltage rating, or whether the part is fast enough — for
+those, the datasheet, as always.
+
+A better measurement, and a good first use for the oscilloscope of
+Appendix F if you have one: put the diode in series with a resistor
+across 5 V, and measure the voltage across each. Change the resistor
+to change the current by factors of ten and watch the diode voltage
+creep by roughly 60 mV per decade. You are tracing the I–V curve by
+hand, one point at a time.
+
+#### The diode family
+
+"Diodes" is a family name, like "transistors". The members differ in
+what the junction is made of, how it is doped, and which property the
+designer chose to optimise. These are the ones this book uses or
+points at:
+
+| Kind | What it is | Typical drop | Where it earns its keep |
+| --- | --- | --- | --- |
+| Small-signal (1N4148) | Small, fast silicon junction | ~0.7 V at mA | DTL logic (Chapter 6), clamping, detection, steering signals |
+| Rectifier (1N400x) | Big, slow, tough silicon junction | ~0.8–1 V at A | Power supplies, flyback protection across relays and motors (Chapter 3) |
+| Schottky (1N5817, BAT54) | Metal–semiconductor junction, majority-carrier only | ~0.3–0.45 V | Low-loss rectification, reverse-polarity protection, fast clamping; leakier and lower reverse voltage than silicon |
+| Zener / avalanche | Doped to break down cleanly at a chosen voltage | 2.4 V and up, in reverse | Voltage references, clamps, gate protection (Chapters 3–4) |
+| LED | Junction that emits light as carriers recombine | ~1.8–3.3 V by colour | Indicators everywhere in this book; the drop is set by the photon energy |
+| Photodiode | Junction run as a light sensor, usually reverse-biased | — | Light measurement; leakage current proportional to light |
+| Varactor (varicap) | Junction doped for a wide capacitance swing | — (reverse-biased) | Voltage-tuned oscillators and filters (Chapter 5) |
+| PIN | Wide intrinsic region between P and N | ~0.7 V | RF switches and attenuators: a resistor controlled by DC bias at radio frequencies |
+| TVS / ESD | Avalanche device built to absorb transients | clamps at its rated voltage | Surviving spikes on power and signal lines |
+| Constant-current | A JFET-like structure that limits its own current | — | LED drive without a resistor calculation; the NSI50010 of Chapter 10 is one |
+
+Representative numbers, from the datasheets in the references, show
+how different the family members are. A 1N4148 is specified at no more
+than 1.0 V forward at 10 mA, with 4 ns reverse recovery and at most
+4 pF of capacitance. A 1N4007 rectifier drops typically 0.93 V (1.1 V
+maximum) at a full amp and blocks 1000 V in reverse. A 1N5817 Schottky
+drops at most 0.45 V at 1 A — but blocks only 20 V, leaks up to 1 mA
+in reverse at room temperature, and carries about 125 pF of junction
+capacitance. A current varactor, the SMV2025, offers 4.2–5.1 pF at
+2 V reverse bias falling to 1.0–1.25 pF at 18 V. Same symbol on the
+schematic; utterly different animals. (Ordering suffixes matter, too:
+onsemi's current 1N4007 is the lead-free 1N4007G; the plain 1N4007 is
+listed discontinued.)
+
+Three of those deserve a sentence each now, because their names cause
+trouble later.
+
+A **Schottky diode** is not a p-n junction at all: it is a metal
+contacted directly to n-type silicon, and current is carried by
+electrons alone, with no stored minority charge. Hence the lower drop
+and the near-absent recovery time — and hence also higher reverse
+leakage and generally lower reverse-voltage ratings. It is the right
+diode when every tenth of a volt counts and the wrong one when leakage
+or voltage is the constraint.
+
+A **Zener diode** is an ordinary junction doped so that reverse
+breakdown happens at a precise, repeatable voltage and does no damage
+provided the current is limited by a resistor. Run it backwards at a
+few milliamps and it holds its voltage like a small, imperfect
+battery. Below about 5 V the mechanism is true Zener tunnelling;
+above it, avalanche; the datasheet calls both "Zener voltage" and so
+does everyone else. Its dynamic resistance and temperature drift are
+why it is a reference for a bench circuit and not for a metrology lab.
+A BZX84C5V1, for example, is specified at 4.8–5.4 V at 5 mA, with
+dynamic resistance up to 60 Ω at that current — and up to 480 Ω down
+at the 1 mA knee, which is why a Zener starved of current makes a
+soft, disappointing reference.
+
+A **varactor** — also called a varicap, and not to be confused with a
+variac, which is a mains autotransformer and belongs to a future
+magnetics chapter — is a junction used purely as a voltage-controlled
+capacitor. Reverse-bias it harder, the depletion region widens, the
+capacitance falls. Put it in an LC tank and the resonant frequency
+follows a control voltage: that is how radios tune electronically,
+and Chapter 5 will use it.
+
+And the **PIN diode** is the one that sounds like a typo. Its wide
+undoped (intrinsic) region makes it behave, at radio frequencies,
+like a resistor whose value is set by a DC bias current — so a DC
+signal can switch or attenuate an RF signal without moving parts.
+This book points at it rather than builds with it; RF switching is
+beyond our ladder, but you should recognise the name when a datasheet
+or a radio schematic uses it. The numbers are startling the first
+time: a Skyworks SMP1352 PIN diode presents roughly 11 Ω of RF
+resistance at 1 mA of bias and roughly 1 Ω at 100 mA, with only
+0.35 pF of capacitance when reverse-biased off.
+
+A **TVS diode** deserves one warning. Its headline voltage is a
+stand-off voltage — the voltage it ignores — not the voltage it
+clamps to. An SMBJ5.0A stands off 5.0 V, starts breaking down at
+6.4–7.1 V, and at its rated 65 A pulse current may let the line reach
+9.2 V. That is excellent protection for a 5 V rail feeding tolerant
+parts and no protection at all for a part that dies at 6 V. Read the
+clamping voltage at the current you actually fear.
+
+And the **constant-current diode** is barely a diode: the NSI50010
+used later in this book is a self-biased transistor structure in a
+two-terminal package, regulating 7–13 mA (10 mA nominal) once it has
+roughly 1.8 V of overhead. It is in the family table because it sits
+in a circuit where a diode sits and is bought where diodes are
+bought — a reminder that package and pin count do not tell you what
+is inside.
+
+#### Why this comes first
+
+Every later chapter spends diodes. Chapter 3 puts one across every
+relay coil and uses a Schottky to survive a reversed battery.
+Chapter 6 builds a logic family — DTL — out of diodes doing the logic
+and one transistor doing the driving, and the stacked diode drops are
+exactly the arithmetic of the I–V curve above. Chapter 7 meets the
+clamp diodes hiding inside logic-chip inputs. And the transistor
+itself, next, is two of these junctions sharing a thin base — with
+the base-emitter junction behaving, to a first approximation, like
+the diode you have just measured. The 0.7 V that keeps appearing in
+base-drive calculations is this section's knee, wearing a transistor's
+clothes.
 
 ### Bipolar transistors (BJT)
 
@@ -404,6 +647,10 @@ so you can open them, poke at them, and make them your own.
 
 ## Gotchas
 
+- **Treating 0.7 V as a law.** A diode drop is a drop at a stated
+  current, on an exponential curve, moving with temperature. Stacked
+  drops, paralleled diodes and precision references all punish the
+  simplification.
 - **Designing a BJT switch with headline hFE.** You get a transistor
   that is *probably* saturated, most days, for most specimens. Forced
   gain is cheaper than debugging.
@@ -420,6 +667,11 @@ so you can open them, poke at them, and make them your own.
 
 ## Summary
 
+- A diode is one p-n junction: exponential forward conduction with a
+  knee near 0.6–0.7 V for silicon at milliampere currents, leakage in
+  reverse, breakdown if pushed, and a junction capacitance that a
+  varactor turns into a feature. Schottky, Zener, LED, PIN and TVS
+  devices are the same idea with different properties optimised.
 - A transistor is an analogue device; a digital switch is a transistor
   driven to its two extremes — cutoff and fully on — passing quickly
   through the amplifying region between them.
@@ -441,6 +693,9 @@ so you can open them, poke at them, and make them your own.
   switch, and watch what happens to the control signal's reference:
   a PMOS turns on when its gate is pulled *down* to ground, which is
   both its convenience and its trap.
+- Trace a diode's I–V curve by hand: series resistor, 5 V supply,
+  current changed by factors of ten, diode voltage recorded each time.
+  Then repeat with a Schottky diode and an LED, and compare knees.
 - Pulse the MOSFET version faster and faster from a signal source and
   watch Vds with an oscilloscope: the brief journeys through the
   saturation region, invisible at LED speeds, become edges you can
@@ -449,7 +704,7 @@ so you can open them, poke at them, and make them your own.
 ## References
 
 All datasheet values in this chapter were verified against the
-revisions below on 23 October 2026, and are indexed in
+revisions below in October–December 2026, and are indexed in
 [datasheets/manifest.md](../datasheets/manifest.md).
 
 1. onsemi, *MMBT3904L — General Purpose Transistor, NPN Silicon*,
@@ -476,3 +731,26 @@ revisions below on 23 October 2026, and are indexed in
 11. Paul Horowitz and Winfield Hill, *The Art of Electronics*,
     chapters on bipolar transistors and MOSFETs — the regions
     terminology and characteristics used here, at full depth.
+12. onsemi, *Small Signal Diode — 1N91x, 1N4x48, FDLL914*,
+    publication 1N914/D, Rev. 6 (September 2024) — 1N4148 forward
+    voltage, leakage, capacitance and recovery figures.
+13. onsemi, *1N4001–1N4007 — Axial Lead Standard Recovery
+    Rectifiers*, publication 1N4001/D, Rev. 18 (June 2024) —
+    rectifier forward drop and reverse ratings.
+14. Diodes Incorporated, *1N5817–1N5819 — 1.0A Schottky Barrier
+    Rectifier*, DS23001 Rev. 10-2 (April 2023) — Schottky drop,
+    leakage and capacitance figures.
+15. Skyworks Solutions, *SMV2025 Series — Surface Mount Silicon
+    Hyperabrupt Tuning Varactor Diodes*, document 201431G
+    (13 April 2026) — varactor capacitance figures.
+16. Vishay, *BZX84-Series — Small Signal Zener Diodes*, document
+    85763, Rev. 2.2 (13 February 2018) — Zener voltage and dynamic
+    resistance figures.
+17. Skyworks Solutions, *SMP1352 Series — Large Signal Switching
+    Plastic-Packaged PIN Diodes*, document 200052Q (14 April 2026) —
+    PIN RF resistance and capacitance figures.
+18. Vishay, *SMBJ5.0A thru SMBJ188A — Surface-Mount TRANSZORB
+    Transient Voltage Suppressors*, document 88392
+    (9 January 2024) — TVS stand-off, breakdown and clamping figures.
+19. onsemi, *NSI50010Y/D — Constant Current Regulator & LED Driver,
+    50 V, 10 mA*, Rev. 3 (September 2025) — constant-current figures.

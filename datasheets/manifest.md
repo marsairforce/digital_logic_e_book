@@ -10,9 +10,9 @@ Where the official-source column names a document number rather than a
 link, search the manufacturer's site for that document number — it finds
 the exact datasheet even when URLs change.
 
-## Chapter 1 — transistors
+## Chapter 1 — diodes and transistors
 
-Verified 23 October 2026.
+Verified 23 October 2026; diode rows added 19 December 2026.
 
 | Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -26,6 +26,14 @@ Verified 23 October 2026.
 | BSS84 | onsemi | BSS84LT1/D, MOSFET, Power, Single P-Channel, SOT-23, −50 V | Rev. 11, Jan 2020 | onsemi.com, document BSS84LT1/D | onsemi-bss84.pdf | Ch. 1 MOSFET table |
 | BSS84AKS | Nexperia | BSS84AKS, 50 V, 160 mA dual P-channel Trench MOSFET | Rev. 1, 23 May 2011 | nexperia.com, BSS84AKS product page | nexperia-bss84aks.pdf | Ch. 1 MOSFET table |
 | NTJD4105C | onsemi | NTJD4105C/D, MOSFET, Small Signal, Complementary, SC-88, 20 V / −8.0 V | Rev. 3, Jan 2025 | onsemi.com, document NTJD4105C/D | onsemi-ntjd4105c.pdf | Ch. 1 MOSFET table |
+| 1N4148 | onsemi | Small Signal Diode — 1N91x, 1N4x48, FDLL914 | 1N914/D Rev. 6, Sep 2024 | onsemi.com, document 1N914/D | onsemi-1n4148.pdf | Ch. 1 diode family |
+| 1N4007G | onsemi | Axial-Lead Glass Passivated Standard Recovery Rectifiers | 1N4001/D Rev. 18, Jun 2024 | onsemi.com, document 1N4001/D | onsemi-1n4007.pdf | Ch. 1 diode family (plain 1N4007 discontinued; G is orderable) |
+| 1N5817 | Diodes Incorporated | 1N5817–1N5819 1.0A Schottky Barrier Rectifier | DS23001 Rev. 10-2, Apr 2023 | diodes.com, document DS23001 | diodes-1n5817.pdf | Ch. 1 diode family |
+| SMV2025-079LF | Skyworks | SMV2025 Series hyperabrupt tuning varactor diodes | 201431G, 13 Apr 2026 | skyworksinc.com, document 201431G | skyworks-smv2025.pdf | Ch. 1 varactor example |
+| BZX84C5V1 | Vishay | BZX84-Series small signal Zener diodes | Doc. 85763 Rev. 2.2, 13 Feb 2018 | vishay.com, document 85763 | vishay-bzx84.pdf | Ch. 1 Zener example |
+| SMP1352-079LF | Skyworks | SMP1352 Series PIN diodes | 200052Q, 14 Apr 2026 | skyworksinc.com, document 200052Q | skyworks-smp1352.pdf | Ch. 1 PIN example |
+| SMBJ5.0A | Vishay | SMBJ5.0A thru SMBJ188A TRANSZORB TVS | Doc. 88392, 9 Jan 2024 | vishay.com, document 88392 | vishay-smbj5.pdf | Ch. 1 TVS example |
+| NSI50010YT1G | onsemi | NSI50010Y/D constant current regulator | Rev. 3, Sep 2025 | onsemi.com, document NSI50010Y/D | onsemi-nsi50010.pdf | Ch. 1 constant-current example; Ch. 10 |
 
 ## Chapter 2 — gates
 
