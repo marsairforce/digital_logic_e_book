@@ -119,47 +119,61 @@ PANELS.append(dict(
 
 # LM386 bench amplifier. U1 centre (44,40); pin tips x=28.76/59.24,
 # y=47.62/42.54/37.46/32.38 (see build_ch03_cookbook LM386 def).
+#
+# Layout notes (fine-tooth-comb pass): the output wire drops from
+# pin 5 to y=25 and runs under the bypass/decoupling ground symbols,
+# so no wire crosses a capacitor lead (previously the output wire
+# crossed the C3 and C4 leads at their plates, reading as a
+# connection). Pin 4 (GND) drops at x=27 to the ground node instead
+# of running down the R1 body, which had shorted pin 3 (+IN) to
+# ground. (The VS wire still crosses C3's lower lead at x=70: a
+# plain right-angle crossing, no dot, well clear of the +9 V
+# junction at x=80.) The Zobel R2+C6 taps the pin-5 node on the
+# chip side of C5, as the chapter text describes ("R2 + C6 from
+# pin 5 to ground", the TI typical-application arrangement).
 PANELS.append(dict(
     figure="bench-amp", file="ch04-amp-lm386",
     title="Bench amplifier: LM386",
     comps=[
         C("LM386", "U1", "LM386N-3", 44, 40, ldx=0, ldy=0),
         C("IN", "J1", "IN", 6, 37.46, ldx=0, ldy=3.4),
-        C("C", "C1", "1 µF", 16, 37.46, angle=90, ldx=0, ldy=3.6),
-        C("R", "R1", "10 kΩ vol.", 24, 29, ldx=-3.2),
+        C("C", "C1", "1 µF", 16, 37.46, angle=90, ldx=0, ldy=4.4),
+        C("R", "R1", "10 kΩ vol.", 24, 28, ldx=3.6, ldy=-0.5),
         C("GND", "#PWR01", "GND", 24, 20, ldx=2.6, ldy=-1.2),
-                C("C", "C2", "10 µF gain", 44, 54, angle=90, ldx=0, ldy=3.6),
-        C("C", "C3", "10 µF", 64, 34, ldx=3.4, ldy=-4.5),
-        C("GND", "#PWR03", "GND", 64, 25, ldx=2.6, ldy=-1.2),
-        C("VCC", "#PWR04", "+9 V", 76, 48, ldx=2.2, ldy=1.2),
-        C("C", "C4", "100 µF", 76, 34, ldx=3.2),
-        C("GND", "#PWR05", "GND", 76, 25, ldx=2.6, ldy=-1.2),
-        C("C", "C5", "250 µF", 72, 32.38, angle=90, ldx=0, ldy=-3.8),
-        C("R", "R2", "10 Ω", 82, 26, ldx=-3.2),
-        C("C", "C6", "47 nF", 82, 17, ldx=3.2),
-        C("GND", "#PWR06", "GND", 82, 9, ldx=2.6, ldy=-1.2),
-        C("LOAD", "SP1", "speaker 8 Ω", 94, 22, ldx=0, ldy=0),
-        C("GND", "#PWR07", "GND", 94, 12, ldx=2.6, ldy=-1.2),
+        C("C", "C2", "10 µF gain", 44, 54, angle=90, ldx=0, ldy=4.6),
+        C("C", "C3", "10 µF", 70, 39, ldx=3.4, ldy=1.2),
+        C("GND", "#PWR03", "GND", 70, 33, ldx=2.6, ldy=-1.2),
+        C("VCC", "#PWR04", "+9 V", 80, 48, ldx=2.2, ldy=1.2),
+        C("C", "C4", "100 µF", 80, 34, ldx=3.2),
+        C("GND", "#PWR05", "GND", 80, 28, ldx=2.6, ldy=-1.2),
+        C("C", "C5", "250 µF", 77, 25, angle=90, ldx=2.0, ldy=-4.6),
+        C("R", "R2", "10 Ω", 68, 19, ldx=3.2),
+        C("C", "C6", "47 nF", 68, 11, ldx=3.2),
+        C("GND", "#PWR06", "GND", 68, 5, ldx=2.6, ldy=-1.2),
+        C("LOAD", "SP1", "8 Ω", 94, 19.92, ldx=0, ldy=0),
+        C("GND", "#PWR07", "GND", 94, 11.5, ldx=2.6, ldy=-1.2),
     ],
     wires=(W((9.81, 37.46), (13.46, 37.46)) +
-           W((18.54, 37.46), (28.76, 37.46)) +
-           W((24, 37.46), (24, 31.54)) + W((24, 26.46), (24, 22.54)) +
-           W((28.76, 42.54), (20, 42.54)) + W((20, 42.54), (20, 22.54)) + W((20, 22.54), (24, 22.54)) +
-           W((28.76, 32.38), (24, 32.38)) + W((24, 32.38), (24, 22.54)) +
+           W((18.54, 37.46), (24, 37.46)) + W((24, 37.46), (28.76, 37.46)) +
+           W((24, 37.46), (24, 30.54)) + W((24, 25.46), (24, 22.54)) +
+           W((28.76, 42.54), (21.5, 42.54)) + W((21.5, 42.54), (21.5, 22.54)) +
+           W((21.5, 22.54), (24, 22.54)) +
+           W((28.76, 32.38), (27, 32.38)) + W((27, 32.38), (27, 22.54)) +
+           W((27, 22.54), (24, 22.54)) +
            W((28.76, 47.62), (28.76, 54)) + W((28.76, 54), (41.46, 54)) +
            W((46.54, 54), (59.24, 54)) + W((59.24, 54), (59.24, 47.62)) +
-           W((59.24, 42.54), (64, 42.54)) + W((64, 42.54), (64, 36.54)) +
-           W((64, 31.46), (64, 27.54)) +
-           W((59.24, 37.46), (76, 37.46)) + W((76, 37.46), (76, 45.46)) +
-           W((76, 37.46), (76, 36.54)) + W((76, 31.46), (76, 27.54)) +
-           W((59.24, 32.38), (69.46, 32.38)) +
-           W((74.54, 32.38), (94, 32.38)) + W((94, 32.38), (94, 27.08)) +
-           W((94, 16.92), (94, 14.54)) +
-           W((82, 32.38), (82, 28.54)) + W((82, 23.46), (82, 19.54)) +
-           W((82, 14.46), (82, 11.54))),
-    texts=[(44, 22, "pins 1–8 cap: gain 200 (omit for gain 20)", "center")],
-    xlim=(-2, 106), ylim=(4, 62)))
-
+           W((59.24, 42.54), (70, 42.54)) + W((70, 42.54), (70, 41.54)) +
+           W((70, 36.46), (70, 35.54)) +
+           W((59.24, 37.46), (80, 37.46)) + W((80, 37.46), (80, 45.46)) +
+           W((80, 37.46), (80, 36.54)) + W((80, 31.46), (80, 30.54)) +
+           W((59.24, 32.38), (62, 32.38)) + W((62, 32.38), (62, 25)) +
+           W((62, 25), (68, 25)) + W((68, 25), (74.46, 25)) +
+           W((79.54, 25), (94, 25)) +
+           W((94, 14.84), (94, 14.04)) +
+           W((68, 25), (68, 21.54)) + W((68, 16.46), (68, 13.54)) +
+           W((68, 8.46), (68, 7.54))),
+    texts=[(46, 21, "pins 1–8 cap: gain 200 (omit for gain 20)", "center")],
+    xlim=(-2, 106), ylim=(2, 62)))
 
 def main():
     only = sys.argv[1:]

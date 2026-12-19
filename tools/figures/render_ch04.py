@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
 from render_ch01 import line, zigzag_v, gnd, nmos, label, LW
-from render_ch03 import vcc_lbl, port, dot, save
+from render_ch03 import vcc_lbl, vcc_lbl_l, port, port_r, dot, save
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
 
@@ -109,45 +109,47 @@ def timeline():
 
 
 def bss138_i2c():
+    # Coordinates mirror build_ch04.bss138_i2c(); see the layout
+    # notes there (port/pull-up spread, output port stub).
     fig, ax = plt.subplots(figsize=(8.2, 6.4))
     ax.set_aspect("equal"); ax.axis("off")
     # gate -> 3.3 V
     line(ax, [46.19, 44.0], [40.0, 40.0])
     line(ax, [44.0, 44.0], [40.0, 47.46])
     # low-side bus (3.3 V side)
-    line(ax, [25.81, 30.0], [36.19, 36.19])
-    line(ax, [30.0, 51.905], [36.19, 36.19])
+    line(ax, [19.81, 32.0], [36.19, 36.19])
+    line(ax, [32.0, 51.905], [36.19, 36.19])
     # low-side pull-up R2 -> 3.3 V
-    line(ax, [30.0, 30.0], [38.73, 36.19])
-    line(ax, [30.0, 30.0], [43.81, 46.81])
+    line(ax, [32.0, 32.0], [38.73, 36.19])
+    line(ax, [32.0, 32.0], [43.81, 46.81])
     # high-side bus (5 V side)
     line(ax, [51.905, 78.0], [43.81, 43.81])
-    line(ax, [78.0, 95.81], [43.81, 43.81])
+    line(ax, [78.0, 88.19], [43.81, 43.81])
     # high-side pull-up R1 -> 5 V
     line(ax, [78.0, 78.0], [46.35, 43.81])
     line(ax, [78.0, 78.0], [51.43, 54.43])
 
     vcc_lbl(ax, 44.0, 47.46, "+3.3 V")
-    vcc_lbl(ax, 30.0, 46.81, "+3.3 V")
+    vcc_lbl_l(ax, 32.0, 46.81, "+3.3 V")
     vcc_lbl(ax, 78.0, 54.43, "+5 V")
-    zigzag_v(ax, 30.0, 43.81, 38.73)
-    label(ax, 30.0, 41.27, "R2", "10 kΩ", dx=2.2)
+    zigzag_v(ax, 32.0, 43.81, 38.73)
+    label(ax, 32.0, 41.27, "R2", "10 kΩ", dx=2.2)
     zigzag_v(ax, 78.0, 51.43, 46.35)
     label(ax, 78.0, 48.89, "R1", "10 kΩ", dx=-11.5)
-    nmos(ax, 50.0, 40.0); label(ax, 54.6, 40.0, "Q1", "BSS138", dx=0,
-                                dy=0.4)
-    dot(ax, 51.905, 36.19); dot(ax, 30.0, 36.19)
+    nmos(ax, 50.0, 40.0)
+    label(ax, 56.0, 40.0, "Q1", "BSS138", dx=0, dy=-1.5)
+    dot(ax, 51.905, 36.19); dot(ax, 32.0, 36.19)
     dot(ax, 51.905, 43.81); dot(ax, 78.0, 43.81)
-    port(ax, 22.0, 36.19, "SDA_3V3")
-    port(ax, 92.0, 43.81, "SDA_5V")
+    port(ax, 16.0, 36.19, "SDA_3V3")
+    line(ax, [17.27, 19.81], [36.19, 36.19])
+    port_r(ax, 92.0, 43.81, "SDA_5V")
     ax.text(8, 29.5, "Q1 — gate to the low supply (3.3 V)      R1, R2 — 10 kΩ pull-ups (100 kHz); 3.3 kΩ / 4.7 kΩ for 400 kHz      SCL is an identical second channel",
             fontsize=9.5, style="italic")
     ax.set_title("One channel of the BSS138 bidirectional I2C level shifter",
                  fontsize=13, fontweight="bold", pad=12)
-    ax.set_xlim(8, 104); ax.set_ylim(27, 64)
+    ax.set_xlim(4, 104); ax.set_ylim(27, 64)
     fig.tight_layout()
     save(fig, "ch04-bss138-i2c")
-
 
 def spi_shifters():
     fig, ax = plt.subplots(figsize=(11.6, 6.4))
