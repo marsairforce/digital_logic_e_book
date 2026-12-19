@@ -87,8 +87,8 @@ def fet(ax, comp, pmos=False):
     line(ax, [(0.635, -2.54), (0.635, 2.54)], comp)    # channel bar
     line(ax, [(0.635, 1.905), (1.905, 3.81)], comp)    # top lead
     line(ax, [(0.635, -1.905), (1.905, -3.81)], comp)  # bottom lead
-    if pmos:  # source on top, slim arrow toward channel, on lead axis
-        poly(ax, [(0.85, 2.22), (1.294, 3.609), (1.961, 3.164)], comp,
+    if pmos:  # source on top, body arrow OUT away from channel
+        poly(ax, [(1.25, 2.82), (0.617, 2.272), (0.983, 2.028)], comp,
              fill="black")
     else:     # source at bottom, slim arrow toward channel
         poly(ax, [(0.85, -2.22), (1.961, -3.164), (1.294, -3.609)],

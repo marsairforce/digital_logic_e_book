@@ -456,9 +456,40 @@ The symbol makes the same trade — geometry for meaning:
 
 The gate is the bar set apart from the channel: that gap *is* the
 oxide, and it is why the gate draws no steady current. The arrow sits
-on the source lead and points in for NMOS, out for PMOS; it marks the
-body connection, tied to the source inside the part. This is the
-simplified three-terminal symbol that discrete datasheets use.
+on the source lead; it marks the body connection, tied to the source
+inside the part. This book uses the **body-arrow convention**, the one
+discrete datasheets and KiCad use: the NMOS arrow points *in*, toward
+the channel, and the PMOS arrow points *out*, away from it — the arrow
+follows the P-to-N direction of the body junction, just as a diode
+arrow does. The PMOS is drawn source-up, the way it sits in a
+high-side switch, so its arrow is on the top lead, pointing up and
+out. One warning: some simplified symbols instead draw the arrow on
+the source lead with the opposite sense (NMOS out, PMOS in). It is the
+same device either way, so check which convention a datasheet is using
+before reading the polarity off the arrow alone. This is the
+simplified three-terminal symbol that discrete datasheets use, and
+the one this book's schematics keep — but it hides something. Here is
+the fuller symbol, with everything drawn in:
+
+![MOSFET symbols — fuller form, body diode shown](../images/ch01-mosfet-body-diode.svg)
+
+Three things the simplified symbol was hiding. The channel bar is
+*segmented* — the breaks say enhancement-mode: there is no channel
+until the gate makes one (a solid bar would mean depletion-mode, on
+until the gate turns it off). The body connection is drawn out and
+tied to the source, which is how three-terminal discrete parts are
+built inside the package. And between source and drain sits a
+**body diode**: the P–N junction between the body and the drain,
+present in every discrete MOSFET whether the symbol draws it or not.
+On an NMOS its anode is at the source side, so it conducts from
+source to drain if the source is ever pulled about a diode drop
+*above* the drain. On a PMOS the anode is at the drain, and it
+conducts drain to source. In normal switching the diode is
+reverse-biased and invisible — but "off" never means "blocks both
+ways," and two later circuits are built on exactly this diode: the
+reverse-polarity guard in Chapter 3, Recipe 6, and the BSS138 level
+shifter in Chapter 7. When a MOSFET behaves as if a diode were wired
+across it, that is because one is.
 
 A MOSFET is **voltage-controlled**. Voltage on the gate creates an
 electric field through that oxide, and the field opens or closes a
