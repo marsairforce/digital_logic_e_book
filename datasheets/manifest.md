@@ -78,7 +78,7 @@ Verified 19 December 2026.
 
 | Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
 | --- | --- | --- | --- | --- | --- | --- |
-| SN74HC14 | Texas Instruments | Hex Schmitt-Trigger Inverters | SCLS085L | ti.com, document SCLS085 | ti-sn74hc14.pdf | Ch. 5 Schmitt RC oscillator (thresholds at 4.5 V) |
+| SN74HC14 | Texas Instruments | Hex Schmitt-Trigger Inverters | SCLS085L, rev. Feb 2025 | ti.com, document SCLS085 | ti-sn74hc14.pdf | Ch. 5 Schmitt RC oscillator (thresholds at 4.5 V) |
 | SN74HCU04 | Texas Instruments | Hex Inverters (unbuffered) | SCLS079E, rev. Mar 2004 | ti.com, document SCLS079 | ti-sn74hcu04.pdf | Ch. 5 Pierce crystal oscillator |
 | CD4046B | Texas Instruments | CMOS Micropower Phase-Locked Loop | SCHS043B, rev. Jul 2003 | ti.com, document SCHS043 | ti-cd4046b.pdf | Ch. 5 PLL recognition (Active) |
 | TL071 | Texas Instruments | TL07xx Low-Noise, FET-Input Operational Amplifiers | SLOS080W, rev. Jul 2025 | ti.com, document SLOS080W | ti-tl07xx.pdf | Ch. 5 Wien / phase-shift oscillators |

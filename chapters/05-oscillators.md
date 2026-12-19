@@ -31,7 +31,9 @@ The KiCad sources for the schematics live in `schematics/`
 
 - A 5 V supply; ±9 V or ±12 V for the op-amp sine oscillators
 - 2N3904 transistors, LEDs, resistors and capacitors as drawn
-- A 74HC14 Schmitt inverter and a 74HC04 (or 74HCU04) hex inverter
+- A 74HC14 Schmitt inverter and a 74HC04 hex inverter; a
+  74HCU04 unbuffered inverter for the Pierce build (TI's
+  SN74HCU04N is the DIP version; some makers offer SMD only)
 - A TL071 op-amp and 1N4148 diodes
 - A 10 µH inductor and 100–200 pF capacitors for the LC build
 - A 16 MHz crystal and 27 pF capacitors for the Pierce build
@@ -83,8 +85,8 @@ Three quantities will follow us through the chapter:
 - **Q**, the quality factor: roughly, how many cycles the
   frequency-determining network rings before its stored energy
   decays. High Q means the network insists on its frequency and
-  shrugs off disturbances. An RC network's effective Q is of
-  order 1; an LC tank manages tens to a few hundred; a quartz
+  shrugs off disturbances. An RC network's effective Q is below
+  1 (the Wien network's is exactly 1/3); an LC tank manages tens to a few hundred; a quartz
   crystal, tens of thousands and up. That ladder is the whole
   story of oscillator stability in one line.
 - **Supply pushing:** the frequency's dependence on supply
@@ -465,3 +467,6 @@ Datasheet values verified December 2026; indexed in
    SCLS079E (revised March 2004) — the Pierce amplifier.
 5. Texas Instruments, *CD4046B CMOS Micropower Phase-Locked
    Loop*, SCHS043B (revised July 2003), still Active.
+6. Ron Mancini and Richard Palmer, *Sine-Wave Oscillator*, Texas
+   Instruments SLOA060 (March 2001) — Wien bridge gain/limiting
+   measured, including the lamp and JFET-AGC examples.
