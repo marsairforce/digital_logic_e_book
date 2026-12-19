@@ -37,32 +37,57 @@ def arrow(ax, p_from, p_to):
                                 color=EDGE, lw=LW))
 
 
+def arrowhead(ax, tip, direction, length=0.34, half_width=0.085):
+    """Slim filled arrowhead with its axis on `direction` (a unit-ish
+    vector pointing the way the arrow points), tip at `tip`."""
+    import math
+    dx, dy = direction
+    n = math.hypot(dx, dy)
+    dx, dy = dx / n, dy / n
+    px, py = -dy, dx  # perpendicular
+    base = (tip[0] - length * dx, tip[1] - length * dy)
+    verts = [tip,
+             (base[0] + half_width * px, base[1] + half_width * py),
+             (base[0] - half_width * px, base[1] - half_width * py)]
+    ax.add_patch(plt.Polygon(verts, closed=True,
+                             facecolor=EDGE, edgecolor=EDGE, lw=1.0))
+
+
+def enclosure(ax, centre=(0.05, 0), r=0.98):
+    """The classic circle around a discrete transistor symbol."""
+    ax.add_patch(Circle(centre, r, facecolor="none",
+                        edgecolor=EDGE, lw=LW))
+
+
 # ---------------- BJT symbols: NPN and PNP ----------------
 def draw_bjt(ax, pnp=False):
-    """Standard BJT symbol. Base bar vertical; collector lead up-left,
-    base lead left, emitter lead down-left with the arrow on it."""
-    ax.set_xlim(-1.35, 0.55)
-    ax.set_ylim(-1.35, 1.35)
+    """Classic discrete BJT symbol, as in KiCad's Device:Q_NPN_CBE:
+    base lead on the left of the base bar, collector and emitter legs
+    on the opposite (right) side, circle around the device. Same
+    geometry as the kigen NPN/PNP symbols used in the schematics."""
+    ax.set_xlim(-1.55, 1.35)
+    ax.set_ylim(-1.45, 1.45)
+    enclosure(ax)
     # base bar
-    ax.plot([0, 0], [-0.55, 0.55], color=EDGE, lw=LW + 0.4)
-    # collector lead (top of bar, up-left) and base lead (centre, left)
-    ax.plot([0, -0.8], [0.55, 1.05], color=EDGE, lw=LW)
-    ax.plot([0, -0.8], [0, 0], color=EDGE, lw=LW)
-    # emitter lead (bottom of bar, down-left)
-    ax.plot([0, -0.8], [-0.55, -1.05], color=EDGE, lw=LW)
-    # arrow on the emitter: NPN points away from the bar (down-left),
-    # PNP points toward the bar (up-right). Points lie exactly on the
-    # emitter lead: (0,-0.55) + t*(-0.8,-0.5).
+    ax.plot([-0.15, -0.15], [-0.55, 0.55], color=EDGE, lw=LW + 0.6)
+    # base lead (left)
+    ax.plot([-1.15, -0.15], [0, 0], color=EDGE, lw=LW)
+    # collector leg (right, up) and emitter leg (right, down)
+    ax.plot([-0.15, 0.62], [0.40, 1.08], color=EDGE, lw=LW)
+    ax.plot([-0.15, 0.62], [-0.40, -1.08], color=EDGE, lw=LW)
+    # arrow on the emitter leg: NPN points out, away from the base;
+    # PNP points in, toward the base. Axis on the leg direction
+    # (0.77, -0.68); tip partway along the leg.
     if pnp:
-        arrow(ax, (-0.56, -0.90), (-0.28, -0.725))
+        arrowhead(ax, (0.02, -0.55), (-0.77, 0.68))
     else:
-        arrow(ax, (-0.28, -0.725), (-0.56, -0.90))
+        arrowhead(ax, (0.48, -0.96), (0.77, -0.68))
     # terminal labels
-    ax.text(-0.95, 1.05, "C", ha="center", va="center",
+    ax.text(0.78, 1.18, "C", ha="center", va="center",
             fontsize=13, fontweight="bold")
-    ax.text(-0.95, 0, "B", ha="center", va="center",
+    ax.text(-1.32, 0, "B", ha="center", va="center",
             fontsize=13, fontweight="bold")
-    ax.text(-0.95, -1.05, "E", ha="center", va="center",
+    ax.text(0.78, -1.18, "E", ha="center", va="center",
             fontsize=13, fontweight="bold")
 
 
@@ -80,31 +105,37 @@ save(fig, "ch01-bjt-symbols")
 
 # ---------------- MOSFET symbols: NMOS and PMOS ----------------
 def draw_mosfet(ax, pmos=False):
-    """Simplified three-terminal MOSFET symbol, as on discrete datasheets.
-    Gate bar set apart from the channel (the gap is the oxide); arrow on
-    the source lead points in for NMOS, out for PMOS."""
-    ax.set_xlim(-1.35, 0.6)
-    ax.set_ylim(-1.4, 1.4)
-    # gate bar (left) and its lead
-    ax.plot([0, 0], [-0.55, 0.55], color=EDGE, lw=LW + 0.4)
-    ax.plot([-0.85, 0], [0, 0], color=EDGE, lw=LW)
-    # channel bar (right), in three segments
-    for y0, y1 in [(-0.55, -0.22), (-0.11, 0.11), (0.22, 0.55)]:
-        ax.plot([0.38, 0.38], [y0, y1], color=EDGE, lw=LW + 0.4)
-    # drain lead (up) and source lead (down)
-    ax.plot([0.38, 0.38], [0.55, 1.05], color=EDGE, lw=LW)
-    ax.plot([0.38, 0.38], [-0.55, -1.05], color=EDGE, lw=LW)
-    # arrow on the source lead: NMOS in (up, toward channel),
-    # PMOS out (down, away from channel)
+    """Simplified three-terminal MOSFET symbol, as on discrete
+    datasheets, in the classic circled form. Gate plate set apart
+    from the channel bar (the gap is the oxide); drain/source legs
+    on the opposite side. Geometry and arrow convention mirror the
+    kigen NMOS/PMOS symbols used in the book's schematics: NMOS
+    drain up, source down; PMOS source up, drain down; the source
+    arrow points toward the channel in both."""
+    ax.set_xlim(-1.55, 1.35)
+    ax.set_ylim(-1.45, 1.45)
+    enclosure(ax)
+    # gate plate (left) and its lead
+    ax.plot([-0.32, -0.32], [-0.55, 0.55], color=EDGE, lw=LW + 0.6)
+    ax.plot([-1.15, -0.32], [0, 0], color=EDGE, lw=LW)
+    # channel bar (right of the gate plate, across the oxide gap)
+    ax.plot([0.02, 0.02], [-0.55, 0.55], color=EDGE, lw=LW + 0.6)
+    # top and bottom legs
+    ax.plot([0.02, 0.68], [0.40, 1.08], color=EDGE, lw=LW)
+    ax.plot([0.02, 0.68], [-0.40, -1.08], color=EDGE, lw=LW)
+    # source arrow, toward the channel, axis on the source leg.
+    # NMOS source is the bottom leg; PMOS source is the top leg.
     if pmos:
-        arrow(ax, (0.38, -0.68), (0.38, -0.95))
+        arrowhead(ax, (0.16, 0.54), (-0.66, -0.68))
+        top, bottom = "S", "D"
     else:
-        arrow(ax, (0.38, -0.95), (0.38, -0.68))
-    ax.text(-1.0, 0, "G", ha="center", va="center",
+        arrowhead(ax, (0.16, -0.54), (-0.66, 0.68))
+        top, bottom = "D", "S"
+    ax.text(-1.32, 0, "G", ha="center", va="center",
             fontsize=13, fontweight="bold")
-    ax.text(0.38, 1.2, "D", ha="center", va="center",
+    ax.text(0.84, 1.18, top, ha="center", va="center",
             fontsize=13, fontweight="bold")
-    ax.text(0.38, -1.2, "S", ha="center", va="center",
+    ax.text(0.84, -1.18, bottom, ha="center", va="center",
             fontsize=13, fontweight="bold")
 
 

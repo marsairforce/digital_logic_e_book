@@ -456,8 +456,10 @@ The symbol makes the same trade — geometry for meaning:
 
 The gate is the bar set apart from the channel: that gap *is* the
 oxide, and it is why the gate draws no steady current. The arrow sits
-on the source lead and points in for NMOS, out for PMOS; it marks the
-body connection, tied to the source inside the part. This is the
+on the source lead and points toward the channel; it marks the
+body connection, tied to the source inside the part. The PMOS is
+drawn source-up, the way it sits in a high-side switch, so the arrow
+is on the top lead. This is the
 simplified three-terminal symbol that discrete datasheets use.
 
 A MOSFET is **voltage-controlled**. Voltage on the gate creates an
