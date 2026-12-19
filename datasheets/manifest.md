@@ -43,7 +43,23 @@ Verified 23 October 2026.
 | --- | --- | --- | --- | --- | --- | --- |
 | 74HC00 / 74HCT00 | Nexperia | 74HC00; 74HCT00 — Quad 2-input NAND gate | Rev. 11, 29 Apr 2025 | <https://www.nexperia.com/products/analog-logic-ics/logic/gates/nand-gates/serie/74hc00-74hct00> | nexperia-74hc00.pdf | Ch. 2 logic levels, noise margins, timing |
 
-## Chapter 3 — logic families
+## Chapter 3 — transistor circuits cookbook
+
+Verified 19 December 2026.
+
+| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2N3904 | onsemi | NPN General-Purpose Amplifier | 2N3904/D Rev. 3, Oct 2024 | onsemi.com, document 2N3904/D | onsemi-2n3904.pdf | Ch. 3 Recipes 1–3, 5–7 |
+| 2N3906 | onsemi | General Purpose Transistors, PNP Silicon | 2N3906/D Rev. 4, Feb 2010 | onsemi.com, document 2N3906/D | onsemi-2n3906.pdf | Ch. 3 Recipe 2 |
+| BS170 | onsemi | Small Signal MOSFET | BS170/D Rev. 7, Nov 2017 | onsemi.com, document BS170/D | onsemi-bs170.pdf | Ch. 3 Recipe 1 (Rds(on) at 10 V only) |
+| BSS138 | onsemi | N-Channel Logic Level Enhancement Mode FET | BSS138/D Rev. 7, Apr 2024 | onsemi.com, document BSS138/D | onsemi-bss138.pdf | Ch. 3 Recipes 1, 3, 7 |
+| BSS84 | onsemi | P-Channel Enhancement Mode FET | BSS84/D Rev. 5, Oct 2021 | onsemi.com, document BSS84/D | onsemi-bss84-ch03.pdf | Ch. 3 Recipe 2 |
+| IRLZ44N | Infineon | IRLZ44NPbF | Rev. 2.1, 12 Aug 2026 | infineon.com, IRLZ44N product page | infineon-irlz44n.pdf | Ch. 3 Recipes 1, 3 |
+| TIP120 | onsemi | TIP120–TIP127 Plastic Medium-Power Complementary Silicon Transistors | TIP120/D Rev. 10, Jun 2024 | onsemi.com, document TIP120/D | onsemi-tip120.pdf | Ch. 3 Recipes 3–4 |
+| DN2530 | Microchip | N-Channel Depletion-Mode Vertical DMOS FET | DS20005451A, 2016 | microchip.com, document DS20005451A | microchip-dn2530.pdf | Ch. 3 Recipe 5 |
+| LND150 | Microchip | LND150/LND250 N-Channel Depletion-Mode DMOS FETs | DS20005454A, 2018 | microchip.com, document DS20005454A | microchip-lnd150.pdf | Ch. 3 Recipe 5 |
+
+## Chapter 6 — logic families (formerly Chapter 3)
 
 Verified 23–24 October 2026.
 
