@@ -1,0 +1,103 @@
+{
+    "appendices": [
+        {
+            "file": "appendices/A-74xx-reference.md",
+            "id": "A",
+            "title": "74xx reference table"
+        },
+        {
+            "file": "appendices/B-obsolete-parts.md",
+            "id": "B",
+            "title": "Obsolete and hard-to-find parts"
+        },
+        {
+            "file": "appendices/C-glossary.md",
+            "id": "C",
+            "title": "Glossary"
+        },
+        {
+            "file": "appendices/D-bibliography.md",
+            "id": "D",
+            "title": "Bibliography and further reading"
+        },
+        {
+            "file": "appendices/E-package-reference.md",
+            "id": "E",
+            "title": "Package reference"
+        },
+        {
+            "file": "appendices/F-oscilloscope.md",
+            "id": "F",
+            "title": "Getting started with an oscilloscope"
+        }
+    ],
+    "chapters": [
+        {
+            "file": "chapters/00-preface.md",
+            "id": "preface",
+            "number": 0,
+            "title": "Preface"
+        },
+        {
+            "file": "chapters/01-transistors-as-switches.md",
+            "id": "transistors-as-switches",
+            "title": "Transistors as switches"
+        },
+        {
+            "file": "chapters/02-from-a-switch-to-a-gate.md",
+            "id": "from-a-switch-to-a-gate",
+            "title": "From a switch to a gate"
+        },
+        {
+            "file": "chapters/03-transistor-circuits-cookbook.md",
+            "id": "transistor-circuits-cookbook",
+            "title": "Transistor circuits cookbook"
+        },
+        {
+            "file": "chapters/04-audio-amplifiers.md",
+            "id": "audio-amplifiers",
+            "title": "Audio amplifiers"
+        },
+        {
+            "file": "chapters/05-oscillators.md",
+            "id": "oscillators",
+            "title": "Oscillators"
+        },
+        {
+            "file": "chapters/06-logic-families-through-history.md",
+            "id": "logic-families-through-history",
+            "title": "Logic families through history"
+        },
+        {
+            "file": "chapters/07-the-74-series-in-practice.md",
+            "id": "the-74-series-in-practice",
+            "title": "The 74 series in practice"
+        },
+        {
+            "file": "chapters/08-combinational-building-blocks.md",
+            "id": "combinational-building-blocks",
+            "title": "Combinational building blocks"
+        },
+        {
+            "file": "chapters/09-combinational-building-blocks-on-the-bench.md",
+            "id": "combinational-building-blocks-on-the-bench",
+            "title": "Combinational building blocks on the bench"
+        },
+        {
+            "file": "chapters/10-sequential-logic.md",
+            "id": "sequential-logic",
+            "title": "Sequential logic"
+        },
+        {
+            "file": "chapters/11-clocks.md",
+            "id": "clocks",
+            "title": "Clocks"
+        },
+        {
+            "file": "chapters/12-microcontroller-clock-module.md",
+            "id": "microcontroller-clock-module",
+            "title": "Microcontroller clock module"
+        }
+    ],
+    "comment": "The book's table of contents as data. Chapter numbers are derived from position in this list, never stored per chapter: insert a chapter here, rename the files after it, and run npm run check:book. The VitePress sidebar is generated from this file; README.md mirrors it for GitHub readers and the checker verifies the mirror."
+}

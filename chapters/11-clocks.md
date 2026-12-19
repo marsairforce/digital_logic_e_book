@@ -1,8 +1,8 @@
-# Chapter 8 — Clocks: from blinking to timekeeping
+# Chapter 11 — Clocks: from blinking to timekeeping
 
 ## Purpose
 
-Chapter 7 gave a circuit memory and a clock just good enough
+Chapter 10 gave a circuit memory and a clock just good enough
 to run it. This chapter asks what a clock is really worth:
 how steady it is, how far it drifts, and what it takes to
 keep time instead of merely blinking. After this chapter the
@@ -18,11 +18,11 @@ truth, the text says so.
 
 ## Prerequisites
 
-- Chapter 7: latches, flip-flops, counters, and the clock the
+- Chapter 10: latches, flip-flops, counters, and the clock the
   bench build already uses
 - Chapter 2: resistor-capacitor charging, thresholds, and the
   Schmitt-trigger idea the 555 echoes
-- Chapters 1 and 5: the 5 V bench, decoupling, and reading a
+- Chapters 1 and 8: the 5 V bench, decoupling, and reading a
   datasheet table with its conditions
 
 ## You will need
@@ -45,17 +45,17 @@ rather than smoothed over, and the distributor listing
 TI confirmation.
 
 - 1 x NE555P (TI, PDIP-8): the 1 Hz clock of Build 1, already owned
-  from Chapter 7
+  from Chapter 10
 - 1 x TLC555CP (TI, PDIP-8), optional: verified substitute for the
   NE555P, for driving HC logic directly; see the level note in Build
   3
 - 1 x SN74HC14N (TI, PDIP-14): buffers the 555 output in Build 3, as
-  in Chapter 7; a second chip is needed only if the Chapter 7
+  in Chapter 10; a second chip is needed only if the Chapter 10
   counter stays built alongside
 - 1 x SN74HC4040N (TI, PDIP-16): divide-by-4096 divider in Build 3,
-  already owned from Chapter 7
+  already owned from Chapter 10
 - 2 x CD74HC390E (TI, PDIP-16): seconds counters, one per clock in
-  Build 4; one is already owned from Chapter 7
+  Build 4; one is already owned from Chapter 10
 - 1 x SN74HCU04N (TI, PDIP-14): unbuffered hex inverter, the Pierce
   oscillator amplifier of Build 2; CD74HCU04E (TI, PDIP-14) is the
   alternate orderable
@@ -95,26 +95,25 @@ TI confirmation.
   the 150 kΩ resistor
 - 1 x resistor 1 kΩ, 1/4 W, plus 1 x resistor 15 kΩ, 1 x trimmer
   potentiometer 10 kΩ, and 1 x capacitor 10 nF, film or ceramic: the
-  Chapter 7 4096 Hz clock values, reused in Build 3
+  Chapter 10 4096 Hz clock values, reused in Build 3
 - 1 x capacitor 0.01 µF, ceramic: 555 CONT (pin 5) decoupling, in
   every 555 build
 - 1 x capacitor 0.1 µF, ceramic, plus 1 x capacitor 1 µF,
   electrolytic: 555 supply decoupling, close to pins 8 and 1; see
   Build 1
 - 1 x capacitor 100 nF, ceramic, per IC: decoupling, one at every
-  chip, as in Chapters 5-7
+  chip, as in Chapters 8-10
 - 1 x capacitor 10 µF, electrolytic: bulk decoupling across the 5 V
   rails near the supply entry, polarity observed
 - 10 x red LED, 5 mm or 3 mm: eight BCD monitor LEDs for Build 4,
   plus check LEDs for Builds 1-3
 - 10 x resistor 1 kΩ, 1/4 W: LED series resistors
 - 2 x resistor 10 kΩ, 1/4 W: RESET pull-up and RESET series resistor
-  in the Chapter 7 debouncer, reused for the common start in Build 4
+  in the Chapter 10 debouncer, reused for the common start in Build 4
 - 1 x capacitor 0.1 µF (100 nF), ceramic: RESET debounce capacitor,
-  from Chapter 7
+  from Chapter 10
 - 1 x pushbutton, normally-open momentary, through-hole: manual
-  RESET, from Chapter 7
-- Pierce resistors: NOT LISTED. No Pierce resistor values are
+  RESET, from Chapter 10 — Pierce resistors: NOT LISTED. No Pierce resistor values are
   specified as build instructions in this chapter; the theory
   section states the feedback-resistor DESIGN VALUES and the
   unresolved series-resistor discrepancy plainly, and Build 2
@@ -126,7 +125,7 @@ TI confirmation.
 
 What you already own from earlier chapters, not a new purchase:
 breadboard, jumper wire, 5 V supply, multimeter, the NE555P, the
-74HC14, the 4040, one 390, the Chapter 7 4096 Hz clock parts, the
+74HC14, the 4040, one 390, the Chapter 10 4096 Hz clock parts, the
 debouncer parts, 100 nF capacitors and 1 kΩ resistors if bought in
 bulk, and red LEDs. The genuinely new purchases are the HCU04, the
 4060, the 74, the second 390, and the crystals; the TLC555CP is
@@ -161,7 +160,7 @@ Corporation is marked Obsolete; order the TI listing.
 ### The 555 in depth
 
 The 555 is an analogue chip with a digital soul: two
-comparators, an SR flip-flop of the kind Chapter 7 teaches
+comparators, an SR flip-flop of the kind Chapter 10 teaches
 from gates, and a discharge transistor, with switching levels
 fixed by an internal three-resistor divider. Philips
 application note AN170 (Dec 1988) dates its introduction to
@@ -169,7 +168,7 @@ mid-1972. It belongs in this book because it is the cheapest
 honest way to get a slow, visible clock, and because its
 insides are a worked example of the latch and threshold ideas
 the reader already owns. It is not a logic family, and its
-output levels are not logic levels. Chapter 7 used it
+output levels are not logic levels. Chapter 10 used it
 shallowly, as a clock source; this section goes deep, because
 every shortcut the 555 invites — an untrimmed capacitor, a
 floating pin, a direct drive into logic — is a fault the
@@ -184,7 +183,7 @@ between lines. This chapter uses the NE555P as its primary
 part, with the TLC555CP named as the verified substitute, and
 names the part every time a number depends on which one is
 fitted. The choice is deliberate: the NE555 is the part
-Chapter 7's bench already uses through a buffer gate, and its
+Chapter 10's bench already uses through a buffer gate, and its
 drift is specified where the TLC555's is not — proved in the
 accuracy section below rather than asserted here.
 
@@ -827,7 +826,7 @@ teaches.
 
 #### The output-level problem, and the CMOS comparison
 
-Chapter 7 states the problem; this section gives the numbers
+Chapter 10 states the problem; this section gives the numbers
 behind it without re-deciding the solution. The bipolar
 NE555's HIGH output is not rail-to-rail. The exact table
 values, read directly from TI SLFS022I §7.4 and SLFS022K §5.5
@@ -859,8 +858,8 @@ inputs, whose VIH is about 2.0 V. TTL-compatible does not
 imply HC-compatible — the single most common misreading in
 555 tutorials.
 
-Chapter 7's solution stands: buffer the bipolar 555 output
-through a spare 74HC14 gate, and cross-refer to Chapter 7
+Chapter 10's solution stands: buffer the bipolar 555 output
+through a spare 74HC14 gate, and cross-refer to Chapter 10
 rather than re-deciding it here. The CMOS alternative is a
 part whose output clears the HC requirement by specification
 — but "rail-to-rail" means different things in each
@@ -965,7 +964,7 @@ needs no analogue caveats: feed any astable output into a
 toggling flip-flop (one half of a 74HC74, or a 74HC390 ÷2
 section) and take the flip-flop output. Toggling gives
 exactly 50% duty at half the frequency, regardless of input
-duty, by the definition of toggling and Chapter 7's
+duty, by the definition of toggling and Chapter 10's
 flip-flop behaviour. One extra chip section, exact result, no
 diode-drop arithmetic. The three manufacturer analogue
 circuits below are distinct circuits with distinct formulas;
@@ -1053,7 +1052,7 @@ verified.
 
 ### What a crystal is: a tuning fork you cannot see
 
-Chapter 7 gave you two clocks. The 74HC14 RC oscillator, with
+Chapter 10 gave you two clocks. The 74HC14 RC oscillator, with
 f ~ 1.10 / (R x C) as a DERIVED ESTIMATE carrying roughly a
 factor-of-two uncertainty, is right for tones and blink rates and
 wrong for a wall clock. The 555, in the section just before this
@@ -1192,7 +1191,7 @@ else.
 ### The inverter must be unbuffered: the 74HCU04
 
 Three parts that all say "hex inverter" are not interchangeable
-here. This is the chapter's equivalent of Chapter 7's 74HC109
+here. This is the chapter's equivalent of Chapter 10's 74HC109
 trap, and the reader's first instinct, to reuse the 74HC14 already
 on the bench, is the wrong one. Head it off now.
 
@@ -1713,7 +1712,7 @@ by 2^n. Nexperia (Rev. 7) calls them Q3 to Q9 and Q11 to Q13, with
 Qn dividing by 2^(n+1). The silicon is the same counter; only the
 labels differ, because Nexperia counts stages from Q0 while TI
 counts from Q1. This book uses **Nexperia numbering throughout**,
-to match the counter numbering already used in Chapters 6 and 7,
+to match the counter numbering already used in Chapters 9 and 10,
 and gives **pin numbers plus division ratios every time**, so a
 reader holding a TI chip, whose datasheet labels are one higher,
 still wires to the right pin. A bare Q-number in prose, without
@@ -2015,7 +2014,7 @@ design, not by measurement.
 A crystal gives you far too many cycles a second. A clock
 needs one. Between the two stands division: a chain of
 counters, each dividing the frequency it receives, until
-the output blinks once a second. Chapter 7 taught
+the output blinks once a second. Chapter 10 taught
 counters; this section uses them as dividers, and the
 whole subject is one idea — factoring. A total division
 is factored into stage divisions that real parts provide,
@@ -2026,7 +2025,7 @@ clock runs at double speed, or 5% slow, and no trimming
 of the crystal will fix it, because the error is
 arithmetic, not analogue.
 
-Names follow Chapter 7: outputs are named the Nexperia
+Names follow Chapter 10: outputs are named the Nexperia
 way, so output Qn divides by 2 to the power (n + 1) —
 Q0 divides by 2, Q13 divides by 16384. TI's 4060
 datasheet numbers each output one higher than this book
@@ -2041,7 +2040,7 @@ shift even though the pins do not.
 #### The divider parts
 
 Four parts do the dividing. The 4040 and 4020 are long
-binary ripple dividers from Chapter 7. The 390 is the
+binary ripple dividers from Chapter 10. The 390 is the
 decimal divider: it divides by 10, which no binary part
 can do. The 4060 is a 14-stage binary divider with an
 oscillator stage built in; its oscillator circuit
@@ -2073,13 +2072,13 @@ Q11, with CLK for CP and CLR for MR (TI SN74HC4040,
 SCLS160D, September 2003); the pins are identical. The
 bench buy is the SN part: SN74HC4040N in PDIP-16 is
 ACTIVE per TI's packaging addendum of 8 January 2026, as
-Chapter 7 states. Nexperia DIP is gone: the Rev. 8
+Chapter 10 states. Nexperia DIP is gone: the Rev. 8
 revision history records the removal of the N variants
 on 3 February 2016, and the ordering table lists
 surface-mount only. CD74HC4040E in PDIP-16 is ACTIVE per
 TI's packaging addendum of 20 October 2026, so the CD part
 is a verified second DIP route — but this book still
-recommends the SN part as the bench buy, as Chapter 7
+recommends the SN part as the bench buy, as Chapter 10
 states. One description sentence in the
 CD datasheet (TI CD74HC4040, SCHS203E, November 1998 –
 July 2022) states the wrong
@@ -2115,7 +2114,7 @@ pin-for-pin identical to the Nexperia part (TI
 CD74HC4020, SCHS201C, February 1998, revised October
 2003). The bench route is CD74HC4020E in PDIP-16,
 ACTIVE per TI's packaging addendum of 15 July 2026, as
-Chapter 7 states; Nexperia DIP was removed on
+Chapter 10 states; Nexperia DIP was removed on
 3 February 2016, as for the 4040. The TI first output Q1'
 is identical in phase and polarity to the Nexperia Q0: both
 are the buffered, non-inverted divide-by-2 output of the
@@ -2213,7 +2212,7 @@ finishes the 32.768 kHz chain below. Note its edge: the
 opposite of the four dividers above. Tie its unused CLR
 and PRE inputs HIGH, and never leave its D or CLK
 inputs floating. The PDIP route is the SN74HC74N, and
-Chapter 7 introduced the part.
+Chapter 10 introduced the part.
 
 #### Cascading: multiply the divisions, factor the total
 
@@ -2302,7 +2301,7 @@ must coincide.
 | 390, divide-by-2 section nQ0 | Falling edge | 50% | Toggle |
 | 390, divide-by-5 section nQ3 | Falling edge | Not 50% | Sequence-dependent |
 | 74HC74 toggle Q | Rising edge | 50% | Q-bar wired to D |
-| 4017, any Qn (Chapter 7) | Rising edge (CP0) | 10% | HIGH for 1 of 10 states |
+| 4017, any Qn (Chapter 10) | Rising edge (CP0) | 10% | HIGH for 1 of 10 states |
 | 4017, Q5-9 (Nexperia) | Rising edge (CP0) | 50% | HIGH for states 0–4 |
 
 Duty matters in two bench situations: an LED driven
@@ -2464,7 +2463,7 @@ need the same clock signal, fanned out, not two outputs
 of one counter.
 
 A synchronous counter — the 74HC161 and 74HC163 of
-Chapter 7 — clocks all its flip-flops from one shared
+Chapter 10clocks all its flip-flops from one shared
 edge, so its outputs change together. That simultaneity
 matters when the count word is read or decoded while
 counting, when several counters must stay in step, when
@@ -2513,7 +2512,7 @@ strobes" (Philips 74HC/HCT93, December 1990). OnSemi's
 4060 sheet carries the same warning for decoded outputs
 (MC74HC4060A/D, Rev. 3). Nexperia's 191 sheet says not
 to use its terminal-count output as a clock, "because
-it is subject to decoding spikes." Chapter 7's Q6 runt
+it is subject to decoding spikes." Chapter 10's Q6 runt
 is the same lesson from the ripple side: a 4017
 truncated by wiring Q6 to its reset produces a
 self-terminating pulse whose width is a propagation
@@ -2524,7 +2523,7 @@ class as the 16 ns minimum pulse width a clock input
 needs, with the corners overlapping, so whether it
 registers is a matter of individual chip speed, not
 design. The loop itself is not a specified datasheet
-parameter. Chapter 7 takes its divide-by-6 tick from
+parameter. Chapter 10 takes its divide-by-6 tick from
 Q0's rising edge after reset, not from Q6, and this
 chapter follows the same rule.
 
@@ -2545,7 +2544,7 @@ flip-flop clocked by the real clock. Never use it as
 the clock.
 
 One exception proves the rule, and it must be explicit
-or the reader will think Chapter 7's bench violates it.
+or the reader will think Chapter 10's bench violates it.
 Decoding ripple outputs to display a count — LEDs, a
 display decoder — is acceptable at human-visible rates,
 because a roughly 100 ns glitch is invisible to the eye
@@ -2557,7 +2556,7 @@ First, slow edges: the 4020, 4040, and 390 clock inputs
 are ordinary logic inputs, not Schmitt triggers, and a
 slow edge can double-clock them. Never drive a clock
 input directly from a slow analogue edge — buffer it
-through a Schmitt-trigger gate, the Chapter 7 bench
+through a Schmitt-trigger gate, the Chapter 10 bench
 pattern of the 555 through a spare 74HC14 gate. Divider
 Q outputs driving the next stage are always fast
 enough, so output-to-clock chains never have this
@@ -2568,13 +2567,13 @@ reset inputs LOW, unused clock inputs HIGH so the
 section never sees a falling edge, 74HC74 CLR and PRE
 HIGH — and never leave an input floating.
 
-Chapter 7's divide-by-60 chains are the application of
+Chapter 10's divide-by-60 chains are the application of
 everything in this section, and they are not re-derived
 here. Four 4017s take 1 Hz to minutes and hours —
 divide by 10, divide by 6, divide by 10, divide by 6 —
 using cascading, truncation by the Q6 runt, and the tick
 taken from a single output's edge. The derivation stands
-in Chapter 7; this section supplied the principles
+in Chapter 10; this section supplied the principles
 behind it.
 
 ### Temperature compensation and the accuracy ladder
@@ -3013,7 +3012,7 @@ the enable wiring from the chosen part's datasheet,
 never from habit.
 
 The supply-voltage trap is the NE555 problem again,
-wearing a different hat — Chapter 7's bench met it
+wearing a different hat — Chapter 10's bench met it
 first. Most TCXOs are 3.3 V parts: the ASTX-H12 runs
 on 3.3 V (2.97 to 3.63 V), as do the ECS parts, and the
 Epson parts run on 1.7 to 3.63 V. A 3.3 V HCMOS TCXO
@@ -3022,7 +3021,7 @@ supply, about 2.97 V, which is below the 74HC
 input-HIGH requirement of about 3.5 V at a 5 V supply.
 Driving 5 V 74HC inputs directly from a 3.3 V TCXO is
 marginal by specification. The fixes are the same
-family as Chapter 7's: 74HCT inputs with TTL
+family as Chapter 10's: 74HCT inputs with TTL
 thresholds, a level shifter, or a 5 V-tolerant
 CMOS-output part. This section designs none of those
 interfaces; it records that a TCXO build for the 5 V
@@ -3273,7 +3272,7 @@ Four builds, in order, each one reusing the last: a 555 clock, a
 crystal oscillator, the divider chains that turn fast clocks into
 visible blinks, and the comparison run that makes the accuracy
 ladder visible. Build in stages, and prove each stage before adding
-the next, exactly as in Chapter 7: a fault found at the stage where
+the next, exactly as in Chapter 10: a fault found at the stage where
 it was introduced is a five-minute fix, and the same fault found at
 the end is a hunt through the whole board. Every check below uses a
 multimeter, a stopwatch, or LEDs. Nothing here needs an
@@ -3290,7 +3289,7 @@ from a forum schematic and call it this chapter's build.
 
 ### Build 1: the 555 clock at 1 Hz
 
-Build the 555 astable at 1 Hz, directly, with no divider. Chapter 7
+Build the 555 astable at 1 Hz, directly, with no divider. Chapter 10
 ran the 555 at about 4096 Hz and divided down; here the blink itself
 is the clock, so every error in the timing network shows in the
 count. That is the point: this build teaches what an RC clock is
@@ -3628,7 +3627,7 @@ Division ratios are exact. A divider does not drift, does not need
 trimming, and multiplies the crystal's accuracy down to human speed
 without degrading it. The reader proves each ratio by counting,
 which turns the divider chain into its own test equipment. Two
-chains are specified here: the Chapter 7 chain, proved already, and
+chains are specified here: the Chapter 10 chain, proved already, and
 the 4060 chain from the 32.768 kHz crystal. The divider wiring in
 both chains is pin-verified and complete. The crystal connections to
 the 4060 wait with Build 2; the 4060 divider section itself can be
@@ -3655,15 +3654,15 @@ is not brought out. A reader counting "each stage halves it" will
 think the chain is broken at exactly that step. It is not broken;
 the tap does not exist.
 
-Chain A: the Chapter 7 chain, 555 to 1 Hz. The NE555 astable at
+Chain A: the Chapter 10 chain, 555 to 1 Hz. The NE555 astable at
 about 4096 Hz - RA 1 kΩ, RB 15 kΩ fixed plus the 10 kΩ trimmer, C 10
 nF film or ceramic, THRES shorted to TRIG, RESET tied to VCC, CONT
-to ground through 10 nF, as wired in Chapter 7 - feeds one spare
+to ground through 10 nF, as wired in Chapter 10feeds one spare
 74HC14 gate, and that gate's output feeds the 4040 CP (pin 10). The
 buffer is not decorative. A bipolar NE555 output is not guaranteed
-into HC inputs, as Chapter 7 establishes in its output-level
+into HC inputs, as Chapter 10 establishes in its output-level
 section: the 555's HIGH sits well below the rail under load, and
-plain 74HC inputs at 5 V need about 3.5 V. Chapter 7 routes the 555
+plain 74HC inputs at 5 V need about 3.5 V. Chapter 10 routes the 555
 through a spare HC14 gate, whose output is a full CMOS swing, and
 this chapter does exactly the same. Do not re-decide it, and never
 power the 555 from a higher supply to fix its HIGH level while the
@@ -3681,7 +3680,7 @@ by 2), GND pin 8, VCC pin 16. Leave unused Q outputs unconnected;
 outputs may float, inputs may not. At a correct 4096 Hz input, Q8 is
 8 Hz, Q9 is 4 Hz, Q10 is 2 Hz, and Q11 is 1 Hz. Trim the 555 until
 Q11 blinks once per second against a stopwatch over 60 seconds,
-exactly as in Chapter 7 Stage 0, and do not proceed until it does.
+exactly as in Chapter 10 Stage 0, and do not proceed until it does.
 The faster checkpoints are the ladder: Q10 blinks twice per second,
 Q9 four times per second at the limit of comfortable counting, and a
 multimeter frequency range, if fitted, reads about 8 Hz on Q8 and
@@ -3806,10 +3805,10 @@ The setup. Two 1 Hz clocks side by side, each driving its own
 seconds counter: Clock A is the 555 clock of Build 1, trimmed to 1
 Hz at the start of the run; Clock B is the crystal clock of Builds 2
 and 3, untrimmed, because it needs no trim. Each clock drives one
-CD74HC390 wired as in Chapter 7 - units decade and tens decade on
+CD74HC390 wired as in Chapter 10units decade and tens decade on
 eight BCD LEDs - so each side has its own two-digit seconds display.
 Start both counters together: wire all four MR pins, both decades of both 390s, to the same
-debounced RESET output from Chapter 7 (10 kΩ pull-up, 10 kΩ series
+debounced RESET output from Chapter 10 (10 kΩ pull-up, 10 kΩ series
 resistor, 0.1 µF to ground into one 74HC14 gate, HIGH means
 pressed), hold RESET, release it, and start the stopwatch at the
 same moment. The two clocks are compared to each other, not to true
@@ -3963,7 +3962,7 @@ the TLC555's 10 kΩ pull-up example to the NE555.
 logic.** At 5 V and 100 mA source current, NE555 VOH is
 2.75 V minimum against the 74HC VIH requirement of about
 3.5 V, and no datasheet row covers the light-load case.
-Buffer through a spare 74HC14 gate, as Chapter 7 does.
+Buffer through a spare 74HC14 gate, as Chapter 10 does.
 "TTL-compatible" does not imply HC-compatible: TTL VIH is
 about 2.0 V.
 
@@ -4158,17 +4157,17 @@ charging-circuit trap on top.
   18 September 2026.
 - TI, SN74HC14, SCLS085L, Rev. L (February 2025); Nexperia,
   74HC14 product data sheet, Rev. 6 — HC14 pins and buffer use,
-  as cited in Chapter 7.
+  as cited in Chapter 10.
 - TI, SN74HC161, SCLS297D, Rev. D (September 2003) — carry
   glitch note, 18 MHz application limit, cascade principle.
   Search extract.
 - Nexperia, 74HC163 product data sheet, Rev. 4 (28 December
   2015) — synchronous cascade principle. Banked from the
-  Chapter 7 research.
+  Chapter 10 research.
 - Nexperia, 74HC191 product data sheet, Rev. 5 (13 August
   2019); TI, SN74HC191, SCLS121D, Rev. D (December 1982, rev.
   October 2003) — terminal-count output warning. Banked from
-  the Chapter 7 research.
+  the Chapter 10 research.
 - Nexperia, 74HC4017 product data sheet, Rev. 8 (27 March
   2024) — CP0/MR timing bounding the Q6 runt; Q5-9 output.
   Search extract.
@@ -4176,7 +4175,7 @@ charging-circuit trap on top.
   warning, quoted.
 - Nexperia, 74HC365 product data sheet, Rev. 4 (27 January
   2016) — 74HC input levels.
-- Chapter 7 of this book — CD74HC4020E ACTIVE per TI addendum
+- Chapter 10 of this book — CD74HC4020E ACTIVE per TI addendum
   15 July 2026, SN74HC4040N ACTIVE per TI addendum 8 January
   2026, divide-by-60 chains, 555-through-HC14 bench pattern.
 - ST, AN2867, DocID 15287, Rev. 16 (August 2022) — Pierce

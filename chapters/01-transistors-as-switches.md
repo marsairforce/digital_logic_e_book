@@ -255,7 +255,7 @@ BC846BPN.
 
 Dual packages — two transistors in one SOT-363 — are not a curiosity.
 Keep them in mind; when we build gates from discrete transistors in
-Chapter 3, and complementary pairs after that, they are how the part
+Chapter 6, and complementary pairs after that, they are how the part
 count stays sane.
 
 For MOSFETs:

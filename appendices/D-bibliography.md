@@ -21,7 +21,7 @@ are usually fine, and often much cheaper second-hand.
   3rd edition, Cambridge University Press, 2015,
   ISBN 978-0-521-80926-9 — the depth reference: transistor and
   device chapters especially, and the classic one-page logic-family
-  comparison Chapter 3's table is modelled on.
+  comparison Chapter 6's table is modelled on.
 - Ronald J. Tocci, Neal S. Widmer and Gregory L. Moss,
   *Digital Systems: Principles and Applications*, 12th edition,
   Pearson, 2016, ISBN 978-0-13-422013-0 — the bench-and-technician
@@ -55,9 +55,9 @@ chapter as due for a fix.
 
 ## History
 
-### The Apollo Guidance Computer (Chapter 3)
+### The Apollo Guidance Computer (Chapter 6)
 
-Chapter 3's RTL material rests on the AGC being built entirely from
+Chapter 6's RTL material rests on the AGC being built entirely from
 dual 3-input NOR gates. These are the sources behind that claim, in
 the order to read them:
 
@@ -81,12 +81,12 @@ the order to read them:
   goes to be checked.
   <https://virtualagc.github.io/virtualagc/ElectroMechanical.html>
 
-### The 74181 ALU (Chapter 5)
+### The 74181 ALU (Chapter 8)
 
 - Texas Instruments, *SN54181, SN54LS181, SN74181, SN74LS181 —
   Arithmetic Logic Units/Function Generators*, SDLS136,
   December 1972, revised March 1988 — the datasheet, and the
-  authority for the function table Chapter 5 works through. Read
+  authority for the function table Chapter 8 works through. Read
   the table for the exact variant in hand: the active-high and
   active-low columns are easy to swap, and the chapter's warnings
   about carry polarity come straight from here.
@@ -94,7 +94,7 @@ the order to read them:
   and why it's so strange", March 2017 — why the 32 functions are
   not arbitrary: the 16 logic functions are every Boolean function
   of two variables, and the arithmetic functions are those same
-  functions added to A. The explanation Chapter 5 borrows.
+  functions added to A. The explanation Chapter 8 borrows.
   <https://www.righto.com/2017/03/inside-vintage-74181-alu-chip-how-it.html>
 - Ken Shirriff, "Inside the 74181 ALU chip: die photos and reverse
   engineering", January 2017 — the chip opened up: the gate

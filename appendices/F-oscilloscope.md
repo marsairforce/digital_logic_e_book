@@ -47,7 +47,7 @@ you should know about before you trust a waveform:
   faster than that, so this class of scope shows you *that* an
   edge happened and roughly when, never the edge's true shape.
   Propagation-delay measurements in nanoseconds are bench-scope
-  work, which is why Chapter 6 proves carry delay by counting
+  work, which is why Chapter 9 proves carry delay by counting
   instead.
 - **Sample rate.** The headline figure (48 MSa/s on the 6022BE)
   is a maximum, not a promise. OpenHantek6022 deliberately caps
@@ -206,30 +206,30 @@ understand slowly, now visible:
    output snaps, and the two thresholds the chapter derives —
    about 2.1 V rising, 1.3 V falling — become readings off a
    screen instead of arithmetic.
-3. **Switch bounce (Chapter 7).** Single trigger, a few
+3. **Switch bounce (Chapter 10).** Single trigger, a few
    milliseconds per division, probe on the raw switch contact.
    Press once and count the edges. Then probe the debounced
    output and watch the same press produce exactly one. This is
    the measurement the whole debouncing discussion rests on, and
    no meter can show it.
-4. **The 555 (Chapter 8).** Channel 1 on the output, channel 2
+4. **The 555 (Chapter 11).** Channel 1 on the output, channel 2
    on the timing capacitor. The capacitor's exponential charge
    and discharge between the 1/3 and 2/3 thresholds, and the
    output flipping at each crossing, is the entire theory of the
    chapter in one picture.
-5. **A counter dividing (Chapter 7).** Clock on channel 1, a
+5. **A counter dividing (Chapter 10).** Clock on channel 1, a
    counter output on channel 2. Division ratios, duty cycle and
    the ripple counter's staggered edges are all directly
    countable, and two channels make "which edge caused which"
    a look instead of an argument.
-6. **The module clock's STEP burst (Chapter 9).** Single trigger
+6. **The module clock's STEP burst (Chapter 12).** Single trigger
    on the clock output, press STEP, and count the pulses in the
    burst. The firmware contract — exactly N pulses, parked LOW
    afterwards — becomes something you can verify rather than
    believe.
 
 And one negative example, deliberately: the carry delay in
-Chapter 6 and the crystal drive level in Chapter 8 stay
+Chapter 9 and the crystal drive level in Chapter 11 stay
 unmeasurable on this class of scope, for the bandwidth and
 loading reasons above. Knowing what your instrument cannot show
 is part of using it.

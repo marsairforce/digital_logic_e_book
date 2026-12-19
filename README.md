@@ -1,8 +1,9 @@
 # A Book to Learn Digital Logic and Electronics
 
 A practical handbook of digital logic, written from the bench up: starting
-with the transistor as a switch, building logic gates from real components,
-walking through the logic families of each era, and arriving at working
+with the transistor as a switch, putting transistors to work in practical
+circuits, amplifiers and oscillators, building logic gates from real
+components, walking through the logic families of each era, and arriving at working
 systems — adders, an ALU, counters and clocks — built from 74-series parts.
 
 The approach is plain language and hands-on, in the spirit of Forrest Mims'
@@ -24,13 +25,16 @@ chapter ends with its sources.
 
 1. [Transistors as switches](chapters/01-transistors-as-switches.md)
 2. [From a switch to a gate](chapters/02-from-a-switch-to-a-gate.md)
-3. [Logic families through history](chapters/03-logic-families-through-history.md)
-4. [The 74 series in practice](chapters/04-the-74-series-in-practice.md)
-5. [Combinational building blocks](chapters/05-combinational-building-blocks.md)
-6. [Combinational building blocks on the bench](chapters/06-combinational-building-blocks-on-the-bench.md)
-7. [Sequential logic: memory, counters and clocks](chapters/07-sequential-logic.md)
-8. [Clocks: from blinking to timekeeping](chapters/08-clocks.md)
-9. [Microcontroller clock module](chapters/09-microcontroller-clock-module.md)
+3. [Transistor circuits cookbook](chapters/03-transistor-circuits-cookbook.md)
+4. [Audio amplifiers](chapters/04-audio-amplifiers.md)
+5. [Oscillators](chapters/05-oscillators.md)
+6. [Logic families through history](chapters/06-logic-families-through-history.md)
+7. [The 74 series in practice](chapters/07-the-74-series-in-practice.md)
+8. [Combinational building blocks](chapters/08-combinational-building-blocks.md)
+9. [Combinational building blocks on the bench](chapters/09-combinational-building-blocks-on-the-bench.md)
+10. [Sequential logic: memory, counters and clocks](chapters/10-sequential-logic.md)
+11. [Clocks: from blinking to timekeeping](chapters/11-clocks.md)
+12. [Microcontroller clock module](chapters/12-microcontroller-clock-module.md)
 
 ### Appendices
 
@@ -39,6 +43,7 @@ chapter ends with its sources.
 - [Appendix C — Glossary](appendices/C-glossary.md)
 - [Appendix D — Bibliography and further reading](appendices/D-bibliography.md)
 - [Appendix E — Package reference](appendices/E-package-reference.md)
+- [Appendix F — Getting started with an oscilloscope](appendices/F-oscilloscope.md)
 
 ## How this repo is organised
 

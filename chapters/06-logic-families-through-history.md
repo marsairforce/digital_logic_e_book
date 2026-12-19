@@ -1,4 +1,4 @@
-# Chapter 3 — Logic families through history
+# Chapter 6 — Logic families through history
 
 Status: draft
 Source material: [notes/logic_recipe_book.md](../notes/logic_recipe_book.md),
@@ -182,7 +182,7 @@ The original 7400 (1964) ran at the textbook figures of about
 **10 ns** of propagation delay for about **10 mW** per gate — an
 order of magnitude faster than the RTL and DTL it replaced, and TTL
 ate the industry. Everything you know about 74-series part numbers
-starts here, and Chapter 4 walks the subfamilies. The one you will
+starts here, and Chapter 7 walks the subfamilies. The one you will
 actually meet on a bench today is **74LS** (low-power Schottky),
 the 1980s default: here are its real numbers, from the onSemi
 datasheet (References), at 5 V. (The standard 7400 differs mainly
@@ -449,7 +449,7 @@ ground) with enough current and the SCR fires, shorting VCC to
 ground until power is cycled — or until something melts. The rule
 is simple and absolute: **no input may exceed the supply rails**,
 and series resistors on inputs that might see abuse are cheap
-insurance. Chapter 4 covers protection properly.
+insurance. Chapter 7 covers protection properly.
 
 ### The families at a glance
 
@@ -533,7 +533,7 @@ inputs. Then the Apollo exercise: the AGC built *everything*
 from NOR gates, so build everything from yours. Wire two of your
 NOR gates as inverters (tie both inputs together) and put them
 after a third NOR to make an OR; cross-couple two NORs into an
-SR latch (Chapter 7 will name it properly — for now, just notice
+SR latch (Chapter 10 will name it properly — for now, just notice
 that it *remembers*). Count the transistors. The AGC's engineers
 counted a few thousand dual-NOR ICs; you will understand, in your
 fingers, why they picked exactly one gate and learned it
@@ -555,7 +555,7 @@ teach what fifty years of engineering did with it.
   parts (and a pull-up) when outputs must share a line.
 - **Family numbers lie; schematics don't.** A 74HC86 is CMOS,
   not TTL. The "74" prefix is a pinout promise, not a physics
-  promise — Chapter 4 sorts the subfamilies properly.
+  promise — Chapter 7 sorts the subfamilies properly.
 - **Don't compare families on speed alone.** ECL wins every
   speed race and loses every power budget; 4000-series CMOS
   loses every speed race and wins every battery. The right

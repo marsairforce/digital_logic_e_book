@@ -4,6 +4,7 @@
 // VS Code preview); this folder only describes how they are dressed up as
 // an e-book. Keep it that way: no book content lives here.
 import { defineConfig } from 'vitepress'
+import manifest from '../book-manifest.json'
 
 export default defineConfig({
   title: 'A Book to Learn Digital Logic and Electronics',
@@ -46,76 +47,25 @@ export default defineConfig({
       },
     ],
 
-    // Mirrors the README's Contents list — the README stays the one
-    // source of truth for what the book contains; update both together.
+    // Generated from book-manifest.json: chapter numbers are derived
+    // from manifest order, so inserting a chapter renumbers the sidebar
+    // by itself. README.md mirrors the manifest for GitHub readers;
+    // scripts/check-book-structure.mjs verifies the mirror.
     sidebar: [
       {
         text: 'The book',
-        items: [
-          { text: 'Preface', link: '/chapters/00-preface' },
-          {
-            text: '1. Transistors as switches',
-            link: '/chapters/01-transistors-as-switches',
-          },
-          {
-            text: '2. From a switch to a gate',
-            link: '/chapters/02-from-a-switch-to-a-gate',
-          },
-          {
-            text: '3. Logic families through history',
-            link: '/chapters/03-logic-families-through-history',
-          },
-          {
-            text: '4. The 74 series in practice',
-            link: '/chapters/04-the-74-series-in-practice',
-          },
-          {
-            text: '5. Combinational building blocks',
-            link: '/chapters/05-combinational-building-blocks',
-          },
-          {
-            text: '6. Combinational building blocks on the bench',
-            link: '/chapters/06-combinational-building-blocks-on-the-bench',
-          },
-          {
-            text: '7. Sequential logic',
-            link: '/chapters/07-sequential-logic',
-          },
-          {
-            text: '8. Clocks',
-            link: '/chapters/08-clocks',
-          },
-          {
-            text: '9. Microcontroller clock module',
-            link: '/chapters/09-microcontroller-clock-module',
-          },
-        ],
+        items: manifest.chapters.map((chapter, index) => ({
+          text:
+            index === 0 ? chapter.title : `${index}. ${chapter.title}`,
+          link: '/' + chapter.file.replace(/\.md$/, ''),
+        })),
       },
       {
         text: 'Appendices',
-        items: [
-          {
-            text: 'A — 74xx reference table',
-            link: '/appendices/A-74xx-reference',
-          },
-          {
-            text: 'B — Obsolete and hard-to-find parts',
-            link: '/appendices/B-obsolete-parts',
-          },
-          { text: 'C — Glossary', link: '/appendices/C-glossary' },
-          {
-            text: 'D — Bibliography and further reading',
-            link: '/appendices/D-bibliography',
-          },
-          {
-            text: 'E — Package reference',
-            link: '/appendices/E-package-reference',
-          },
-          {
-            text: 'F — Getting started with an oscilloscope',
-            link: '/appendices/F-oscilloscope',
-          },
-        ],
+        items: manifest.appendices.map((appendix) => ({
+          text: `${appendix.id} — ${appendix.title}`,
+          link: '/' + appendix.file.replace(/\.md$/, ''),
+        })),
       },
       {
         text: 'About this book',

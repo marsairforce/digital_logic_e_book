@@ -23,10 +23,13 @@ wearing working clothes.
 
 ## How to use this book
 
-The chapters form a ladder, and each one stands on the last: transistors
-become switches, switches become gates, gates become families, families
-become systems — adders, an ALU, counters and clocks. Read in order the
-first time. After that, the book is a handbook: the 74xx reference table
+The chapters form a ladder, and each one stands on the last: junctions
+and diodes become transistors, transistors become switches and practical
+circuits, amplifiers and oscillators show the analogue life in between,
+switches become gates, gates become families, families become systems —
+adders, an ALU, counters and clocks. Read in order the first time; the
+transistor cookbook in Chapter 3 is also built to be raided recipe by
+recipe. After that, the book is a handbook: the 74xx reference table
 in Appendix A and the glossary in Appendix C are there to be reached for
 mid-build.
 
@@ -43,7 +46,7 @@ Conventions used throughout:
   from.
 - The default supply is 5 V and the default logic family is 74HC, because
   that is the friendliest place to learn. Where 3.3 V changes the answer,
-  the book says so explicitly — Chapter 4 deals with mixing the two.
+  the book says so explicitly — Chapter 7 deals with mixing the two.
 
 Safety: everything in this book is low-voltage, battery-or-bench-supply
 work. Nothing here touches mains electricity. Even so, treat a shorted
@@ -66,7 +69,7 @@ those builds are built with.
   fault. One board is enough to start; a second earns its keep when you
   want the last build to stay built while you start the next.
 - **Power.** 5 V to start — a USB breadboard supply is enough, and a
-  bench supply is the upgrade for later. 3.3 V arrives in Chapter 4, and
+  bench supply is the upgrade for later. 3.3 V arrives in Chapter 7, and
   the same supply that gives you 5 V usually gives you 3.3 V beside it.
 - **Hook-up wire.** Solid-core, tinned, in several colours — one colour
   per signal makes a breadboard readable, and tinned wire does not
@@ -89,7 +92,7 @@ those builds are built with.
   part — SOIC, TSSOP and the like — and present it on a DIP footprint
   your breadboard accepts. The usual distributors sell them ready-made,
   and they are the answer for the day a part you need has no DIP version
-  at all. Chapter 4 explains why that day keeps coming.
+  at all. Chapter 7 explains why that day keeps coming.
 
 **Nice to have:**
 
@@ -188,11 +191,11 @@ Three behaviours explain almost every capacitor in this book:
 
 - A capacitor resists changes in voltage across it. Charge has to flow
   in or out to change that voltage, and that takes time. This is why
-  capacitors set timing: the clock circuits in Chapter 7 are, at heart,
+  capacitors set timing: the clock circuits in Chapter 10 are, at heart,
   a capacitor charging through a resistor until a threshold trips.
 - A capacitor blocks steady direct current once charged, but passes
   *changes*. It is why a capacitor across a chip's power pins — the
-  decoupling capacitor of Chapter 4 — can swallow a sudden gulp of
+  decoupling capacitor of Chapter 7can swallow a sudden gulp of
   current demand without the supply voltage sagging.
 - A polarised capacitor (most electrolytics) must be connected the right
   way round. Reversed, they can vent or burst. Respect the stripe.
