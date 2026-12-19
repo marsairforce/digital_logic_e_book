@@ -168,10 +168,10 @@ def ecl_nor():
     # collector resistors to VCC (ground rail)
     sch.place("my:VCC", "#PWR01", "VCC", 42.0, 52.0, ref_hide=True)
     sch.place("my:R", "R1", "220", 42.0, 44.0)
-    sch.place("my:VCC", "#PWR02", "VCC", 70.0, 52.0, ref_hide=True)
-    sch.place("my:R", "R2", "220", 70.0, 44.0)
+    sch.place("my:VCC", "#PWR02", "VCC", 71.905, 52.0, ref_hide=True)
+    sch.place("my:R", "R2", "220", 71.905, 44.0)
     sch.wire((42.0, 49.46), (42.0, 46.54))
-    sch.wire((70.0, 49.46), (70.0, 46.54))
+    sch.wire((71.905, 49.46), (71.905, 46.54))
     # differential pair: Q1A/Q1B inputs (left, spaced wide), Q2 reference
     sch.place("my:NPN", "Q1A", "2N3904", 26.0, 30.0)
     sch.place("my:NPN", "Q1B", "2N3904", 54.0, 30.0)
@@ -182,7 +182,6 @@ def ecl_nor():
     sch.wire((42.0, 37.0), (42.0, 41.46))         # -> R1
     sch.wire((71.905, 33.81), (71.905, 37.0))     # ref node -> Q4 base tap
     sch.wire((71.905, 37.0), (71.905, 41.46))
-    sch.wire((71.905, 41.46), (70.0, 41.46))      # ref node -> R2
     sch.wire((27.905, 26.19), (55.905, 26.19))    # common emitters
     sch.wire((55.905, 26.19), (64.0, 26.19))
     sch.wire((64.0, 26.19), (71.905, 26.19))
