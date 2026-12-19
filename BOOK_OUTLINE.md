@@ -159,7 +159,8 @@ drivers (NPN/PNP, enhancement NMOS/PMOS), relay/solenoid/motor drivers
 with flyback protection, followers and Darlington/Sziklai boosters,
 constant-current sources and sinks including depletion-mode devices,
 reverse-polarity protection and load switches, open-collector/open-drain
-interfacing. Skeleton in `chapters/03-transistor-circuits-cookbook.md`.
+interfacing. Drafted and merged 2026-12-19
+(`chapters/03-transistor-circuits-cookbook.md`).
 
 ### Chapter 4 — Audio amplifiers
 
@@ -169,7 +170,8 @@ stages, followers, differential pairs, feedback in plain language, and
 output-stage classes A, B, AB, C and D (E/F/G/H as a recognition box).
 Bench build: a small headphone/loudspeaker amplifier; the author's
 TL071-plus-bipolar Class AB tin amplifier is the bench example.
-Skeleton in `chapters/04-audio-amplifiers.md`.
+Drafted 2026-12-19 on branch `ch04-amplifiers-draft`
+(`chapters/04-audio-amplifiers.md`).
 
 ### Chapter 5 — Oscillators
 

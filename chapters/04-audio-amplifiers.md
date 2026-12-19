@@ -115,12 +115,17 @@ over 10 kΩ from 12 V, putting the base at 12 × 10/57 ≈ 2.1 V.
 The emitter sits one diode drop below, ≈1.4 V, across 220 Ω +
 820 Ω = 1.04 kΩ, so the emitter — and roughly the collector —
 current is 1.4 V / 1.04 kΩ ≈ 1.4 mA. That is the Q point marked
-on the curves: Ic ≈ 1.4 mA, and Vce = 12 − 1.4 mA × 5.7 kΩ
-≈ 4.2 V. The divider draws 12 V / 57 kΩ ≈ 210 µA, fifteen times
-the base current (Ic/β ≈ 14 µA at β = 100), so the base voltage
-is set by the resistors, not by the transistor's mood. That ratio
-— divider current at least ten times base current — is the rule
-that makes bias repeatable from one 2N3904 to the next.
+on the curves. The divider draws 12 V / 57 kΩ ≈ 210 µA, fifteen
+times the base current (Ic/β ≈ 14 µA at β = 100), so the base
+voltage is set mostly by the resistors, not by the transistor's
+mood. That ratio — divider current at least ten times base
+current — is the rule that makes bias repeatable from one 2N3904
+to the next. Mostly, not exactly: the base current still loads
+the divider and pulls the base down by about a tenth of a volt,
+so on the bench expect Ic nearer 1.3 mA and Vce around 4.5 V
+rather than the first-pass figures. The correction is small
+precisely because the divider is stiff; with a megohm divider it
+would run the show.
 
 Notice what the emitter resistor does. If the transistor warms up
 and tries to conduct more, the emitter voltage rises, Vbe falls,
@@ -161,8 +166,10 @@ clipping means the Q point is off. Your ears hear both as
 harshness long before a meter complains.
 
 **Bench test:** build it, power it from 12 V, and measure before
-listening: base ≈2.1 V, emitter ≈1.4 V, collector ≈5.6 V. If
-those three numbers are right, the stage is right. Then feed it
+listening: base ≈2.0 V, emitter ≈1.3 V, collector ≈5.9 V (the
+divider-loading correction above; a high-β sample sits a little
+closer to the first-pass 2.1 / 1.4 / 5.6 V). If those three
+numbers are in that neighbourhood, the stage is right. Then feed it
 music at low level through C1 and listen at OUT through a
 high-impedance headphone or into the bench amplifier below. It
 will be quiet and a bit thin — it is a voltage amplifier, not a
@@ -376,9 +383,10 @@ sets the gain — see below; leave it out for the first power-up.
 (26 dB); with 10 µF between them, 200 (46 dB); a resistor in
 series with C2 gives anything between (TI's example: 1.2 kΩ
 for gain ≈ 50). Start at gain 20: 50 mV RMS in gives 1 V RMS
-out, which into 8 Ω is 125 mW — the exact condition at which TI
-specifies 0.2% typical THD at 6 V. The headline number needs its
-conditions read aloud: the familiar "700 mW" belongs to the
+out, which into 8 Ω is 125 mW — the output level at which TI
+specifies 0.2% typical THD (that figure is measured at a 6 V
+supply; on 9 V the same output sits further from clipping).
+The headline number needs its conditions read aloud: the familiar "700 mW" belongs to the
 LM386N-3 at 9 V into 8 Ω at **10% THD**, which is not hi-fi, it
 is a square wave with ambitions. The N-1 grade is specified
 325 mW typical at 6 V, also at 10% THD; the N-4 is the
