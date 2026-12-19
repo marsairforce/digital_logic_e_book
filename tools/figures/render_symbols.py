@@ -189,19 +189,19 @@ def draw_mosfet_full(ax, pmos=False):
     ax.plot([0.88, 0.88], [0, src_y], color=EDGE, lw=LW)
     ax.plot([0.88], [src_y], marker="o", color=EDGE, markersize=5)
     if pmos:   # body arrow OUT, away from the channel
-        arrowhead(ax, (0.62, 0), (1, 0), length=0.30, half_width=0.09)
+        arrowhead(ax, (0.62, 0), (1, 0), length=0.38, half_width=0.12)
         top, bottom = "S", "D"
     else:      # body arrow IN, toward the channel
-        arrowhead(ax, (0.30, 0), (-1, 0), length=0.30, half_width=0.09)
+        arrowhead(ax, (0.30, 0), (-1, 0), length=0.38, half_width=0.12)
         top, bottom = "D", "S"
     # body diode on the right, between the rails, pointing up:
     # triangle (anode, bottom) -> bar (cathode, top)
-    ax.plot([1.05, 1.05], [-1.08, -0.28], color=EDGE, lw=LW)
-    ax.plot([1.05, 1.05], [0.28, 1.08], color=EDGE, lw=LW)
-    ax.add_patch(plt.Polygon([(0.82, -0.28), (1.28, -0.28),
-                              (1.05, 0.16)], closed=True,
+    ax.plot([1.05, 1.05], [-1.08, -0.20], color=EDGE, lw=LW)
+    ax.plot([1.05, 1.05], [0.20, 1.08], color=EDGE, lw=LW)
+    ax.add_patch(plt.Polygon([(0.88, -0.20), (1.22, -0.20),
+                              (1.05, 0.14)], closed=True,
                              facecolor="white", edgecolor=EDGE, lw=LW))
-    ax.plot([0.82, 1.28], [0.28, 0.28], color=EDGE, lw=LW + 0.6)
+    ax.plot([0.88, 1.22], [0.20, 0.20], color=EDGE, lw=LW + 0.6)
     ax.text(-1.48, 0, "G", ha="center", va="center",
             fontsize=13, fontweight="bold")
     ax.text(0.68, 1.28, top, ha="center", va="center",
