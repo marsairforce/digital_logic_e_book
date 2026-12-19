@@ -285,6 +285,60 @@ in a circuit where a diode sits and is bought where diodes are
 bought — a reminder that package and pin count do not tell you what
 is inside.
 
+#### The band gap, and why LEDs have colours
+
+One idea sits underneath everything above, and it is worth naming
+before the transistor arrives: the **band gap**. In a single atom,
+electrons occupy discrete energy levels, and when one falls from a
+higher level to a lower one it emits a photon of exactly the energy
+difference — which is why an element's emission spectrum is a set of
+sharp lines at specific wavelengths, not a smear. Here is hydrogen's,
+from the author's Periodic Lab application (data: NIST Atomic Spectra
+Database):
+
+![Hydrogen emission spectrum in Periodic Lab: sharp lines, the strongest at 656.3 nm in the red](../images/ch01-periodic-lab-spectrum.png)
+
+In a crystal, billions of atoms sit close enough that their discrete
+levels broaden into **bands** of allowed energies, separated by a gap
+of forbidden energies. The lower **valence band** is full; the upper
+**conduction band** is where electrons are free to move and carry
+current; the energy needed to promote an electron across the gap is
+the band gap, $E_g$. Doping, from the Preface, is the art of placing
+extra levels inside that gap so carriers are available without paying
+the full promotion price. Heat and light can pay it too: a photon
+with at least $E_g$ of energy can lift an electron across, which is
+the photodiode and the solar cell; an electron falling back across
+can emit that energy as a photon, which is the LED.
+
+Photon energy and wavelength are locked together:
+
+$$E \text{ (eV)} \approx \frac{1240}{\lambda \text{ (nm)}}$$
+
+So the red hydrogen line in the screenshot, 656.3 nm, is a 1.89 eV
+photon — and a red LED, emitting near that wavelength, needs roughly
+1.9 V across it before it conducts usefully. That is not a
+coincidence or a rule of thumb; it is energy conservation. Each
+electron crossing the junction can give up at most the energy the
+supply handed it, $eV$, and the photon it emits costs $E_g$. Blue
+light near 450 nm costs 2.76 eV, hence blue and white LEDs dropping
+around 3 V; infrared at 940 nm costs 1.32 eV, hence IR LEDs dropping
+around 1.2–1.4 V. The LED row of the family table is this equation
+wearing colours.
+
+Silicon's band gap is 1.12 eV, corresponding to about 1100 nm —
+infrared, beyond the red end of the screenshot. Worse, silicon's gap
+is **indirect**: the electron and hole sit at different momenta, so
+recombination must also involve a lattice vibration to conserve
+momentum, making light emission vanishingly unlikely. That is why
+silicon makes superb transistors and hopeless LEDs, why LED materials
+are compound semiconductors like gallium arsenide (1.42 eV, direct
+gap) and gallium nitride (3.4 eV, direct, the blue/white LED
+material), and why the 0.7 V knee of a silicon diode is smaller than
+its 1.12 V band gap: the built-in barrier of a doped junction is the
+band gap minus the doping offsets on each side. The diode curve you
+traced above is, at bottom, a picture of electrons being pushed over
+a barrier whose height the band gap set.
+
 #### Why this comes first
 
 Every later chapter spends diodes. Chapter 3 puts one across every
