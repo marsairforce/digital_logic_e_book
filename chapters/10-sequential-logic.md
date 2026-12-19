@@ -1,4 +1,4 @@
-# Chapter 7 — Sequential logic: memory, counters and clocks
+# Chapter 10 — Sequential logic: memory, counters and clocks
 
 ## Purpose
 
@@ -11,7 +11,7 @@ chapter keeps only the clock its bench needs.
 
 ## Prerequisites
 
-- Chapter 5: combinational blocks
+- Chapter 8: combinational blocks
 
 ## You will need
 
@@ -36,7 +36,7 @@ what to match, not the letters after the number.
 - 8 x red LED, 5 mm or 3 mm: BCD monitor, units Q0-Q3
   and tens Q0-Q3
 - 9 x resistor 1 kΩ, 1/4 W: eight LED series resistors
-  (about 2.3 mA each, by the Chapter 5 LED calculation)
+  (about 2.3 mA each, by the Chapter 8 LED calculation)
   plus the 555 RA
 - 1 x resistor 15 kΩ, 1/4 W: 555 RB, fixed part
 - 1 x trimmer potentiometer 10 kΩ: 555 RB, trim part,
@@ -549,7 +549,7 @@ a picture; the numbers belong to the setup.
 
 Once you can read Figure 7-3, you can read any timing diagram in
 any datasheet. They all use the same five pieces of vocabulary,
-and from here on this book will assume you can. Chapter 8's 555
+and from here on this book will assume you can. Chapter 11's 555
 waveforms use the same language with an analogue signal added —
 the capacitor voltage is a curve rather than a step, but the
 edges and delays work the same way.
@@ -1719,7 +1719,7 @@ capacitor, whose tolerance and leakage would dominate the
 accuracy, and it gives no intermediate test frequencies.
 The divider version costs one extra chip and one trim
 step, and in return it teaches division as a concept, it
-reuses a chip already met in Chapter 6, and it gives a
+reuses a chip already met in Chapter 9, and it gives a
 ladder of test points: at a correct 4096 Hz input, the
 4040's Q8 is 8 Hz, Q9 is 4 Hz, Q10 is 2 Hz, and Q11 is
 1 Hz. Each of those can be checked by counting blinks or
@@ -1985,7 +1985,7 @@ its self-terminating behaviour is checked by watching
 59 go to 00, not by inspecting nanoseconds.
 
 **Ripple delay scales with the job.** The same ripple
-delay that was the whole point of Chapter 6's
+delay that was the whole point of Chapter 9's
 carry-delay race, where nanoseconds were measurable,
 is utterly negligible at 1 Hz: the 4040's Q11 lags its
 clock by roughly 100 ns (DERIVED ESTIMATE from the
@@ -2201,6 +2201,6 @@ which it should be at each count.
   SN74HC4040N PDIP listing, Q11 pin 1, CP pin 10,
   MR pin 11.
 - TI, SN74HC08N / SN74HC32N — DIP orderables as listed
-  in this chapter, following Chapter 5's TI DIP pattern;
+  in this chapter, following Chapter 8's TI DIP pattern;
   gate-to-pin mappings per TI SCLS081J, Rev. J, February
   2025 (74HC08) and SCLS200F, Rev. F, April 2021 (74HC32).

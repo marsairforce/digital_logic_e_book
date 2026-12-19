@@ -5,10 +5,15 @@ book. It is not part of the published book text.
 
 ## The idea in one paragraph
 
-A practical handbook of digital logic, written from the bench up. It starts
-with the transistor as a switch, builds logic gates out of real, purchasable
-components, walks through the logic families of each era, and arrives at
-working digital systems — adders, an ALU, counters and clocks — built from
+A practical handbook of electronics and digital logic, written from the
+bench up. It started as crib notes for teaching the author's son from a
+couple of transistor and logic-gate projects; it has grown, honestly and
+on purpose, toward a bench-first companion in the territory of *The Art
+of Electronics*. It starts with junctions, diodes and the transistor as
+a switch, puts transistors to work in practical circuits, amplifiers and
+oscillators, builds logic gates out of real, purchasable components,
+walks through the logic families of each era, and arrives at working
+digital systems — adders, an ALU, counters and clocks — built from
 74-series parts. The tone models itself on Forrest Mims' *Getting Started in
 Electronics*: plain language, down to earth, every idea tied to something you
 can build and measure. Depth models itself on *The Art of Electronics*:
@@ -46,9 +51,12 @@ is introduced only when a worked example needs it.
    build from commodity parts that are in production and sourceable today.
    Obsolete parts are covered for history and recognition, and labelled as
    obsolete.
-4. **One ladder.** Each chapter depends only on chapters before it. A reader
-   who finishes Chapter 6 has built, in order: a switch, a gate, families of
-   gates, combinational systems, and sequential systems.
+4. **One ladder, with landings.** Each chapter depends only on chapters
+   before it. A reader who finishes Chapter 10 has built, in order: a
+   switch, a gate, practical transistor circuits, an amplifier, an
+   oscillator, families of gates, combinational systems, and sequential
+   systems. The cookbook chapter is also designed to be raided out of
+   order, recipe by recipe.
 5. **The author's bench is the example set.** Circuits come from real
    projects where possible — LED drivers, level shifters between 5 V and
    3.3 V logic, SPI peripherals — not from invented textbook examples.
@@ -57,7 +65,8 @@ is introduced only when a worked example needs it.
 
 In scope for this book:
 
-- Transistors (BJT and MOSFET) used as switches
+- Diodes and transistors (BJT and MOSFET): switches, practical circuits,
+  amplifiers and oscillators
 - Discrete and integrated logic gates
 - Logic families from RTL to modern CMOS, and the 74-series subfamilies
 - Combinational and sequential building blocks in 74-series parts
@@ -69,7 +78,8 @@ Deliberately out of scope, at least for a first edition:
 - Designing silicon / semiconductor fabrication
 - FPGA and HDL design (Verilog/VHDL) — a natural sequel, mentioned where a
   74-series design maps onto an FPGA equivalent
-- RF design — a natural companion volume
+- RF design beyond oscillator topology and recognition material — a
+  natural companion volume
 - Power electronics beyond an appendix pointer (GaN, SiC, IGBTs)
 
 ## Structure
@@ -93,6 +103,16 @@ Written, in `chapters/00-preface.md`.
 
 The foundation. Transistors are analogue devices; digital logic is what
 happens when we only use the fully-off and fully-on states.
+
+Approved expansion (2026-12-19), at the front of the chapter: the p-n
+junction and the diode properly introduced before transistor geometry —
+depletion region, forward/reverse bias, breakdown, the diode I-V curve,
+forward voltage at a stated current, dynamic resistance, leakage and
+junction capacitance — then the diode families the rest of the book
+uses: small-signal, rectifier, Schottky, Zener/avalanche, LED and
+photodiode, varactor, PIN, TVS/ESD and constant-current diodes. DTL in
+Chapter 6 is the first big payoff; flyback, clamping, level shifting
+and reverse-polarity protection follow.
 
 - Bipolar transistors: NPN and PNP, current control, base current, gain
   (hFE) and why gain in saturation is not the headline number
@@ -130,7 +150,38 @@ verification pass before publication.
 Source material: new writing, seeded by the gate theory in
 `notes/logic_recipe_book.md`
 
-### Chapter 3 — Logic families through history
+### Chapter 3 — Transistor circuits cookbook
+
+Approved 2026-12-19. A verbose, browsable recipe chapter: every recipe
+stands alone with schematic first, ingredients, method, worked values,
+substitutions, failure modes and a bench test. Low-side and high-side
+drivers (NPN/PNP, enhancement NMOS/PMOS), relay/solenoid/motor drivers
+with flyback protection, followers and Darlington/Sziklai boosters,
+constant-current sources and sinks including depletion-mode devices,
+reverse-polarity protection and load switches, open-collector/open-drain
+interfacing. Skeleton in `chapters/03-transistor-circuits-cookbook.md`.
+
+### Chapter 4 — Audio amplifiers
+
+Approved 2026-12-19. The transistor deliberately biased in its linear
+region: I-V curve families, load lines and quiescent points, gain
+stages, followers, differential pairs, feedback in plain language, and
+output-stage classes A, B, AB, C and D (E/F/G/H as a recognition box).
+Bench build: a small headphone/loudspeaker amplifier; the author's
+TL071-plus-bipolar Class AB tin amplifier is the bench example.
+Skeleton in `chapters/04-audio-amplifiers.md`.
+
+### Chapter 5 — Oscillators
+
+Approved 2026-12-19. Positive feedback and Barkhausen conditions,
+startup and amplitude limiting, relaxation oscillators (two-transistor
+astable, Schmitt RC, 555 pointer, ring oscillator), RC sine oscillators
+(phase-shift, Wien bridge), LC topologies (Colpitts, Hartley, Clapp,
+Armstrong), crystal/Pierce oscillators coordinated with Chapter 11 so
+the circuit is taught once, VCOs and PLLs as systems. Skeleton in
+`chapters/05-oscillators.md`.
+
+### Chapter 6 — Logic families through history
 
 One gate, six ways of building it. Each family gets the same treatment:
 the circuit, why it was invented, what it was good and bad at, and what
@@ -160,13 +211,13 @@ leads. Contrast with IBM's contemporary SLT hybrid modules (System/360,
 1964): discrete transistors and diodes on a ceramic substrate under a
 metal lid, chosen because IBM considered monolithic ICs too immature.
 Facts verified 2026-10-24; Appendix E's IC table carries the DIP
-dimensions, and Chapter 4 can use the pin counts without re-explaining
+dimensions, and Chapter 7 can use the pin counts without re-explaining
 them.
 
 Source material: `notes/logic_recipe_book.md`, `notes/logic_families.md`
 (first table)
 
-### Chapter 4 — The 74 series in practice
+### Chapter 7 — The 74 series in practice
 
 - A short history of the 7400 series and how to read a part number
 - The subfamilies: original TTL, 74S, 74LS, 74ALS, 74F, then CMOS —
@@ -182,7 +233,7 @@ Source material: `notes/logic_recipe_book.md`, `notes/logic_families.md`
 
 Source material: `notes/74xx_logic.md` (families and bridging sections)
 
-### Chapter 5 — Combinational building blocks
+### Chapter 8 — Combinational building blocks
 
 Systems that are pure functions of their inputs, assembled from the
 reference table: encoders and decoders, multiplexers and demultiplexers,
@@ -191,18 +242,18 @@ half, full, and the 74HC283 4-bit adder with fast carry.
 
 - Worked example: a multi-bit adder, then an ALU in the
   spirit of the 74181 built from 74HC parts — the builds
-  themselves are in Chapter 6
+  themselves are in Chapter 9
 
 Source material: `notes/74xx_logic.md` (list by function), new writing
 
-### Chapter 6 — Combinational building blocks on the bench
+### Chapter 9 — Combinational building blocks on the bench
 
-The bench companion to Chapter 5: Build A (4-bit adder on one
+The bench companion to Chapter 8: Build A (4-bit adder on one
 74HC283), Build B (8-bit adder from two), Build C (gate-level
 ALU), and the carry-chain race. Readers who do not build can
 skip this chapter; nothing later requires it.
 
-### Chapter 7 — Sequential logic: memory, counters and clocks
+### Chapter 10 — Sequential logic: memory, counters and clocks
 
 - Latches vs flip-flops: SR, D, JK; edge triggering; setup and hold at a
   level a bench builder can respect
@@ -215,6 +266,45 @@ skip this chapter; nothing later requires it.
 
 Source material: `notes/74xx_logic.md` (latches, flip-flops, counters,
 shift registers), new writing
+
+### Chapter 11 — Clocks
+
+555 timers, crystal oscillators applied to digital timekeeping, divider
+chains and the ten-minute comparison. Drafted in full in
+`chapters/11-clocks.md`; oscillator theory is taught in Chapter 5 and
+applied here.
+
+### Chapter 12 — Microcontroller clock module
+
+An Arduino Nano + LCD clock module replacing the 555 for the counter
+bench: STEP bursts, dual-phase clocks, encoder control. Drafted in
+`chapters/12-microcontroller-clock-module.md`; number and pin assignment
+still provisional, seven UNVERIFIED flags awaiting bench measurements
+or author decisions.
+
+### Parked future chapters (not numbered yet)
+
+Raised 2026-12-19, deliberately not inserted into the current numbering
+until their place in the ladder is decided:
+
+- **Transformers, inductors and magnetics** — inductance beyond the
+  Preface flywheel, cores and saturation, transformers, isolation,
+  flyback and forward converters at recognition level, and the variac
+  (variable autotransformer — not a varactor) with its mains-safety
+  consequences. This chapter would break the book's current
+  low-voltage-only promise, so it needs an explicit safety decision
+  before drafting.
+- **Power supplies** — rectification, filtering, linear regulation,
+  switch-mode conversion and bench supplies; the natural companion to
+  magnetics.
+- **Discrete-component field guide** — resistors, capacitors and
+  inductors as purchasable parts: types, tolerance, voltage/power
+  ratings, ESR, dielectric behaviour, saturation and selection. The
+  working decision is to teach selection at point of use (cookbook,
+  amplifiers, oscillators) and collect the reference tables in an
+  appendix, rather than front-load a components catalogue before
+  Chapter 2's gates. The Preface refresher already assumes the reader
+  has met these parts, Mims-style.
 
 ### Appendices
 
@@ -247,13 +337,13 @@ shift registers), new writing
 | --- | --- | --- |
 | `notes/transistor_theory.md` — BJT and MOSFET theory | Chapter 1 | Good draft; needs the regions correction and editing |
 | `notes/transistor_theory.md` — device tables | Chapter 1, worked tables | Good; verify each value against datasheets |
-| `notes/logic_recipe_book.md` — index matrix and NOT/NAND/NOR recipes | Chapter 3 | Good draft; AND/OR/XOR stubs to finish |
-| `notes/logic_recipe_book.md` — KiCad placeholders | Chapter 3 figures | Schematics to be drawn; files do not exist yet |
-| `notes/logic_families.md` — digital families table | Chapter 3 intro / Chapter 4 | Good summary table |
+| `notes/logic_recipe_book.md` — index matrix and NOT/NAND/NOR recipes | Chapter 6 | Good draft; AND/OR/XOR stubs to finish |
+| `notes/logic_recipe_book.md` — KiCad placeholders | Chapter 6 figures | Schematics to be drawn; files do not exist yet |
+| `notes/logic_families.md` — digital families table | Chapter 6 intro / Chapter 7 | Good summary table |
 | `notes/logic_families.md` — power switching table | Out of scope; hold for appendix or a later work | Parked |
 | `notes/74xx_logic.md` — list by function | Appendix A | Strong raw material; links point to local PDFs not in the repo — relink to manufacturers, fix scrambled rows (e.g. 74138) |
-| `notes/74xx_logic.md` — families notes and comparison table | Chapter 4 | Good draft; lively tone to keep, claims to verify |
-| `notes/74xx_logic.md` — bridging 5 V / 3.3 V | Chapter 4 | Good draft; includes author's own BSS138 and SPI circuits |
+| `notes/74xx_logic.md` — families notes and comparison table | Chapter 7 | Good draft; lively tone to keep, claims to verify |
+| `notes/74xx_logic.md` — bridging 5 V / 3.3 V | Chapter 7 | Good draft; includes author's own BSS138 and SPI circuits |
 | `notes/74xx_logic.md` — obsolete parts table | Appendix B | Good raw material; the "what counts as obsolete, per family" framing needs a short intro |
 | README | Book front page | Was a single line; now carries the table of contents |
 
@@ -317,7 +407,7 @@ configuration job rather than a rewrite:
 2. Chapter 1: edit `transistor_theory.md` into publishable form, with the
    regions correction and citations. Drafted — the datasheet verification
    of its device tables remains as its review pass.
-3. Chapter 3 recipes: finish AND/OR/XOR, draw the first KiCad schematics
+3. Chapter 6 recipes: finish AND/OR/XOR, draw the first KiCad schematics
    (RTL, TTL and CMOS NOT/NAND/NOR) to prove the figures pipeline.
 4. Appendix A: clean and re-verify the 74xx table, fix links.
 5. Chapters in order from there.
@@ -326,8 +416,8 @@ configuration job rather than a rewrite:
 
 - Title: keep "A book to learn digital logic and electronics", or pick a
   sharper working title?
-- Is the build-along ALU the Chapter 5 centrepiece, or a standalone project
-  chapter of its own after Chapter 6?
+- Is the build-along ALU the Chapter 8 centrepiece, or a standalone project
+  chapter of its own after Chapter 9?
 - Target reader's bench: assume a 5 V supply and 74HC as the default family
   throughout, introducing 3.3 V where it matters — yes?
 - Any interest in worked examples from the radio/RC projects in later

@@ -1,4 +1,4 @@
-# Chapter 5 — Combinational building blocks
+# Chapter 8 — Combinational building blocks
 
 Status: draft
 Source material: [notes/74xx_logic.md](../notes/74xx_logic.md) (list by function);
@@ -10,14 +10,13 @@ Assemble gates into systems whose outputs are pure functions of their
 inputs — selecting, routing, comparing and adding — and finish with
 the design of a multi-bit adder growing into an ALU.
 
-The builds themselves are in Chapter 6, which stands apart on
-purpose: if you are reading for the ideas, skip ahead to Chapter 7
-— nothing later in the book requires having built the Chapter 6
+The builds themselves are in Chapter 9, which stands apart on
+purpose: if you are reading for the ideas, skip ahead to Chapter 10 — nothing later in the book requires having built the Chapter 9
 circuits.
 
 ## Prerequisites
 
-- Chapter 4: choosing parts and families
+- Chapter 7: choosing parts and families
 
 ## Theory
 
@@ -515,7 +514,7 @@ chapter bit 0 is the least-significant bit. Nexperia numbers
 that bit 1 (A1, B1, S1) through bit 4; TI numbers it bit 0
 (A0, B0, S0) through bit 3. Same pins, different labels — a
 reader cross-checking TI against Nexperia should expect this,
-and the bench build in Chapter 6 uses the bit-0 convention.
+and the bench build in Chapter 9 uses the bit-0 convention.
 
 **Pinout — 74HC283, 16-pin DIP.** Read this from the
 datasheet's pin-configuration figure, not from bit order,
@@ -561,7 +560,7 @@ Output drive is ±4 mA recommended per pin (VOH minimum
 IOL = 4 mA), with an absolute maximum of ±25 mA per pin and
 ±50 mA total through VCC or GND per package — the whole
 adder's LED load has to stay inside that 50 mA package
-budget, and the bench build in Chapter 6 does, with room to spare.
+budget, and the bench build in Chapter 9 does, with room to spare.
 Quiescent supply current is 8 µA maximum at 6 V and 25 °C
 (80 µA maximum over −40 to +85 °C, 160 µA over −40 to
 +125 °C). Input leakage is ±0.1 µA typical, ±1.0 µA maximum —
@@ -613,7 +612,7 @@ outputs at 5 V; the plain HC part is the default for a 5 V
 CMOS bench.
 
 The bipolar comparison, in one paragraph, because it is the
-same speed/power trade Chapter 3 and 4 already established,
+same speed/power trade Chapter 6 and 7 already established,
 shown here with one number per family: the **74LS283 is still
 ACTIVE at TI** (SN74LS283N, PDIP) and is about twice as fast
 on the carry path as the HC part at 5 V (C0 → C4 maximum
@@ -1348,7 +1347,7 @@ operations; the select lines do the rewiring, electrically, on
 every cycle. That is the whole idea, and it is the idea a CPU
 is built around: the control unit does not build a new adder
 for every instruction, it tells one ALU which operation to do
-this time. Chapter 3's layers of abstraction are back, one
+this time. Chapter 6's layers of abstraction are back, one
 level up: gates make an adder, an adder plus some gates make an
 ALU, and an ALU plus registers and control make a CPU.
 
@@ -1609,7 +1608,7 @@ becomes worth one paragraph and one chip.
 ## Worked example
 
 Add two 4-bit numbers by hand through the 74HC283 logic,
-including the carry chain, then wire it in Chapter 6 (Build A) and check. The
+including the carry chain, then wire it in Chapter 9 (Build A) and check. The
 numbers are **7 + 1 = 8** — chosen because the carry has to
 travel: 7 is 0111, so adding 1 flips three bits in a row and
 the carry ripples through the whole nibble. If you can follow
@@ -1729,7 +1728,7 @@ chapter recommends these spot checks, not all 512.
   glue logic — an address decoder, a control line aggregated from
   three conditions.
 - The ALU is one circuit with a menu: the 74181 taught a generation
-  what that means, and the gate-level build in Chapter 6 (seven
+  what that means, and the gate-level build in Chapter 9 (seven
   chips, five operations) is the honest modern version — the HC181
   itself is unobtainable, so we build the idea instead of buying
   the chip.

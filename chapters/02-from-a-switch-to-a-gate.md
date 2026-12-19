@@ -115,7 +115,7 @@ Two more numbers from the same table, worth meeting now:
   change — is typically **7 ns** at 5 V into a light 15 pF load
   (guaranteed maximum 23 ns at 4.5 V into 50 pF). Your discrete gate
   from Chapter 1 switches in microseconds on a good day. The chip is
-  roughly a hundred times faster, and Chapter 3 explains what it does
+  roughly a hundred times faster, and Chapter 6 explains what it does
   differently.
 
 And one human number to hold onto when the bands feel abstract: a
@@ -172,7 +172,7 @@ One fact to get right before anything else: this circuit is
 **non-inverting** — output HIGH when the input is HIGH, LOW when
 the input is LOW. Q1 inverts once and Q2 inverts again, and two
 inversions cancel. That is the *opposite* of the 74HC14, the IC
-Schmitt trigger Chapter 4 introduces, which inverts. If you expect
+Schmitt trigger Chapter 7 introduces, which inverts. If you expect
 the discrete circuit to invert and it does not, the circuit is not
 wrong — your expectation is.
 
@@ -206,7 +206,7 @@ smooths the bounce into a slow ramp; the Schmitt snaps the slow
 ramp into one clean edge. Both parts are needed, and the bench
 build below shows them working together.
 
-The idea survives into the IC world: Chapter 4's 74HC14 is this
+The idea survives into the IC world: Chapter 7's 74HC14 is this
 same circuit, shrunk into silicon, with thresholds in the same
 region — its datasheet (NXP, Rev. 6) quotes VT+ typ 2.38 V and
 VT− typ 1.40 V at 4.5 V, against our discrete ≈ 2.1 V and
@@ -266,7 +266,7 @@ nobody debugs a gate by thinking about doping. You work at the highest
 layer that still explains what you see, and you drop down a layer only
 when it stops explaining — when the LED drags the "high" down to
 2.2 V, the gate symbol has nothing to say, and the circuit underneath
-does. Chapter 3 will make the point again, louder: six different
+does. Chapter 6 will make the point again, louder: six different
 families, six different circuits, and the same NAND symbol on top of
 all of them. The symbol is the contract; the circuit is one way of
 keeping it.
@@ -277,7 +277,7 @@ One more layer up — the highest one, and the one everything else
 serves. A **bit** is a single yes-or-no: true or false, 1 or 0. Two
 values are the smallest distinction a physical device can make
 reliably — on or off, high or low — and they turn out to be enough
-for everything: two values can count (binary numbers; Chapter 5's
+for everything: two values can count (binary numbers; Chapter 8's
 adders do the counting) and two values can reason. The rules for
 reasoning with them are **Boolean algebra**, George Boole's 1854
 system: AND, OR and NOT are operations on truth values, and a truth
@@ -305,7 +305,7 @@ NOT: Ā means "not A". The ∪ and ∩ forms come from set theory — OR
 is union, AND is intersection — and ∨ and ∧ are the logician's
 version of the same two shapes. In plain text, where no overbar is
 available, NOT is written A′ (A prime) or ~A, and AND as A*B —
-which is how Chapter 3 writes the TTL XOR as Y = (A + B)·(A·B)′.
+which is how Chapter 6 writes the TTL XOR as Y = (A + B)·(A·B)′.
 
 So a gate is two agreements stacked. The first is the logic: which
 truth table this gate computes. The second is the *encoding*: which
@@ -320,12 +320,12 @@ as 0, with the forbidden zone between them. The noise margin is the
 slack that makes the agreement hold across real devices, real
 temperatures and real wiring.
 
-Hold that split in your head and Chapter 3 falls into place. Every
+Hold that split in your head and Chapter 6 falls into place. Every
 family in it computes the *same* truth tables — the logic does not
 change from RTL to CMOS. What changes is the encoding: the voltages
 that mean 0 and 1, and the circuits that pull the output between
 them. A logic family is a tribe that agrees on an encoding and on a
-way of keeping it. Chapter 3 meets six of them.
+way of keeping it. Chapter 6 meets six of them.
 
 ### Why NAND and NOR run the world
 
@@ -356,7 +356,7 @@ function whatsoever can be built from nothing but NAND gates:
 
 NOR has the same property (check it the same way — see Extensions).
 Logicians call this *functional completeness*; engineers call it "one
-part number on the shelf". When Chapter 5 starts assembling adders and
+part number on the shelf". When Chapter 8 starts assembling adders and
 an ALU, everything still traces back to this paragraph.
 
 ### Saying it like an engineer
@@ -397,19 +397,19 @@ promises. The two technologies in this chapter could not differ more:
   the limit is *capacitance*, not current: every input adds about
   3.5 pF plus wiring, and charging capacitance takes time, so big
   fan-outs get slow before they get wrong. Dozens of loads is
-  comfortable; hundreds wants a buffer (Chapter 4's job).
+  comfortable; hundreds wants a buffer (Chapter 7's job).
 - **Our discrete RTL gate**: every driven input draws real current —
   about 90 µA through its 47 kΩ base resistor when high (worked out
   below). Ten loads would ask ~0.9 mA of the driving gate's output,
   and that current arrives *through its 4.7 kΩ pull-up resistor*,
   dropping 0.9 mA × 4.7 kΩ ≈ 4.2 V on the way. The "high" would arrive
   as under a volt. RTL fan-out is single digits — one honest reason
-  the technology died. Chapter 3 tells the rest of that story.
+  the technology died. Chapter 6 tells the rest of that story.
 
 ## Worked example: designing the discrete NAND
 
 The series version, RTL-style (the full recipe treatment is
-Chapter 3's; here it is our specimen). A 4.7 kΩ pull-up resistor R1
+Chapter 6's; here it is our specimen). A 4.7 kΩ pull-up resistor R1
 holds the output high. Two 2N3904s, Q1 stacked over Q2, stand between
 the output and ground. Both must conduct to pull the output low —
 which is exactly NAND.
@@ -430,7 +430,7 @@ figure):
   measure 0.15–0.3 V, because at ~1 mA a real 3904 saturates more
   softly than its 10 mA datasheet line. Either way it is emphatically
   not 0 V — stacked switches stack their imperfections. Remember this
-  tax; Chapter 3 collects it across a whole logic family.
+  tax; Chapter 6 collects it across a whole logic family.
 
 **The base resistors.** Each transistor carries the same ~1 mA stack
 current. Chapter 1's forced gain of 10 asks for Ib ≈ 0.1 mA each:
@@ -558,7 +558,7 @@ hands. That difference — active pull-up *and* pull-down — is the
   gate half-on for as long as it lingers, wasting current the whole
   time. The discrete cure is in this chapter — the Schmitt trigger
   section above, which gives the input two thresholds instead of one —
-  and the IC version is Chapter 4's 74HC14.
+  and the IC version is Chapter 7's 74HC14.
 - **Stacked means summed.** Two saturated transistors gave us ~0.2–0.4
   V of "low". Three would give more. Series stacking spends noise
   margin; spend it knowingly.
@@ -593,7 +593,7 @@ hands. That difference — active pull-up *and* pull-down — is the
 - **Three inputs.** Stack a third transistor and a third base
   resistor. Predict the new VOL, then reflect: how tall can the stack
   get before the "low" stops being low enough to trust? (Real
-  families hit this wall — see Chapter 3, fan-in.)
+  families hit this wall — see Chapter 6, fan-in.)
 - **The other native gate.** Rebuild the bench gate with Q1 and Q2 in
   *parallel* instead of series, keeping everything else. Measure the
   truth table and confirm it is NOR.

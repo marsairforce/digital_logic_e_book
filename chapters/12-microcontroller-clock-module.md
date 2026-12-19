@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Chapters 6 to 8 gave you a bench that counts and a clock that
+Chapters 9 to 11 gave you a bench that counts and a clock that
 drives it: the 555, a divider chain, and eight LEDs that prove the
 counting works. This chapter replaces the 555 with something that
 does what a 555 cannot. It is a small microcontroller module that
@@ -44,13 +44,13 @@ the discrete logic of this book to the microcontroller world.
 
 ## Prerequisites
 
-- Chapters 6–7: the 5 V bench, decoupling, the 4040 divider, the
+- Chapters 9–10: the 5 V bench, decoupling, the 4040 divider, the
   390 counters, and the eight BCD monitor LEDs the module will
   drive. The module plugs into the bench you already built; it
   does not replace it.
-- Chapter 8: what a clock is worth — frequency, accuracy, and
+- Chapter 11: what a clock is worth — frequency, accuracy, and
   drift. This chapter's honesty about its own accuracy only makes
-  sense if you have read Chapter 8's ten-minute comparison.
+  sense if you have read Chapter 11's ten-minute comparison.
 - Chapter 2: reading a datasheet table with its conditions, and
   the Schmitt-trigger idea. You will meet datasheet numbers again
   in the first pages below, and the conditions they were measured
@@ -105,7 +105,7 @@ anywhere in this list: the research prices are snapshots dated
   24 pulses) are decoded from the Bourns ordering table
   (PEC11R, REV. 04/26) in "The rotary encoder".
 - 1 x pushbutton, normally-open momentary, through-hole: the
-  STEP button. A second button, distinct from the Chapter 7
+  STEP button. A second button, distinct from the Chapter 10
   RESET button.
 - 1 x pushbutton, normally-open momentary, through-hole: the
   step-size cycle button, same type as STEP. Each press advances
@@ -137,7 +137,7 @@ What you already own from earlier chapters, not a new
 purchase: breadboard, jumper wire, 5 V supply, multimeter,
 the SN74HC4040N, the CD74HC390E, the SN74HC14N, the
 SN74HC08N and SN74HC32N, eight red LEDs with 1 kΩ resistors,
-100 nF decoupling capacitors (one per IC), the Chapter 7
+100 nF decoupling capacitors (one per IC), the Chapter 10
 debouncer parts, and the 10 µF bulk capacitor. The NE555P and
 its timing parts are set aside for this build: the module
 takes the 555's place as the bench clock, and the 555 parts
@@ -252,7 +252,7 @@ last updated 2 March 2025), which works out to
 — about seven minutes a day worst case. For a bench clock
 that drives counters and blinking LEDs, plus or minus 0.5%
 is invisible. For a time reference, it is not: do not use
-this module as the reference in Chapter 8's ten-minute
+this module as the reference in Chapter 11's ten-minute
 comparison, where it would be the dominant error. The
 ESP32's crystal timebase is roughly a hundred times more
 accurate, and that is a genuine loss — accepted here because
@@ -973,7 +973,7 @@ bench circuit. The firmware contract is:
 #### 3.4 Checking single-step without an oscilloscope
 
 Feed the module's clock output into a counter you have already built
-(such as the Chapter 7 counter), put the module in stop mode, and
+(such as the Chapter 10 counter), put the module in stop mode, and
 press STEP 20 times slowly. The counter must advance by exactly 20.
 Then hold STEP down for 5 seconds: the counter must advance by
 exactly 1 more, and stop. Then press 20 more times: exactly 20 more.
@@ -984,7 +984,7 @@ edge is being treated as a press; (c) counts while held — the code is
 level-triggered, not edge-triggered; (d) no count at all on some
 presses — the press is being lost in the pulse queue, or the button
 wiring is intermittent. This counting test is the same shape as the
-Chapter 7 20-press test for the hardware debouncer, deliberately:
+Chapter 10 20-press test for the hardware debouncer, deliberately:
 you already know it.
 
 > **B3F pull-up position — resolved 2026-12-09.** With a 10 kΩ
@@ -1196,7 +1196,7 @@ book's banked CMOS research).
 
 The required range is set by the circuits this module must replace:
 about 1 Hz (the 1 Hz 555 anchor) up to the low MHz range (the
-Chapter 6 ring-oscillator races, ~18 MHz into the 4040, and the
+Chapter 9 ring-oscillator races, ~18 MHz into the 4040, and the
 4/8/16 MHz crystals). Timer1 covers that range, with the resolution
 and accuracy limits worked out below.
 
@@ -1558,7 +1558,7 @@ error (§5.3), because both come from the same 16 MHz source. DERIVED:
   same ±0.5%–1.0%: at 1 kHz for 10 minutes, 600,000 pulses ± 3,000
   (tolerance alone).
 
-Whether the Nano module can run the Chapter 8 ten-minute comparison
+Whether the Nano module can run the Chapter 11 ten-minute comparison
 (555 against crystal) is therefore not promised here: its 3 s per
 10 minutes has to be compared against the 555's own 10-minute drift
 first. See the settled note below.

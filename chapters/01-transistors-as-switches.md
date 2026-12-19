@@ -208,7 +208,7 @@ Whenever this book says "saturated", it will say which device it means,
 and so should any datasheet summary you read elsewhere.
 
 Why MOSFETs won the switching world anyway is no mystery after Chapter
-3. For now: near-zero control current while sitting still, and a
+6. For now: near-zero control current while sitting still, and a
 fully-on state characterised by a resistance instead of a fixed voltage
 drop, which gets better — lower loss — the more modern the part.
 
@@ -255,7 +255,7 @@ BC846BPN.
 
 Dual packages — two transistors in one SOT-363 — are not a curiosity.
 Keep them in mind; when we build gates from discrete transistors in
-Chapter 3, and complementary pairs after that, they are how the part
+Chapter 6, and complementary pairs after that, they are how the part
 count stays sane.
 
 For MOSFETs:

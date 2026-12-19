@@ -1,24 +1,24 @@
-# Chapter 6 — Combinational building blocks on the bench
+# Chapter 9 — Combinational building blocks on the bench
 
 Status: draft
 
-Builds for [Chapter 5](05-combinational-building-blocks.md) — the
+Builds for [Chapter 8](08-combinational-building-blocks.md) — the
 theory is there, the wiring is here.
 
 ## Purpose
 
-Build what Chapter 5 described. Three builds, in order, each one
+Build what Chapter 8 described. Three builds, in order, each one
 reusing the last: a 4-bit adder on one chip, an 8-bit adder from
 two, and an ALU grown from the adder — plus a carry-chain race you
 can see with no oscilloscope.
 
-You need Chapter 5 first, and Chapters 1–2 for bench skills. If
-you are not building, skip this chapter: Chapter 5 stands on its
-own, and Chapter 7 does not assume you built anything here.
+You need Chapter 8 first, and Chapters 1–2 for bench skills. If
+you are not building, skip this chapter: Chapter 8 stands on its
+own, and Chapter 10 does not assume you built anything here.
 
 ## Prerequisites
 
-- Chapter 5: combinational building blocks
+- Chapter 8: combinational building blocks
 - Chapters 1–2: breadboard, power, wiring and measurement
 
 ## You will need
@@ -31,7 +31,7 @@ own, and Chapter 7 does not assume you built anything here.
   10 kΩ pull-down resistors, LEDs with 1 kΩ series resistors,
   100 nF ceramic capacitors, one per chip
 - 5 V supply, breadboard, solid-core jumper wire (as in Chapters 1–2)
-- Chapter 5's Theory sections discuss further parts — 74HC138,
+- Chapter 8's Theory sections discuss further parts — 74HC138,
 74HC148, 74HC151/153/157, 74HC85, 74HC280, 74HC244/245, in
 Appendix A; only the adder and ALU chips above go on the bench.
   (Version B of the ALU, in Extensions, adds a 74HC04 and four
@@ -53,7 +53,7 @@ inputs for a few milliseconds and the outputs follow; the eye
 sees only the settled sum. Say this explicitly to the reader
 who has just built the Chapter 2 debouncer: the debouncer
 board is a nicety for these builds and a necessity only once
-Chapter 7's sequential logic arrives, where a bouncing edge
+Chapter 10's sequential logic arrives, where a bouncing edge
 can clock a flip-flop twice. **And a note on the reader's
 bench.** Travis's adder board for his son carries two
 8-position DIP switch banks, so the 8-bit adder (16 switch
@@ -72,7 +72,7 @@ UNVERIFIED: the ALU chip counts below (7 chips for Version A,
 function and mux inputs — not a built-and-tested circuit. The
 logic is straightforward, but no ALU was wired in the research
 behind this chapter, so the drafting stage should validate the
-design in KiCad, as Chapters 2–3 did for their schematics,
+design in KiCad, as Chapters 2–6 did for their schematics,
 before the chapter prints it as a finished schematic. The 74HC153 pinout is verified from the TI CD74HC153 datasheet,
 Rev. C, Oct 2003 (CD74HC153E, PDIP-16): 1E pin 1, S1 pin 2,
 1I3–1I0 pins 3–6, 1Y pin 7, GND pin 8, 2Y pin 9, 2I0–2I3 pins
@@ -90,7 +90,7 @@ Parts:
 
 | Qty | Part | Notes |
 |-----|------|-------|
-| 1 | 74HC283 adder — **CD74HC283E** (TI) or 74HC283N (Nexperia) | DIP-16. Buy the TI part; see Chapter 5's Arithmetic section. |
+| 1 | 74HC283 adder — **CD74HC283E** (TI) or 74HC283N (Nexperia) | DIP-16. Buy the TI part; see Chapter 8's Arithmetic section. |
 | 1 | 8-position through-hole DIP switch — **Grayhill 76SB08** (rocker) or 76RSB08LT (rocker, flush) | 8× SPST, PC pin, 2.54 mm pitch, 150 mA, 30 VDC. One bank carries A (4 bits) + B (4 bits). Do not buy the CTS 219 series for a breadboard — it is surface mount (gull-wing / J-lead). |
 | 8 | 10 kΩ resistors, ¼ W | Pull-downs, one per switch bit. |
 | 5 | Red LEDs, 5 mm (or 3 mm) | Vf ≈ 2.0 V at working current (Chapter 1). |
@@ -108,7 +108,7 @@ Parts:
    order.** A1–A4 are pins 5, 3, 14, 12; B1–B4 are pins 6, 2,
    15, 11; S1–S4 are pins 4, 1, 13, 10; CIN is pin 7, COUT
    is pin 9. S2 is on pin 1 and A3/B3 are pins 14/15 — the
-   scrambled pinout from Chapter 5's Arithmetic section, and the
+   scrambled pinout from Chapter 8's Arithmetic section, and the
    mistake to make once and remember.
 3. **Switches.** One side of each DIP-switch position goes to
    VCC, the other side to the 283 input pin with a 10 kΩ
@@ -138,7 +138,7 @@ Parts:
    15 + 15 + 1 = 31, and CIN = 1 adding one. Then try a
    subtraction preview: the adder alone cannot subtract, but
    4-bit addition is modulo 16, so 15 + 2 reads as 1 with
-   COUT = 1 — the overflow case from Chapter 5's Arithmetic section,
+   COUT = 1 — the overflow case from Chapter 8's Arithmetic section,
    seen on LEDs.
 
 **Build B — the 8-bit adder, two 74HC283s.** Everything in
@@ -333,7 +333,7 @@ integration buys you.
 scope.** The adder *looks* instantaneous. This build shows
 it is not, by turning the carry path into the delay element
 of a ring oscillator and dividing the result down until a
-human can see it. It extends Chapter 3's "great race" —
+human can see it. It extends Chapter 6's "great race" —
 a ring oscillator (an odd number of inverters in a loop),
 whose frequency you measure — with the adder's carry chain
 as the delay element.
@@ -412,7 +412,7 @@ as the delay element.
 - **Ripple-carry glitches on changing inputs.** While the carry
   ripples, the sum outputs pass through wrong values for a few tens of
   nanoseconds. It does not matter for an LED you watch, and it matters
-  a great deal if a clock edge samples the sum mid-ripple — Chapter 7
+  a great deal if a clock edge samples the sum mid-ripple — Chapter 10
   is where that bill comes due.
 - **Enable pins do not all mean the same thing.** See the first bullet:
   "disabled" is a driven level on most of these parts, not a
@@ -465,4 +465,4 @@ as the delay element.
 ## References
 
 - Datasheet citations for every part in this chapter are in
-  [Chapter 5, References](05-combinational-building-blocks.md).
+  [Chapter 8, References](08-combinational-building-blocks.md).

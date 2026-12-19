@@ -26,6 +26,12 @@ repos:
         exclude: ^notes/
   - repo: local
     hooks:
+      - id: book-structure
+        name: Book structure (manifest, headings, README)
+        entry: npm run check:book
+        language: system
+        pass_filenames: false
+        always_run: true
       - id: vitepress-build
         name: VitePress build
         entry: npm run docs:build

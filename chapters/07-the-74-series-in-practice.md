@@ -1,4 +1,4 @@
-# Chapter 4 — The 74 series in practice
+# Chapter 7 — The 74 series in practice
 
 Status: draft
 Source material: [notes/74xx_logic.md](../notes/74xx_logic.md) (families and bridging
@@ -8,14 +8,14 @@ sections)
 
 Walk up to the 74-series catalogue and choose the right part, in the
 right subfamily, at the right voltage — and interface it safely to
-3.3 V and 5 V neighbours. Chapter 3 was history: six families, six
+3.3 V and 5 V neighbours. Chapter 6 was history: six families, six
 answers to "who pulls up". This chapter is the catalogue: the same
 story told as part numbers you can order, with the numbers that
 decide which one goes on your board.
 
 ## Prerequisites
 
-- Chapter 3: how the families differ, and why CMOS displaced TTL
+- Chapter 6: how the families differ, and why CMOS displaced TTL
 - Chapter 2: logic levels, noise margins, the 0.7 / 0.3 × VCC rule
   for CMOS thresholds
 
@@ -65,7 +65,7 @@ voltage and thresholds.
 **The function number.** This is the logic itself. A small set of
 numbers covers most of what you will ever need: **00** is the quad
 2-input NAND (four NAND gates in one package — the reference part
-for every figure in this chapter, exactly as in Chapter 3), **02**
+for every figure in this chapter, exactly as in Chapter 6), **02**
 is the quad 2-input NOR, **04** is the hex inverter, **125** is the
 quad buffer with 3-state outputs. The same number means the same
 pinout across families: a 74HC125 and a 74LS125 have the same pins
@@ -224,7 +224,7 @@ datasheets listed in the References. All figures are for the quad
 power standing still and a CMOS gate does not. CMOS static current
 is ≤ 20 µA per package in every family here, effectively zero next
 to the switching power. That difference is the whole point of
-Chapter 3. (The HC Cpd of 22 pF is from Nexperia Rev. 04, 2010; the
+Chapter 6. (The HC Cpd of 22 pF is from Nexperia Rev. 04, 2010; the
 Rev. 11 value was not confirmed.) ³ AC maximum is the slower edge (tPLH); tPHL maximum is
 7 ns. ⁴ When powered at 3.3 V — the down-shift is a property of how
 you power the part, not of the part alone. ⁵ TI's AHCT is 4.5–5.5 V;
