@@ -160,7 +160,16 @@ def ecl_nor():
     pair steering a tail current, one emitter follower per output,
     50 ohm termination to -2 V on each output. Collector/tail resistor
     values are typical textbook values for a discrete build, not the
-    IC's internal resistors."""
+    IC's internal resistors.
+
+    Layout notes (fine-tooth-comb pass): the reference side is spread
+    right so the NOR port terminates its wire clear of R2, R3 crosses
+    the common-emitter bus well away from the Rtail junction dot
+    (no dot = no connection), and the B input rises at x=47 so its
+    bus crossing is likewise clear of both emitter pins. Output
+    ports are rotated 180 degrees so their pin tips face the circuit
+    and the wire ends at the port stub instead of running through
+    the circle."""
     sch = Schematic()
     for d in (kigen.resistor_def(), kigen.vcc_def(), kigen.vee_def(),
               kigen.vtt_def(), kigen.npn_def(), kigen.in_port_def()):
@@ -168,36 +177,37 @@ def ecl_nor():
     # collector resistors to VCC (ground rail)
     sch.place("my:VCC", "#PWR01", "VCC", 42.0, 52.0, ref_hide=True)
     sch.place("my:R", "R1", "220", 42.0, 44.0)
-    sch.place("my:VCC", "#PWR02", "VCC", 71.905, 52.0, ref_hide=True)
-    sch.place("my:R", "R2", "220", 71.905, 44.0)
+    sch.place("my:VCC", "#PWR02", "VCC", 79.905, 52.0, ref_hide=True)
+    sch.place("my:R", "R2", "220", 79.905, 44.0)
     sch.wire((42.0, 49.46), (42.0, 46.54))
-    sch.wire((71.905, 49.46), (71.905, 46.54))
+    sch.wire((79.905, 49.46), (79.905, 46.54))
     # differential pair: Q1A/Q1B inputs (left, spaced wide), Q2 reference
     sch.place("my:NPN", "Q1A", "2N3904", 26.0, 30.0)
     sch.place("my:NPN", "Q1B", "2N3904", 54.0, 30.0)
-    sch.place("my:NPN", "Q2", "2N3904", 70.0, 30.0)
+    sch.place("my:NPN", "Q2", "2N3904", 78.0, 30.0)
     sch.wire((27.905, 33.81), (42.0, 33.81))     # input collectors common
     sch.wire((42.0, 33.81), (55.905, 33.81))
     sch.wire((42.0, 33.81), (42.0, 37.0))         # input node -> Q3 base tap
     sch.wire((42.0, 37.0), (42.0, 41.46))         # -> R1
-    sch.wire((71.905, 33.81), (71.905, 37.0))     # ref node -> Q4 base tap
-    sch.wire((71.905, 37.0), (71.905, 41.46))
+    sch.wire((79.905, 33.81), (79.905, 37.0))     # ref node -> Q4 base tap
+    sch.wire((79.905, 37.0), (79.905, 41.46))
     sch.wire((27.905, 26.19), (55.905, 26.19))    # common emitters
-    sch.wire((55.905, 26.19), (64.0, 26.19))
-    sch.wire((64.0, 26.19), (71.905, 26.19))
-    # tail resistor to VEE
-    sch.place("my:R", "Rtail", "750", 64.0, 18.0)
-    sch.place("my:VEE", "#PWR05", "VEE", 64.0, 10.0, ref_hide=True)
-    sch.wire((64.0, 26.19), (64.0, 20.54))
-    sch.wire((64.0, 15.46), (64.0, 12.54))
+    sch.wire((55.905, 26.19), (70.0, 26.19))
+    sch.wire((70.0, 26.19), (79.905, 26.19))
+    # tail resistor to VEE (junction at x=70, clear of the R3 crossing)
+    sch.place("my:R", "Rtail", "750", 70.0, 18.0)
+    sch.place("my:VEE", "#PWR05", "VEE", 70.0, 10.0, ref_hide=True)
+    sch.wire((70.0, 26.19), (70.0, 20.54))
+    sch.wire((70.0, 15.46), (70.0, 12.54))
     # inputs and reference
     sch.place("my:IN", "J1", "A", 12.0, 30.0)
     sch.wire((15.81, 30.0), (22.19, 30.0))
     sch.place("my:IN", "J2", "B", 12.0, 20.0)
-    sch.wire((15.81, 20.0), (50.19, 20.0))
-    sch.wire((50.19, 20.0), (50.19, 30.0))
-    sch.place("my:IN", "J3", "VBB", 80.0, 30.0, angle=180)
-    sch.wire((66.19, 30.0), (76.19, 30.0))
+    sch.wire((15.81, 20.0), (47.0, 20.0))
+    sch.wire((47.0, 20.0), (47.0, 30.0))
+    sch.wire((47.0, 30.0), (50.19, 30.0))
+    sch.place("my:IN", "J3", "VBB", 88.0, 30.0, angle=180)
+    sch.wire((74.19, 30.0), (84.19, 30.0))
     # NOR follower Q3 (input side)
     sch.place("my:NPN", "Q3", "2N3904", 52.0, 44.0)
     sch.place("my:VCC", "#PWR03", "VCC", 53.905, 52.0, ref_hide=True)
@@ -205,29 +215,28 @@ def ecl_nor():
     sch.wire((48.19, 37.0), (48.19, 44.0))
     sch.wire((53.905, 49.46), (53.905, 47.81))    # VCC -> Q3 collector
     sch.wire((53.905, 40.19), (53.905, 36.0))     # Q3 emitter -> NOR out
-    sch.place("my:IN", "J4", "NOR", 64.0, 36.0)
+    sch.place("my:IN", "J4", "NOR", 71.81, 36.0, angle=180)
     sch.wire((53.905, 36.0), (62.0, 36.0))        # output (split at R3)
-    sch.wire((62.0, 36.0), (67.81, 36.0))
+    sch.wire((62.0, 36.0), (68.0, 36.0))          # -> NOR port pin tip
     sch.place("my:R", "R3", "50", 62.0, 28.0)
     sch.place("my:VTT", "#PWR06", "VTT", 62.0, 20.0, ref_hide=True)
     sch.wire((62.0, 36.0), (62.0, 30.54))
     sch.wire((62.0, 25.46), (62.0, 22.54))
     # OR follower Q4 (reference side)
-    sch.place("my:NPN", "Q4", "2N3904", 84.0, 44.0)
-    sch.place("my:VCC", "#PWR04", "VCC", 85.905, 52.0, ref_hide=True)
-    sch.wire((71.905, 37.0), (80.19, 37.0))
-    sch.wire((80.19, 37.0), (80.19, 44.0))
-    sch.wire((85.905, 49.46), (85.905, 47.81))    # VCC -> Q4 collector
-    sch.wire((85.905, 40.19), (85.905, 36.0))     # Q4 emitter -> OR out
-    sch.place("my:IN", "J5", "OR", 96.0, 36.0)
-    sch.wire((85.905, 36.0), (90.0, 36.0))        # output (split at R4)
-    sch.wire((90.0, 36.0), (99.81, 36.0))
-    sch.place("my:R", "R4", "50", 90.0, 28.0)
-    sch.place("my:VTT", "#PWR07", "VTT", 90.0, 20.0, ref_hide=True)
-    sch.wire((90.0, 36.0), (90.0, 30.54))
-    sch.wire((90.0, 25.46), (90.0, 22.54))
+    sch.place("my:NPN", "Q4", "2N3904", 92.0, 44.0)
+    sch.place("my:VCC", "#PWR04", "VCC", 93.905, 52.0, ref_hide=True)
+    sch.wire((79.905, 37.0), (88.19, 37.0))
+    sch.wire((88.19, 37.0), (88.19, 44.0))
+    sch.wire((93.905, 49.46), (93.905, 47.81))    # VCC -> Q4 collector
+    sch.wire((93.905, 40.19), (93.905, 36.0))     # Q4 emitter -> OR out
+    sch.place("my:IN", "J5", "OR", 106.0, 36.0, angle=180)
+    sch.wire((93.905, 36.0), (98.0, 36.0))        # output (split at R4)
+    sch.wire((98.0, 36.0), (102.19, 36.0))        # -> OR port pin tip
+    sch.place("my:R", "R4", "50", 98.0, 28.0)
+    sch.place("my:VTT", "#PWR07", "VTT", 98.0, 20.0, ref_hide=True)
+    sch.wire((98.0, 36.0), (98.0, 30.54))
+    sch.wire((98.0, 25.46), (98.0, 22.54))
     return sch
-
 
 def nmos_not():
     """Depletion-load NMOS inverter: BSS126 load with gate tied to

@@ -77,7 +77,7 @@ def led(ax, x, y):
                     arrowprops=dict(arrowstyle="->", lw=1.1))
 
 
-def npn(ax, x, y):
+def npn(ax, x, y, pin_labels=True):
     line(ax, [x, x], [y - 2.54, y + 2.54])                    # base bar
     line(ax, [x - 3.81, x], [y, y])                           # base lead
     line(ax, [x, x + 1.905], [y + 1.905, y + 3.81])           # collector
@@ -85,9 +85,10 @@ def npn(ax, x, y):
     ax.add_patch(Polygon([[x + 1.905, y - 3.81], [x + 0.547, y - 3.046],
                           [x + 1.141, y - 2.452]], closed=True,
                          facecolor="black", zorder=4))
-    ax.text(x - 4.6, y + 3.4, "B", fontsize=9, ha="center")
-    ax.text(x + 3.4, y + 4.3, "C", fontsize=9, ha="center")
-    ax.text(x + 3.4, y - 4.9, "E", fontsize=9, ha="center")
+    if pin_labels:
+        ax.text(x - 4.6, y + 3.4, "B", fontsize=9, ha="center")
+        ax.text(x + 3.4, y + 4.3, "C", fontsize=9, ha="center")
+        ax.text(x + 3.4, y - 4.9, "E", fontsize=9, ha="center")
 
 
 def nmos(ax, x, y):

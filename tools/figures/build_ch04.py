@@ -33,19 +33,23 @@ def bss138_i2c():
     sch.place("my:VCC", "#PWR01", "+3V3", 44.0, 50.0, ref_hide=True)
     sch.wire((46.19, 40.0), (44.0, 40.0))
     sch.wire((44.0, 40.0), (44.0, 47.46))
-    # low-side bus (3.3 V side): port -> pull-up tap -> Q1 source
-    sch.place("my:IN", "J1", "SDA_3V3", 22.0, 36.19)
-    sch.wire((25.81, 36.19), (30.0, 36.19))
-    sch.wire((30.0, 36.19), (51.905, 36.19))
+    # low-side bus (3.3 V side): port -> pull-up tap -> Q1 source.
+    # Port and pull-up are spread apart so the SDA_3V3 label clears
+    # the R2 body/label (fine-tooth-comb pass).
+    sch.place("my:IN", "J1", "SDA_3V3", 16.0, 36.19)
+    sch.wire((19.81, 36.19), (32.0, 36.19))
+    sch.wire((32.0, 36.19), (51.905, 36.19))
     # low-side pull-up R2: bus up to 3.3 V (left end, clear of the high bus)
-    sch.place("my:R", "R2", "10k", 30.0, 41.27)
-    sch.place("my:VCC", "#PWR02", "+3V3", 30.0, 49.35, ref_hide=True)
-    sch.wire((30.0, 38.73), (30.0, 36.19))
-    sch.wire((30.0, 43.81), (30.0, 46.81))
-    # high-side bus (5 V side): Q1 drain -> pull-up tap -> port
-    sch.place("my:IN", "J2", "SDA_5V", 92.0, 43.81)
+    sch.place("my:R", "R2", "10k", 32.0, 41.27)
+    sch.place("my:VCC", "#PWR02", "+3V3", 32.0, 49.35, ref_hide=True)
+    sch.wire((32.0, 38.73), (32.0, 36.19))
+    sch.wire((32.0, 43.81), (32.0, 46.81))
+    # high-side bus (5 V side): Q1 drain -> pull-up tap -> port.
+    # The port is rotated 180 degrees so its pin tip faces the
+    # circuit and the wire ends at the stub, not through the circle.
+    sch.place("my:IN", "J2", "SDA_5V", 92.0, 43.81, angle=180)
     sch.wire((51.905, 43.81), (78.0, 43.81))
-    sch.wire((78.0, 43.81), (95.81, 43.81))
+    sch.wire((78.0, 43.81), (88.19, 43.81))
     # high-side pull-up R1: bus up to 5 V (right end)
     sch.place("my:R", "R1", "10k", 78.0, 48.89)
     sch.place("my:VCC", "#PWR03", "+5V", 78.0, 56.97, ref_hide=True)
