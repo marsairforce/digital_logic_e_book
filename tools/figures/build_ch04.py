@@ -30,7 +30,8 @@ def bss138_i2c():
     for d in (kigen.resistor_def(), kigen.vcc_def(), kigen.nmos_def(),
               kigen.in_port_def()):
         sch.add_lib(d)
-    # Q1 in the middle; low bus at source height, high bus at drain height
+    # Q1 in the middle; buses clear of the figure's circled Q1
+    # symbol (low y=34.7, high y=45.3), source/drain stubbing to them
     sch.place("my:NMOS", "Q1", "BSS138", 50.0, 40.0)
     # gate -> 3.3 V (the one connection that must be right); the
     # vertical run is at x=44 so the R2 label clears it
@@ -40,24 +41,26 @@ def bss138_i2c():
     # low-side bus (3.3 V side): port -> pull-up tap -> Q1 source.
     # Port and pull-up are spread apart so the SDA_3V3 label clears
     # the R2 body/label (fine-tooth-comb pass).
-    sch.place("my:IN", "J1", "SDA_3V3", 16.0, 36.19)
-    sch.wire((19.81, 36.19), (32.0, 36.19))
-    sch.wire((32.0, 36.19), (51.905, 36.19))
+    sch.place("my:IN", "J1", "SDA_3V3", 16.0, 34.7)
+    sch.wire((19.81, 34.7), (32.0, 34.7))
+    sch.wire((32.0, 34.7), (51.905, 34.7))
+    sch.wire((51.905, 36.19), (51.905, 34.7))     # Q1 source -> low bus
     # low-side pull-up R2: bus up to 3.3 V (left end, clear of the high bus)
     sch.place("my:R", "R2", "10k", 32.0, 41.27)
     sch.place("my:VCC", "#PWR02", "+3V3", 32.0, 49.35, ref_hide=True)
-    sch.wire((32.0, 38.73), (32.0, 36.19))
+    sch.wire((32.0, 38.73), (32.0, 34.7))
     sch.wire((32.0, 43.81), (32.0, 46.81))
     # high-side bus (5 V side): Q1 drain -> pull-up tap -> port.
     # The port is rotated 180 degrees so its pin tip faces the
     # circuit and the wire ends at the stub, not through the circle.
-    sch.place("my:IN", "J2", "SDA_5V", 92.0, 43.81, angle=180)
-    sch.wire((51.905, 43.81), (78.0, 43.81))
-    sch.wire((78.0, 43.81), (88.19, 43.81))
+    sch.place("my:IN", "J2", "SDA_5V", 92.0, 45.3, angle=180)
+    sch.wire((51.905, 43.81), (51.905, 45.3))     # Q1 drain -> high bus
+    sch.wire((51.905, 45.3), (78.0, 45.3))
+    sch.wire((78.0, 45.3), (88.19, 45.3))
     # high-side pull-up R1: bus up to 5 V (right end)
     sch.place("my:R", "R1", "10k", 78.0, 48.89)
     sch.place("my:VCC", "#PWR03", "+5V", 78.0, 56.97, ref_hide=True)
-    sch.wire((78.0, 46.35), (78.0, 43.81))
+    sch.wire((78.0, 46.35), (78.0, 45.3))
     sch.wire((78.0, 51.43), (78.0, 54.43))
     return sch
 

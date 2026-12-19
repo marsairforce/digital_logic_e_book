@@ -6,8 +6,8 @@
 Layout notes (sheet coordinates, y up; NPN base left / collector
 top-right / emitter bottom-right):
 - Q1 left, Q2 right, same height. Rc1/Rc2 vertical above each collector.
-- R1 horizontal on the Q1-collector node at y=37.81, dropping at x=62.19
-  to Q2's base. R2 hangs off the R1 wire (tap at x=58) down to GND.
+- R1 horizontal on the Q1-collector node at y=37.81, dropping at x=59.5
+  (clear of the figure's circled Q2 symbol) into Q2's base lead. R2 hangs off the R1 wire (tap at x=58) down to GND.
 - The common-emitter bus sits LOW (y=10), below R2's GND symbol, so
   R2's vertical drop never crosses it; both emitters drop to the bus and
   Re (the tail resistor) drops from the bus to its own GND.
@@ -70,8 +70,9 @@ def schmitt():
     sch.wire((41.905, 41.46), (41.905, 37.81))    # Rc1 -> Q1 C
     sch.wire((41.905, 37.81), (49.46, 37.81))     # Q1 C -> R1
     sch.wire((54.54, 37.81), (58.0, 37.81))       # R1 -> R2 tap (split)
-    sch.wire((58.0, 37.81), (62.19, 37.81))       # R2 tap -> Q2 B drop
-    sch.wire((62.19, 37.81), (62.19, 34.0))       # drop -> Q2 B
+    sch.wire((58.0, 37.81), (59.5, 37.81))        # R2 tap -> Q2 B drop
+    sch.wire((59.5, 37.81), (59.5, 34.0))         # drop, clear of circle
+    sch.wire((59.5, 34.0), (62.19, 34.0))         # -> Q2 B lead
     # R2: Q2-base node -> GND
     sch.wire((58.0, 37.81), (58.0, 28.54))        # tap -> R2
     sch.wire((58.0, 23.46), (58.0, 16.54))        # R2 -> GND

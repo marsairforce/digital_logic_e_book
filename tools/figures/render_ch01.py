@@ -133,7 +133,7 @@ def npn_circled(ax, x, y, pin_labels=True):
         ax.text(px + 1.6, y - 5.1, "E", fontsize=9, ha="center")
 
 
-def nmos_circled(ax, x, y):
+def nmos_circled(ax, x, y, pin_labels=True):
     """Circled, segmented-channel NMOS matching mosfet_circled() in
     render_ch02.py (body diode omitted, as in the CMOS/NMOS NOT
     figures). Same external pin coordinates as nmos(): gate pin at
@@ -158,9 +158,10 @@ def nmos_circled(ax, x, y):
     ax.add_patch(Polygon([[cx + 0.3, y], [px - 0.35, y + 0.55],
                           [px - 0.35, y - 0.55]], closed=True,
                          facecolor="black", zorder=4))
-    ax.text(x - 5.4, y + 1.7, "G", fontsize=9, ha="center")
-    ax.text(px + 1.6, y + 4.5, "D", fontsize=9, ha="center")
-    ax.text(px + 1.6, y - 5.1, "S", fontsize=9, ha="center")
+    if pin_labels:
+        ax.text(x - 5.4, y + 1.7, "G", fontsize=9, ha="center")
+        ax.text(px + 1.6, y + 4.5, "D", fontsize=9, ha="center")
+        ax.text(px + 1.6, y - 5.1, "S", fontsize=9, ha="center")
 
 
 def label(ax, x, y, ref, val, dx=2.2, dy=0.0):

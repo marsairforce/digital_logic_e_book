@@ -136,9 +136,14 @@ def cmos():
     line(ax, [36, 36], [40, 24]); line(ax, [36, 50.19], [24, 24])
     # B wiring: to Q4 gate below, and over the top to Q2 gate so
     # the wire does not run through Q1's circle (crossings without
-    # a dot are not connections)
+    # a dot are not connections). The drop to Q2's gate is at
+    # x=57.5, clear of Q2's circle (left edge 59.7), then straight
+    # in along the gate lead; dropping at the gate pin x=60.19
+    # would vanish inside the circle and leave the gate stub
+    # dangling.
     line(ax, [23.81, 38], [26, 26]); line(ax, [38, 38], [26, 46.3])
-    line(ax, [38, 60.19], [46.3, 46.3]); line(ax, [60.19, 60.19], [46.3, 40])
+    line(ax, [38, 57.5], [46.3, 46.3]); line(ax, [57.5, 57.5], [46.3, 40])
+    line(ax, [57.5, 60.19], [40, 40])
     line(ax, [30, 30], [26, 10]); line(ax, [30, 50.19], [10, 10])
     for jx, jy in [(36, 40), (30, 26)]:     # A and B split points
         ax.add_patch(Circle((jx, jy), 0.42, facecolor="black", zorder=5))

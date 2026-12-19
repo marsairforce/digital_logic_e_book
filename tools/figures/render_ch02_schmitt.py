@@ -33,8 +33,12 @@ def schmitt():
     line(ax, [41.905, 41.905], [41.46, 37.81])
     line(ax, [41.905, 49.46], [37.81, 37.81])
     line(ax, [54.54, 58], [37.81, 37.81])
-    line(ax, [58, 62.19], [37.81, 37.81])
-    line(ax, [62.19, 62.19], [37.81, 34])
+    # drop to Q2's base at x=59.5, clear of its circle (left edge
+    # 61.7), then straight in along the base lead; dropping at the
+    # base pin x=62.19 would vanish inside the circle
+    line(ax, [58, 59.5], [37.81, 37.81])
+    line(ax, [59.5, 59.5], [37.81, 34])
+    line(ax, [59.5, 62.19], [34, 34])
     # R2: Q2-base node -> GND
     line(ax, [58, 58], [37.81, 28.54])
     line(ax, [58, 58], [23.46, 16.54])

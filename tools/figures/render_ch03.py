@@ -186,35 +186,55 @@ def ttl_nand():
     fig, ax = plt.subplots(figsize=(9.8, 6.8))
     ax.set_aspect("equal"); ax.axis("off")
     line(ax, [36.19, 36.19], [55.46, 54.54])
-    line(ax, [36.19, 36.19], [49.46, 40])
-    line(ax, [36.19, 36.19], [40, 26])
-    line(ax, [41.905, 41.905], [43.81, 33])
+    # Q1a/Q1b common base: drop at x=33.5, clear of both circles
+    # (left edge 35.7), then straight in along each base lead;
+    # dropping at the base pin x=36.19 vanishes inside the circles
+    line(ax, [36.19, 36.19], [49.46, 45])
+    line(ax, [36.19, 33.5], [45, 45])
+    line(ax, [33.5, 33.5], [45, 26])
+    line(ax, [33.5, 36.19], [40, 40]); line(ax, [33.5, 36.19], [26, 26])
+    # Q1a collector to the common-collector/Q2-base node: routed
+    # around the right of Q1a's circle. Down the pin column it
+    # would pass through Q1a's emitter pin (same x) and read as
+    # (and, in KiCad, be) a collector-emitter short. The drop at
+    # x=47.5 crosses the A wire without a dot: not a connection.
+    line(ax, [41.905, 41.905], [43.81, 46.5])
+    line(ax, [41.905, 47.5], [46.5, 46.5])
+    line(ax, [47.5, 47.5], [46.5, 33])
     line(ax, [41.905, 41.905], [33, 29.81])
     line(ax, [41.905, 60.19], [33, 33])
-    line(ax, [41.905, 52.19], [36.19, 36.19])
-    line(ax, [41.905, 52.19], [22.19, 22.19])
+    # emitter inputs jog below their circles so the junction with
+    # the pin column is visible outside the circle
+    line(ax, [41.905, 41.905], [36.19, 35])
+    line(ax, [41.905, 52.19], [35, 35])
+    line(ax, [41.905, 41.905], [22.19, 20.5])
+    line(ax, [41.905, 52.19], [20.5, 20.5])
+    line(ax, [52.19, 52.19], [20.5, 22.19])
     line(ax, [65.905, 65.905], [49.46, 46.54])
     line(ax, [65.905, 65.905], [41.46, 36.81])
     line(ax, [65.905, 65.905], [29.19, 26])
     line(ax, [65.905, 65.905], [26, 24.54])
     line(ax, [65.905, 65.905], [19.46, 18.54])
-    line(ax, [65.905, 84.19], [41.46, 41.46])
-    line(ax, [84.19, 84.19], [41.46, 44])
+    # Q3 base: rise at x=82, clear of its circle (left edge 83.7),
+    # then straight in along the base lead
+    line(ax, [65.905, 82], [41.46, 41.46])
+    line(ax, [82, 82], [41.46, 44]); line(ax, [82, 84.19], [44, 44])
     line(ax, [89.905, 89.905], [57.46, 54.54])
     line(ax, [89.905, 89.905], [49.46, 47.81])
     line(ax, [89.905, 89.905], [40.19, 36.54])
     line(ax, [89.905, 89.905], [31.46, 27])
     line(ax, [89.905, 89.905], [23.81, 27])
-    line(ax, [65.905, 84.19], [26, 26])
-    line(ax, [84.19, 84.19], [26, 20])
+    # Q4 base: same, drop at x=82 clear of its circle
+    line(ax, [65.905, 82], [26, 26])
+    line(ax, [82, 82], [26, 20]); line(ax, [82, 84.19], [20, 20])
     line(ax, [89.905, 89.905], [16.19, 12.54])
     line(ax, [89.905, 103.81], [27, 27])
 
     vcc(ax, 36.19, 55.46)
     zigzag_v(ax, 36.19, 54.54, 49.46)
     label(ax, 36.19, 52, "R1", "4 kΩ", dx=-11.5)
-    npn_circled(ax, 40, 40); label(ax, 45.8, 40, "Q1a", "2N3904", dx=0, dy=0.4)
-    npn_circled(ax, 40, 26); label(ax, 45.8, 26, "Q1b", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 40, 40); label(ax, 50, 41, "Q1a", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 40, 26); label(ax, 50, 28, "Q1b", "2N3904", dx=0, dy=0.4)
     npn_circled(ax, 64, 33); label(ax, 69.8, 33, "Q2", "2N3904", dx=0, dy=0.4)
     zigzag_v(ax, 65.905, 46.54, 41.46)
     label(ax, 65.905, 44, "R2", "1.6 kΩ", dx=2.2)
@@ -229,8 +249,10 @@ def ttl_nand():
     diode_v(ax, 89.905, 34); label(ax, 89.905, 34, "D1", "1N4148", dx=2.2)
     npn_circled(ax, 88, 20); label(ax, 93.8, 20, "Q4", "2N3904", dx=0, dy=0.4)
     gnd(ax, 89.905, 12.54)
-    dot(ax, 41.905, 33); dot(ax, 65.905, 26); dot(ax, 89.905, 27)
-    port_r(ax, 56, 36.19, "A")
+    dot(ax, 41.905, 33); dot(ax, 47.5, 33)
+    dot(ax, 41.905, 35); dot(ax, 41.905, 20.5)
+    dot(ax, 65.905, 26); dot(ax, 89.905, 27)
+    port_r(ax, 56, 35, "A")
     port_r(ax, 56, 22.19, "B")
     port(ax, 100, 27, "Y")
     ax.text(8, -5.5, "Q1a + Q1b — one multi-emitter input transistor      Q2 — phase splitter      Q3, Q4 + D1 — totem-pole output",
@@ -251,32 +273,46 @@ def ecl_nor():
     ax.set_aspect("equal"); ax.axis("off")
     line(ax, [42, 42], [49.46, 46.54])
     line(ax, [79.905, 79.905], [49.46, 46.54])
-    line(ax, [27.905, 42], [33.81, 33.81])
-    line(ax, [42, 55.905], [33.81, 33.81])
-    line(ax, [42, 42], [33.81, 37])
-    line(ax, [42, 42], [37, 41.46])
+    # collector bus above the input pair's circles (top 34.55),
+    # meeting each collector stub at its tip; at pin height the
+    # bus would vanish into both circles
+    line(ax, [27.905, 27.905], [33.81, 35])
+    line(ax, [55.905, 55.905], [33.81, 35])
+    line(ax, [27.905, 55.905], [35, 35])
+    line(ax, [42, 42], [35, 41.46])
     line(ax, [79.905, 79.905], [33.81, 37])
     line(ax, [79.905, 79.905], [37, 41.46])
-    line(ax, [27.905, 55.905], [26.19, 26.19])
-    line(ax, [55.905, 70], [26.19, 26.19])
-    line(ax, [70, 79.905], [26.19, 26.19])
-    line(ax, [70, 70], [26.19, 20.54])
+    # common-emitter bus below the circles (bottom 25.45), each
+    # emitter dropping to it, junction dots outside the circles
+    for ex in (27.905, 55.905, 79.905):
+        line(ax, [ex, ex], [26.19, 24.7])
+    line(ax, [27.905, 79.905], [24.7, 24.7])
+    line(ax, [70, 70], [24.7, 20.54])
     line(ax, [70, 70], [15.46, 12.54])
     line(ax, [15.81, 22.19], [30, 30])
     line(ax, [15.81, 47], [20, 20])
     line(ax, [47, 47], [20, 30])
     line(ax, [47, 50.19], [30, 30])
-    line(ax, [74.19, 84.19], [30, 30])
-    line(ax, [42, 48.19], [37, 37])
-    line(ax, [48.19, 48.19], [37, 44])
+    # VBB routes under Q2's circle to its base lead (crossing the
+    # emitter bus without a dot); straight in from the right it
+    # would touch the circle's right side with the base stub
+    # dangling on the left
+    line(ax, [72, 74.19], [30, 30])
+    line(ax, [72, 72], [30, 20])
+    line(ax, [72, 86.19], [20, 20])
+    # Q3 base: rise at x=45.5, clear of its circle (left edge
+    # 47.7), from the collector bus, then in along the base lead
+    line(ax, [45.5, 45.5], [35, 44])
+    line(ax, [45.5, 48.19], [44, 44])
     line(ax, [53.905, 53.905], [49.46, 47.81])
     line(ax, [53.905, 53.905], [40.19, 36])
     line(ax, [53.905, 62], [36, 36])
     line(ax, [62, 68], [36, 36])
     line(ax, [62, 62], [36, 30.54])
     line(ax, [62, 62], [25.46, 22.54])
-    line(ax, [79.905, 88.19], [37, 37])
-    line(ax, [88.19, 88.19], [37, 44])
+    # Q4 base: rise at x=86, clear of its circle (left edge 87.7)
+    line(ax, [79.905, 86], [37, 37])
+    line(ax, [86, 86], [37, 44]); line(ax, [86, 88.19], [44, 44])
     line(ax, [93.905, 93.905], [49.46, 47.81])
     line(ax, [93.905, 93.905], [40.19, 36])
     line(ax, [93.905, 98], [36, 36])
@@ -289,7 +325,7 @@ def ecl_nor():
     label(ax, 42, 44, "R1", "220 Ω", dx=-11.5)
     vcc_lbl(ax, 79.905, 49.46, "VCC (0 V)")
     zigzag_v(ax, 79.905, 46.54, 41.46)
-    label(ax, 79.905, 44, "R2", "220 Ω", dx=2.2)
+    label(ax, 79.905, 44, "R2", "220 Ω", dx=2.2, dy=2.5)
     npn_circled(ax, 26, 30, pin_labels=False)
     label(ax, 31.8, 30, "Q1a", "2N3904", dx=0, dy=0.4)
     npn_circled(ax, 54, 30, pin_labels=False)
@@ -311,11 +347,11 @@ def ecl_nor():
     zigzag_v(ax, 98, 30.54, 25.46)
     label(ax, 98, 28, "R4", "50 Ω", dx=2.2)
     vee(ax, 98, 22.54, "VTT (−2 V)")
-    dot(ax, 42, 33.81); dot(ax, 42, 37); dot(ax, 79.905, 37)
-    dot(ax, 70, 26.19); dot(ax, 62, 36); dot(ax, 98, 36)
+    dot(ax, 42, 35); dot(ax, 79.905, 37)
+    dot(ax, 70, 24.7); dot(ax, 62, 36); dot(ax, 98, 36)
     port(ax, 12, 30, "A"); line(ax, [13.27, 15.81], [30, 30])
     port(ax, 12, 20, "B"); line(ax, [13.27, 15.81], [20, 20])
-    port_r(ax, 88, 30, "VBB")
+    port_r(ax, 90, 20, "VBB")
     port_r(ax, 71.81, 36, "NOR")
     port_r(ax, 106, 36, "OR")
     ax.text(8, -5.5, "Q1a, Q1b — input pair      Q2 — reference, base at VBB (−1.29 V)      Q3, Q4 — emitter followers",

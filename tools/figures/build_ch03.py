@@ -119,15 +119,31 @@ A/B input ports stay put. Discrete equivalent of one 7400 NAND gate: multi-emitt
     sch.place("my:NPN", "Q1A", "2N3904", 40.0, 40.0)
     sch.place("my:NPN", "Q1B", "2N3904", 40.0, 26.0)
     sch.wire((36.19, 55.46), (36.19, 54.54))      # VCC -> R1
-    sch.wire((36.19, 49.46), (36.19, 40.0))       # R1 -> Q1A base
-    sch.wire((36.19, 40.0), (36.19, 26.0))        # -> Q1B base
-    sch.wire((41.905, 43.81), (41.905, 33.0))     # common collectors
-    sch.wire((41.905, 33.0), (41.905, 29.81))
-    sch.wire((41.905, 33.0), (60.19, 33.0))       # collectors -> Q2 base
-    sch.place("my:IN", "J1", "A", 56.0, 36.19, angle=180)
-    sch.wire((41.905, 36.19), (52.19, 36.19))     # Q1A emitter -> A
+    # common base drop at x=33.5, clear of the figure's circled
+    # Q1A/Q1B symbols, then in along each base lead
+    sch.wire((36.19, 49.46), (36.19, 45.0))
+    sch.wire((36.19, 45.0), (33.5, 45.0))
+    sch.wire((33.5, 45.0), (33.5, 40.0))
+    sch.wire((33.5, 40.0), (36.19, 40.0))         # -> Q1A base
+    sch.wire((33.5, 40.0), (33.5, 26.0))
+    sch.wire((33.5, 26.0), (36.19, 26.0))         # -> Q1B base
+    # Q1A collector around the right of its symbol to the common
+    # collector node: down the pin column it would pass through
+    # Q1A's emitter pin and short collector to emitter. The drop
+    # at x=47.5 crosses the A wire (no junction = no connection).
+    sch.wire((41.905, 43.81), (41.905, 46.5))
+    sch.wire((41.905, 46.5), (47.5, 46.5))
+    sch.wire((47.5, 46.5), (47.5, 33.0))
+    sch.wire((41.905, 33.0), (41.905, 29.81))     # Q1B collector
+    sch.wire((41.905, 33.0), (47.5, 33.0))        # collectors -> Q2 base
+    sch.wire((47.5, 33.0), (60.19, 33.0))
+    sch.place("my:IN", "J1", "A", 56.0, 35.0, angle=180)
+    sch.wire((41.905, 36.19), (41.905, 35.0))     # Q1A emitter -> A
+    sch.wire((41.905, 35.0), (52.19, 35.0))
     sch.place("my:IN", "J2", "B", 56.0, 22.19, angle=180)
-    sch.wire((41.905, 22.19), (52.19, 22.19))     # Q1B emitter -> B
+    sch.wire((41.905, 22.19), (41.905, 20.5))     # Q1B emitter -> B
+    sch.wire((41.905, 20.5), (52.19, 20.5))
+    sch.wire((52.19, 20.5), (52.19, 22.19))
     # phase splitter Q2 with collector/emitter resistors
     sch.place("my:NPN", "Q2", "2N3904", 64.0, 33.0)
     sch.place("my:R", "R2", "1.6k", 65.905, 44.0)
@@ -146,15 +162,18 @@ A/B input ports stay put. Discrete equivalent of one 7400 NAND gate: multi-emitt
     sch.place("my:DIODE", "D1", "1N4148", 89.905, 34.0)
     sch.place("my:NPN", "Q4", "2N3904", 88.0, 20.0)
     sch.place("my:GND", "#PWR05", "GND", 89.905, 10.0, ref_hide=True)
-    sch.wire((65.905, 41.46), (84.19, 41.46))
-    sch.wire((84.19, 41.46), (84.19, 44.0))       # Q2 collector -> Q3 base
+    # base rises/drops at x=82, clear of the circled Q3/Q4 symbols
+    sch.wire((65.905, 41.46), (82.0, 41.46))
+    sch.wire((82.0, 41.46), (82.0, 44.0))         # Q2 collector -> Q3 base
+    sch.wire((82.0, 44.0), (84.19, 44.0))
     sch.wire((89.905, 57.46), (89.905, 54.54))    # VCC -> R4
     sch.wire((89.905, 49.46), (89.905, 47.81))    # R4 -> Q3 collector
     sch.wire((89.905, 40.19), (89.905, 36.54))    # Q3 emitter -> D1 anode
     sch.wire((89.905, 31.46), (89.905, 27.0))     # D1 cathode -> output
     sch.wire((89.905, 23.81), (89.905, 27.0))     # Q4 collector -> output
-    sch.wire((65.905, 26.0), (84.19, 26.0))
-    sch.wire((84.19, 26.0), (84.19, 20.0))        # Q2 emitter -> Q4 base
+    sch.wire((65.905, 26.0), (82.0, 26.0))
+    sch.wire((82.0, 26.0), (82.0, 20.0))          # Q2 emitter -> Q4 base
+    sch.wire((82.0, 20.0), (84.19, 20.0))
     sch.wire((89.905, 16.19), (89.905, 12.54))    # Q4 emitter -> GND
     sch.place("my:IN", "J3", "Y", 100.0, 27.0)
     sch.wire((89.905, 27.0), (103.81, 27.0))       # output node -> Y
@@ -191,19 +210,26 @@ def ecl_nor():
     sch.place("my:NPN", "Q1A", "2N3904", 26.0, 30.0)
     sch.place("my:NPN", "Q1B", "2N3904", 54.0, 30.0)
     sch.place("my:NPN", "Q2", "2N3904", 78.0, 30.0)
-    sch.wire((27.905, 33.81), (42.0, 33.81))     # input collectors common
-    sch.wire((42.0, 33.81), (55.905, 33.81))
-    sch.wire((42.0, 33.81), (42.0, 37.0))         # input node -> Q3 base tap
-    sch.wire((42.0, 37.0), (42.0, 41.46))         # -> R1
+    # collector bus at y=35, above the figure's circled input
+    # pair; common-emitter bus at y=24.7, below them, so neither
+    # bus vanishes into a circle
+    sch.wire((27.905, 33.81), (27.905, 35.0))
+    sch.wire((55.905, 33.81), (55.905, 35.0))
+    sch.wire((27.905, 35.0), (42.0, 35.0))        # input collectors common
+    sch.wire((42.0, 35.0), (45.5, 35.0))          # -> Q3 base rise (split)
+    sch.wire((45.5, 35.0), (55.905, 35.0))
+    sch.wire((42.0, 35.0), (42.0, 41.46))         # input node -> R1
     sch.wire((79.905, 33.81), (79.905, 37.0))     # ref node -> Q4 base tap
     sch.wire((79.905, 37.0), (79.905, 41.46))
-    sch.wire((27.905, 26.19), (55.905, 26.19))    # common emitters
-    sch.wire((55.905, 26.19), (70.0, 26.19))
-    sch.wire((70.0, 26.19), (79.905, 26.19))
+    for ex in (27.905, 55.905, 79.905):
+        sch.wire((ex, 26.19), (ex, 24.7))         # emitters -> bus
+    sch.wire((27.905, 24.7), (55.905, 24.7))      # common emitters
+    sch.wire((55.905, 24.7), (70.0, 24.7))
+    sch.wire((70.0, 24.7), (79.905, 24.7))
     # tail resistor to VEE (junction at x=70, clear of the R3 crossing)
     sch.place("my:R", "Rtail", "750", 70.0, 18.0)
     sch.place("my:VEE", "#PWR05", "VEE", 70.0, 10.0, ref_hide=True)
-    sch.wire((70.0, 26.19), (70.0, 20.54))
+    sch.wire((70.0, 24.7), (70.0, 20.54))
     sch.wire((70.0, 15.46), (70.0, 12.54))
     # inputs and reference
     sch.place("my:IN", "J1", "A", 12.0, 30.0)
@@ -212,13 +238,17 @@ def ecl_nor():
     sch.wire((15.81, 20.0), (47.0, 20.0))
     sch.wire((47.0, 20.0), (47.0, 30.0))
     sch.wire((47.0, 30.0), (50.19, 30.0))
-    sch.place("my:IN", "J3", "VBB", 88.0, 30.0, angle=180)
-    sch.wire((74.19, 30.0), (84.19, 30.0))
+    # VBB under Q2's circled symbol to its base lead, crossing
+    # the emitter bus without a junction
+    sch.place("my:IN", "J3", "VBB", 90.0, 20.0, angle=180)
+    sch.wire((72.0, 30.0), (74.19, 30.0))
+    sch.wire((72.0, 30.0), (72.0, 20.0))
+    sch.wire((72.0, 20.0), (86.19, 20.0))
     # NOR follower Q3 (input side)
     sch.place("my:NPN", "Q3", "2N3904", 52.0, 44.0)
     sch.place("my:VCC", "#PWR03", "VCC", 53.905, 52.0, ref_hide=True)
-    sch.wire((42.0, 37.0), (48.19, 37.0))
-    sch.wire((48.19, 37.0), (48.19, 44.0))
+    sch.wire((45.5, 35.0), (45.5, 44.0))          # rise clear of circle
+    sch.wire((45.5, 44.0), (48.19, 44.0))         # -> Q3 base lead
     sch.wire((53.905, 49.46), (53.905, 47.81))    # VCC -> Q3 collector
     sch.wire((53.905, 40.19), (53.905, 36.0))     # Q3 emitter -> NOR out
     sch.place("my:IN", "J4", "NOR", 71.81, 36.0, angle=180)
@@ -231,8 +261,9 @@ def ecl_nor():
     # OR follower Q4 (reference side)
     sch.place("my:NPN", "Q4", "2N3904", 92.0, 44.0)
     sch.place("my:VCC", "#PWR04", "VCC", 93.905, 52.0, ref_hide=True)
-    sch.wire((79.905, 37.0), (88.19, 37.0))
-    sch.wire((88.19, 37.0), (88.19, 44.0))
+    sch.wire((79.905, 37.0), (86.0, 37.0))
+    sch.wire((86.0, 37.0), (86.0, 44.0))          # rise clear of circle
+    sch.wire((86.0, 44.0), (88.19, 44.0))         # -> Q4 base lead
     sch.wire((93.905, 49.46), (93.905, 47.81))    # VCC -> Q4 collector
     sch.wire((93.905, 40.19), (93.905, 36.0))     # Q4 emitter -> OR out
     sch.place("my:IN", "J5", "OR", 106.0, 36.0, angle=180)

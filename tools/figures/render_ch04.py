@@ -111,22 +111,30 @@ def timeline():
 def bss138_i2c():
     # Coordinates mirror build_ch04.bss138_i2c(); see the layout
     # notes there (port/pull-up spread, output port stub).
-    fig, ax = plt.subplots(figsize=(8.2, 6.4))
+    # wide, short figure: the old 8.2x6.4 canvas left the circuit
+    # small in a sea of white with labels crowding the circle
+    fig, ax = plt.subplots(figsize=(11.0, 4.9))
     ax.set_aspect("equal"); ax.axis("off")
     # gate -> 3.3 V
     line(ax, [46.19, 44.0], [40.0, 40.0])
     line(ax, [44.0, 44.0], [40.0, 47.46])
+    # Buses run clear of Q1's circle (35.45..44.55): low bus at
+    # y=34.7, high bus at y=45.3, source/drain dropping/rising to
+    # them, so both junctions sit outside the circle instead of
+    # the buses touching its bottom/top.
     # low-side bus (3.3 V side)
-    line(ax, [19.81, 32.0], [36.19, 36.19])
-    line(ax, [32.0, 51.905], [36.19, 36.19])
+    line(ax, [19.81, 32.0], [34.7, 34.7])
+    line(ax, [32.0, 51.905], [34.7, 34.7])
+    line(ax, [51.905, 51.905], [36.19, 34.7])
     # low-side pull-up R2 -> 3.3 V
-    line(ax, [32.0, 32.0], [38.73, 36.19])
+    line(ax, [32.0, 32.0], [38.73, 34.7])
     line(ax, [32.0, 32.0], [43.81, 46.81])
     # high-side bus (5 V side)
-    line(ax, [51.905, 78.0], [43.81, 43.81])
-    line(ax, [78.0, 88.19], [43.81, 43.81])
+    line(ax, [51.905, 51.905], [43.81, 45.3])
+    line(ax, [51.905, 78.0], [45.3, 45.3])
+    line(ax, [78.0, 88.19], [45.3, 45.3])
     # high-side pull-up R1 -> 5 V
-    line(ax, [78.0, 78.0], [46.35, 43.81])
+    line(ax, [78.0, 78.0], [46.35, 45.3])
     line(ax, [78.0, 78.0], [51.43, 54.43])
 
     vcc_lbl(ax, 44.0, 47.46, "+3.3 V")
@@ -136,18 +144,22 @@ def bss138_i2c():
     label(ax, 32.0, 41.27, "R2", "10 kΩ", dx=2.2)
     zigzag_v(ax, 78.0, 51.43, 46.35)
     label(ax, 78.0, 48.89, "R1", "10 kΩ", dx=-11.5)
-    nmos_circled(ax, 50.0, 40.0)
-    label(ax, 57.2, 40.0, "Q1", "BSS138", dx=0, dy=0.4)
-    dot(ax, 51.905, 36.19); dot(ax, 32.0, 36.19)
-    dot(ax, 51.905, 43.81); dot(ax, 78.0, 43.81)
-    port(ax, 16.0, 36.19, "SDA_3V3")
-    line(ax, [17.27, 19.81], [36.19, 36.19])
-    port_r(ax, 92.0, 43.81, "SDA_5V")
+    nmos_circled(ax, 50.0, 40.0, pin_labels=False)
+    # pin letters placed clear of the circle and the bus wires
+    ax.text(42.3, 41.8, "G", fontsize=9, ha="center")
+    ax.text(54.6, 43.2, "D", fontsize=9, ha="center")
+    ax.text(54.6, 36.8, "S", fontsize=9, ha="center")
+    label(ax, 58.0, 40.0, "Q1", "BSS138", dx=0, dy=0.4)
+    dot(ax, 51.905, 34.7); dot(ax, 32.0, 34.7)
+    dot(ax, 51.905, 45.3); dot(ax, 78.0, 45.3)
+    port(ax, 16.0, 34.7, "SDA_3V3")
+    line(ax, [17.27, 19.81], [34.7, 34.7])
+    port_r(ax, 92.0, 45.3, "SDA_5V")
     ax.text(8, 29.5, "Q1 — gate to the low supply (3.3 V)      R1, R2 — 10 kΩ pull-ups (100 kHz); 3.3 kΩ / 4.7 kΩ for 400 kHz      SCL is an identical second channel",
             fontsize=9.5, style="italic")
     ax.set_title("One channel of the BSS138 bidirectional I2C level shifter",
                  fontsize=13, fontweight="bold", pad=12)
-    ax.set_xlim(4, 104); ax.set_ylim(27, 64)
+    ax.set_xlim(4, 102); ax.set_ylim(28, 60)
     fig.tight_layout()
     save(fig, "ch04-bss138-i2c")
 
