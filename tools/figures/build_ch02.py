@@ -79,12 +79,17 @@ def cmos_nand():
     sch.wire((36.0, 40.0), (40.19, 40.0))
     sch.wire((36.0, 40.0), (36.0, 24.0))
     sch.wire((36.0, 24.0), (50.19, 24.0))
-    # input B -> Q2 G (PMOS) and Q4 G (NMOS)
+    # input B -> Q2 G (PMOS, routed over the top as in the figure)
+    # and Q4 G (NMOS). Note: the book figure draws these integrated
+    # MOSFETs in the circled fuller symbol style as a teaching
+    # diagram; the KiCad source keeps the simplified symbols used
+    # in schematics generally. Same circuit, same routing.
     sch.place("my:IN", "J2", "B", 20.0, 26.0)
     sch.wire((23.81, 26.0), (30.0, 26.0))
-    sch.wire((30.0, 26.0), (42.0, 26.0))
-    sch.wire((42.0, 26.0), (42.0, 40.0))
-    sch.wire((42.0, 40.0), (60.19, 40.0))
+    sch.wire((30.0, 26.0), (38.0, 26.0))
+    sch.wire((38.0, 26.0), (38.0, 46.3))
+    sch.wire((38.0, 46.3), (60.19, 46.3))
+    sch.wire((60.19, 46.3), (60.19, 40.0))
     sch.wire((30.0, 26.0), (30.0, 10.0))
     sch.wire((30.0, 10.0), (50.19, 10.0))
     return sch

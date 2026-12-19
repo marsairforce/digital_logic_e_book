@@ -7,24 +7,58 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon
-from render_ch01 import line, zigzag_v, zigzag_h, gnd, vcc, led, npn, nmos, label, LW
+from render_ch01 import line, zigzag_v, zigzag_h, gnd, vcc, led, npn, label, LW
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
 
 
-def pmos(ax, x, y):
-    line(ax, [x - 3.81, x - 0.635], [y, y])
-    line(ax, [x - 0.635, x - 0.635], [y - 2.54, y + 2.54])
-    line(ax, [x + 0.635, x + 0.635], [y - 2.54, y + 2.54])
-    line(ax, [x + 0.635, x + 1.905], [y + 1.905, y + 3.81])
-    line(ax, [x + 0.635, x + 1.905], [y - 1.905, y - 3.81])
-    # body arrow OUT, away from channel (NMOS in, PMOS out)
-    ax.add_patch(Polygon([[x + 1.25, y + 2.82], [x + 0.617, y + 2.272],
-                          [x + 0.983, y + 2.028]], closed=True,
-                         facecolor="black", zorder=4))
-    ax.text(x - 4.6, y + 3.4, "G", fontsize=9, ha="center")
-    ax.text(x + 3.6, y + 4.3, "S", fontsize=9, ha="center")
-    ax.text(x + 3.6, y - 4.9, "D", fontsize=9, ha="center")
+def mosfet_circled(ax, x, y, pmos=False):
+    """Circled, segmented-channel MOSFET in the fuller Chapter 1
+    symbol style (body diode omitted: these are integrated devices
+    inside the 74HC00, drawn as a teaching diagram). Same external
+    pin coordinates as the simplified symbols -- gate pin at
+    (x - 3.81, y), drain/source column at x + 1.905 -- so the
+    surrounding wiring is unchanged. NMOS: drain up, source down,
+    body arrow IN toward the channel. PMOS: source up, drain down,
+    body arrow OUT away from it."""
+    px = x + 1.905          # drain/source column
+    gx = x - 1.0            # gate plate
+    cx = x + 0.45           # segmented channel
+    ax.add_patch(Circle((x + 0.25, y), 4.55, facecolor="white",
+                        edgecolor="black", lw=LW, zorder=2))
+    # gate plate and lead (lead reaches past the circle to the wire)
+    ax.plot([gx, gx], [y - 2.5, y + 2.5], color="black",
+            lw=LW + 0.7, solid_capstyle="round", zorder=3)
+    line(ax, [x - 4.7, gx], [y, y])
+    # segmented channel: breaks say enhancement-mode
+    for y0, y1 in [(1.25, 2.55), (-0.65, 0.65), (-2.55, -1.25)]:
+        ax.plot([cx, cx], [y + y0, y + y1], color="black",
+                lw=LW + 0.7, solid_capstyle="round", zorder=3)
+    # channel stubs to the drain/source column
+    line(ax, [cx, px], [y + 1.9, y + 1.9])
+    line(ax, [cx, px], [y - 1.9, y - 1.9])
+    # drain/source terminals: vertical, reaching out of the circle.
+    # The source side runs to the body line at y; the drain side
+    # stops at its stub, leaving the gap that keeps D and S apart.
+    if pmos:                # source up, drain down
+        line(ax, [px, px], [y, y + 5.0])
+        line(ax, [px, px], [y - 5.0, y - 1.9])
+        top, bottom = "S", "D"
+    else:                   # drain up, source down
+        line(ax, [px, px], [y + 1.9, y + 5.0])
+        line(ax, [px, px], [y - 5.0, y])
+        top, bottom = "D", "S"
+    # body connection along the middle, arrow on it
+    line(ax, [cx, px], [y, y])
+    if pmos:                # arrow OUT, away from the channel
+        tip, base = px - 0.1, cx + 0.55
+    else:                   # arrow IN, toward the channel
+        tip, base = cx + 0.3, px - 0.35
+    ax.add_patch(Polygon([[tip, y], [base, y + 0.55], [base, y - 0.55]],
+                         closed=True, facecolor="black", zorder=4))
+    ax.text(x - 5.4, y + 1.7, "G", fontsize=9, ha="center")
+    ax.text(px + 1.6, y + 4.5, top, fontsize=9, ha="center")
+    ax.text(px + 1.6, y - 5.1, bottom, fontsize=9, ha="center")
 
 
 def port(ax, x, y, name):
@@ -94,15 +128,21 @@ def cmos():
     # A wiring
     line(ax, [23.81, 40.19], [40, 40])
     line(ax, [36, 36], [40, 24]); line(ax, [36, 50.19], [24, 24])
-    # B wiring
-    line(ax, [23.81, 42], [26, 26]); line(ax, [42, 42], [26, 40])
-    line(ax, [42, 60.19], [40, 40])
+    # B wiring: to Q4 gate below, and over the top to Q2 gate so
+    # the wire does not run through Q1's circle (crossings without
+    # a dot are not connections)
+    line(ax, [23.81, 38], [26, 26]); line(ax, [38, 38], [26, 46.3])
+    line(ax, [38, 60.19], [46.3, 46.3]); line(ax, [60.19, 60.19], [46.3, 40])
     line(ax, [30, 30], [26, 10]); line(ax, [30, 50.19], [10, 10])
+    for jx, jy in [(36, 40), (30, 26)]:     # A and B split points
+        ax.add_patch(Circle((jx, jy), 0.42, facecolor="black", zorder=5))
 
-    pmos(ax, 44, 40); ax.text(48.5, 36.4, "Q1", fontsize=10.5, fontweight="bold")
-    pmos(ax, 64, 40); ax.text(68.5, 36.4, "Q2", fontsize=10.5, fontweight="bold")
-    nmos(ax, 54, 24); label(ax, 61.5, 24, "Q3", "NMOS", dx=0, dy=0.4)
-    nmos(ax, 54, 10); label(ax, 61.5, 10, "Q4", "NMOS", dx=0, dy=0.4)
+    mosfet_circled(ax, 44, 40, pmos=True)
+    ax.text(50.2, 40, "Q1", fontsize=10.5, fontweight="bold", va="center")
+    mosfet_circled(ax, 64, 40, pmos=True)
+    ax.text(70.2, 40, "Q2", fontsize=10.5, fontweight="bold", va="center")
+    mosfet_circled(ax, 54, 24); label(ax, 60.4, 24, "Q3", "NMOS", dx=0, dy=0.4)
+    mosfet_circled(ax, 54, 10); label(ax, 60.4, 10, "Q4", "NMOS", dx=0, dy=0.4)
     gnd(ax, 55.905, 2.54)
     port(ax, 20, 40, "A"); line(ax, [21.27, 23.81], [40, 40])
     port(ax, 20, 26, "B"); line(ax, [21.27, 23.81], [26, 26])
