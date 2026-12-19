@@ -51,6 +51,10 @@ failure list, collected from the usual ways these circuits die.
 **Bench test** is how you prove yours works before trusting it with
 anything you care about.
 
+The KiCad sources for every recipe schematic live in `schematics/`
+(`ch03-cookbook-*.kicad_sch`, one file per panel), so you can open
+them, poke at them, and make them your own.
+
 One standing rule from Chapter 1 applies to every recipe: ratings are
 never bare numbers. A current rating comes with a temperature, a
 resistance with a gate voltage, a gain with a collector current. The
@@ -320,11 +324,11 @@ reference, no supply sensitivity worth mentioning.
 
 **Worked values:** BJT sink for 20 mA: (5.1 − 0.7) / R_E = 0.020
 gives R_E = 220 Ω, dissipating I²R = 88 mW — a quarter-watt part is
-comfortable. Note the trap in the drawing: a 5.1 V Zener cannot be
-biased from a 5 V rail, so that reference needs a higher rail, or a
-lower-voltage substitute — two silicon diodes (~1.4 V, giving
-R_E = 35 Ω for 20 mA) or an LED. The arithmetic is the recipe; the
-reference is a substitution. Depletion version: an LND150 passes 1–3 mA at
+comfortable. Note why the drawing runs from +12 V: a 5.1 V Zener
+cannot be biased from a 5 V rail, so that reference needs a higher
+rail, or a lower-voltage substitute — two silicon diodes (~1.4 V,
+giving R_E = 35 Ω for 20 mA) or an LED. The arithmetic is the
+recipe; the reference is a substitution. Depletion version: an LND150 passes 1–3 mA at
 Vgs = 0 — a 3:1 spread, so "about a milliamp" is the honest claim
 without selection; source resistance trims it down from there. A
 DN2530 is specified at *at least* 200 mA at Vgs = 0, which makes it
