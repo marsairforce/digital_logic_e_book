@@ -1,0 +1,23 @@
+# Figure-generation tooling for the book. The book itself is Markdown
+# (VitePress); this project exists so the Python scripts in
+# tools/figures/ have declared dependencies. See tools/figures/README.md
+# and the Makefile targets: make figures / make schematics / make check.
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-logic-e-book-figures"
+version = "0.1.0"
+description = "Schematic and figure generation scripts for the digital logic e-book"
+requires-python = ">=3.11"
+dependencies = [
+    "matplotlib",
+    "numpy",
+    "sexpdata",
+]
+
+# No importable package: the scripts in tools/figures/ are run directly.
+[tool.setuptools]
+py-modules = []
