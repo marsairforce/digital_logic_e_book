@@ -97,6 +97,11 @@
             "file": "chapters/12-microcontroller-clock-module.md",
             "id": "microcontroller-clock-module",
             "title": "Microcontroller clock module"
+        },
+        {
+            "file": "chapters/13-magnetics.md",
+            "id": "magnetics",
+            "title": "Magnetics: inductors and transformers"
         }
     ],
     "comment": "The book's table of contents as data. Chapter numbers are derived from position in this list, never stored per chapter: insert a chapter here, rename the files after it, and run npm run check:book. The VitePress sidebar is generated from this file; README.md mirrors it for GitHub readers and the checker verifies the mirror."

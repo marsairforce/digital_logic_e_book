@@ -478,6 +478,44 @@ def inductor_def():
     )
 
 
+def transformer_def():
+    # Two vertical coils facing a pair of core lines. Primary pins on
+    # the left, secondary on the right, tips at (+/-5.08, +/-3.81);
+    # phase dots beside the top pins. Coil spines at x = +/-2.54 with
+    # four bumps bulging toward the core lines at x = +/-0.635.
+    import math as _m
+    graphics = [
+        polyline([(-0.635, 3.81), (-0.635, -3.81)]),   # core
+        polyline([(0.635, 3.81), (0.635, -3.81)]),
+        polyline([(-5.08, 3.81), (-2.54, 3.81)]),      # leads
+        polyline([(-5.08, -3.81), (-2.54, -3.81)]),
+        polyline([(2.54, 3.81), (5.08, 3.81)]),
+        polyline([(2.54, -3.81), (5.08, -3.81)]),
+    ]
+    for side in (-1, 1):
+        pts = [(side * 2.54, 3.81)]
+        for i in range(4):
+            cy = 2.8575 - i * 1.905
+            for j in range(1, 7):
+                a = j * _m.pi / 6
+                pts.append((side * (2.54 - 0.635 * _m.sin(a)),
+                            cy + 0.9525 * _m.cos(a)))
+        pts.append((side * 2.54, -3.81))
+        graphics.append(polyline(pts))
+    for dx in (-3.81, 3.81):                            # phase dots
+        dot = [(dx + 0.32 * _m.cos(a), 2.54 + 0.32 * _m.sin(a))
+               for a in [i * _m.pi / 6 for i in range(12)]]
+        graphics.append(polygon(dot, fill="outline"))
+    return LibSymbol(
+        "my:XFMR", "T", "Transformer (two windings, phase dots)",
+        graphics,
+        [Pin("1", "P1", "passive", -5.08, 3.81, 0),
+         Pin("2", "P2", "passive", -5.08, -3.81, 0),
+         Pin("3", "S1", "passive", 5.08, 3.81, 180),
+         Pin("4", "S2", "passive", 5.08, -3.81, 180)],
+    )
+
+
 def crystal_def():
     # Vertical crystal: two plates with a bar between (the quartz slab).
     graphics = [

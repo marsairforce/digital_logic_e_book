@@ -34,6 +34,7 @@ LIBS = {
     "OUT": kigen.out_port_def, "VCC": kigen.vcc_def, "GND": kigen.gnd_def,
     "OPAMP": kigen.opamp_def, "L": kigen.inductor_def,
     "XTAL": kigen.crystal_def, "INV": kigen.inverter_def,
+    "XFMR": kigen.transformer_def,
     "LM386": lambda: kigen.ic_box_def(
         "my:LM386", "U", "LM386 low-voltage audio power amplifier",
         left=[("1", "GAIN", "passive"), ("2", "-IN", "input"),

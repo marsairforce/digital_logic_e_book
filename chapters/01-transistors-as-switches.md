@@ -251,8 +251,8 @@ at the 1 mA knee, which is why a Zener starved of current makes a
 soft, disappointing reference.
 
 A **varactor** — also called a varicap, and not to be confused with a
-variac, which is a mains autotransformer and belongs to a future
-magnetics chapter — is a junction used purely as a voltage-controlled
+variac, which is a mains autotransformer and belongs to
+Chapter 13 — is a junction used purely as a voltage-controlled
 capacitor. Reverse-bias it harder, the depletion region widens, the
 capacitance falls. Put it in an LC tank and the resonant frequency
 follows a control voltage: that is how radios tune electronically,

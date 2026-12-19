@@ -48,8 +48,11 @@ Conventions used throughout:
   that is the friendliest place to learn. Where 3.3 V changes the answer,
   the book says so explicitly — Chapter 7 deals with mixing the two.
 
-Safety: everything in this book is low-voltage, battery-or-bench-supply
-work. Nothing here touches mains electricity. Even so, treat a shorted
+Safety: everything you build in this book is low-voltage,
+battery-or-bench-supply work, and nothing here asks you to wire or
+open anything mains-powered. Chapter 13 explains mains transformers
+and the variac so you can recognise and respect them, but its bench
+work uses isolated low-voltage AC and DC only. Even so, treat a shorted
 supply with respect — it will happily melt a wire or a fingertip's
 illusion of invincibility — and give electrolytic capacitors the polarity
 respect they demand in the section below.

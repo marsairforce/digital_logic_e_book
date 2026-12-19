@@ -93,6 +93,15 @@ Verified 23–24 October 2026.
 | NTS4409N | onsemi | NTS4409N/D, MOSFET Single N-Channel Small Signal, ESD Protection | NTS4409N/D | onsemi.com, document NTS4409N/D | onsemi-nts4409n.pdf | Ch. 3 NMOS NOT switch |
 | NTJD4401N | onsemi | NTJD4401N/D, Dual N-Channel 20 V MOSFET, SC-88 / SOT-363 | NTJD4401N/D | onsemi.com, document NTJD4401N/D | onsemi-ntjd4401n.pdf | Ch. 3 NMOS NAND switches |
 
+## Chapter 13 — magnetics
+
+Verified 19 December 2026.
+
+| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
+| --- | --- | --- | --- | --- | --- | --- |
+| RLB0914-471KL | Bourns | RLB0914 Series Radial Leaded Inductors | Datasheet accessed Dec 2026 (revision to record at next pass) | bourns.com, RLB0914 series page | bourns-rlb0914.pdf | Ch. 13 worked example and bench builds (470 µH, 560 mA rated, 1.0 A Isat, 1.3 Ω max DCR) |
+| 3C95 (material) / EFD20 core | Ferroxcube | 3C95 material specification; EFD20/10/7 core data | Accessed Dec 2026 | ferroxcube.com, 3C95 material page | ferroxcube-3c95.pdf | Ch. 13 core materials (Bsat, Curie temperature) and AL worked example |
+
 ## Later chapters
 
 Entries are added here as each chapter is verified, in the same format:
