@@ -37,7 +37,7 @@ def schematics():
             fig, axes = plt.subplots(2, 2, figsize=(11.5, 10.5))
             fig.patch.set_facecolor("white")
             for ax, panel in zip(axes.flat, panels):
-                draw_panel(ax, panel)
+                draw_panel(ax, panel, circled=True)
             fig.tight_layout()
             save(fig, name)
             continue
@@ -50,7 +50,7 @@ def schematics():
             gridspec_kw=dict(width_ratios=widths), squeeze=False)
         fig.patch.set_facecolor("white")
         for ax, panel in zip(axes[0], panels):
-            draw_panel(ax, panel)
+            draw_panel(ax, panel, circled=True)
         fig.tight_layout()
         save(fig, name)
 

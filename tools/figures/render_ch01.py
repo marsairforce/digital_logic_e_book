@@ -105,7 +105,7 @@ def nmos(ax, x, y):
     ax.text(x + 3.4, y - 4.9, "S", fontsize=9, ha="center")
 
 
-def npn_circled(ax, x, y):
+def npn_circled(ax, x, y, pin_labels=True):
     """Circled NPN in the Chapter 1 symbol-figure style, for the
     bench-build teaching figures. Same external pin coordinates as
     npn() -- base pin at (x - 3.81, y), collector/emitter column at
@@ -127,9 +127,10 @@ def npn_circled(ax, x, y):
     ax.add_patch(Polygon([[px, y - 3.81], [x + 0.547, y - 3.046],
                           [x + 1.141, y - 2.452]], closed=True,
                          facecolor="black", zorder=4))
-    ax.text(x - 5.4, y + 1.7, "B", fontsize=9, ha="center")
-    ax.text(px + 1.6, y + 4.5, "C", fontsize=9, ha="center")
-    ax.text(px + 1.6, y - 5.1, "E", fontsize=9, ha="center")
+    if pin_labels:
+        ax.text(x - 5.4, y + 1.7, "B", fontsize=9, ha="center")
+        ax.text(px + 1.6, y + 4.5, "C", fontsize=9, ha="center")
+        ax.text(px + 1.6, y - 5.1, "E", fontsize=9, ha="center")
 
 
 def nmos_circled(ax, x, y):

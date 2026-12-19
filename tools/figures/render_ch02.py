@@ -7,7 +7,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon
-from render_ch01 import line, zigzag_v, zigzag_h, gnd, vcc, led, npn, label, LW
+from render_ch01 import (line, zigzag_v, zigzag_h, gnd, vcc, led, npn,
+                        npn_circled, label, LW)
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
 
@@ -91,8 +92,8 @@ def rtl():
     vcc(ax, 61.905, 49.46)
     zigzag_v(ax, 61.905, 46.54, 41.46)
     label(ax, 61.905, 44, "R1", "4.7 kΩ", dx=-11.5)
-    npn(ax, 60, 34); label(ax, 64.6, 34, "Q1", "2N3904", dx=0, dy=0.4)
-    npn(ax, 60, 20); label(ax, 64.6, 20, "Q2", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 60, 34); label(ax, 65.8, 34, "Q1", "2N3904", dx=0, dy=0.4)
+    npn_circled(ax, 60, 20); label(ax, 65.8, 20, "Q2", "2N3904", dx=0, dy=0.4)
     gnd(ax, 61.905, 12.54)
     ax.add_patch(Circle((61.905, 41.46), 0.42, facecolor="black", zorder=5))
     ax.text(66.5, 43.9, "Y (output)", fontsize=10, va="center", fontweight="bold")

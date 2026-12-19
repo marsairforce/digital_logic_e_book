@@ -14,7 +14,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon
-from render_ch01 import line, zigzag_v, gnd, nmos, label, LW
+from render_ch01 import line, zigzag_v, gnd, nmos, nmos_circled, label, LW
 from render_ch03 import vcc_lbl, vcc_lbl_l, port, port_r, dot, save
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
@@ -136,8 +136,8 @@ def bss138_i2c():
     label(ax, 32.0, 41.27, "R2", "10 kΩ", dx=2.2)
     zigzag_v(ax, 78.0, 51.43, 46.35)
     label(ax, 78.0, 48.89, "R1", "10 kΩ", dx=-11.5)
-    nmos(ax, 50.0, 40.0)
-    label(ax, 56.0, 40.0, "Q1", "BSS138", dx=0, dy=-1.5)
+    nmos_circled(ax, 50.0, 40.0)
+    label(ax, 57.2, 40.0, "Q1", "BSS138", dx=0, dy=0.4)
     dot(ax, 51.905, 36.19); dot(ax, 32.0, 36.19)
     dot(ax, 51.905, 43.81); dot(ax, 78.0, 43.81)
     port(ax, 16.0, 36.19, "SDA_3V3")

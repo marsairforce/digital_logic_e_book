@@ -11,6 +11,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kigen
 from kigen import Schematic
 
+# Rendered figures draw transistors in the circled symbol style
+# (Chapters 1-2 presentation); KiCad sources keep simplified
+# uncircled symbols. Same circuits and routing.
+
 OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 
 
@@ -99,7 +103,9 @@ def dtl_nand():
 
 
 def ttl_nand():
-    """Discrete equivalent of one 7400 NAND gate: multi-emitter input
+    """Layout spread (circled-figure pass): phase splitter +8,
+totem pole +16 in x so circled symbols/labels clear each other;
+A/B input ports stay put. Discrete equivalent of one 7400 NAND gate: multi-emitter input
     drawn as two NPNs with common base and collector (the textbook
     equivalent circuit), phase splitter, totem-pole output with the
     series diode. Resistor values are the classic 7400 values."""
@@ -117,41 +123,41 @@ def ttl_nand():
     sch.wire((36.19, 40.0), (36.19, 26.0))        # -> Q1B base
     sch.wire((41.905, 43.81), (41.905, 33.0))     # common collectors
     sch.wire((41.905, 33.0), (41.905, 29.81))
-    sch.wire((41.905, 33.0), (52.19, 33.0))       # collectors -> Q2 base
+    sch.wire((41.905, 33.0), (60.19, 33.0))       # collectors -> Q2 base
     sch.place("my:IN", "J1", "A", 56.0, 36.19, angle=180)
     sch.wire((41.905, 36.19), (52.19, 36.19))     # Q1A emitter -> A
     sch.place("my:IN", "J2", "B", 56.0, 22.19, angle=180)
     sch.wire((41.905, 22.19), (52.19, 22.19))     # Q1B emitter -> B
     # phase splitter Q2 with collector/emitter resistors
-    sch.place("my:NPN", "Q2", "2N3904", 56.0, 33.0)
-    sch.place("my:R", "R2", "1.6k", 57.905, 44.0)
-    sch.place("my:VCC", "#PWR02", "+5V", 57.905, 52.0, ref_hide=True)
-    sch.place("my:R", "R3", "1k", 57.905, 22.0)
-    sch.place("my:GND", "#PWR03", "GND", 57.905, 16.0, ref_hide=True)
-    sch.wire((57.905, 49.46), (57.905, 46.54))    # VCC -> R2
-    sch.wire((57.905, 41.46), (57.905, 36.81))    # R2 -> Q2 collector
-    sch.wire((57.905, 29.19), (57.905, 26.0))     # Q2 emitter -> Q4 base tap
-    sch.wire((57.905, 26.0), (57.905, 24.54))     # -> R3
-    sch.wire((57.905, 19.46), (57.905, 18.54))    # R3 -> GND
+    sch.place("my:NPN", "Q2", "2N3904", 64.0, 33.0)
+    sch.place("my:R", "R2", "1.6k", 65.905, 44.0)
+    sch.place("my:VCC", "#PWR02", "+5V", 65.905, 52.0, ref_hide=True)
+    sch.place("my:R", "R3", "1k", 65.905, 22.0)
+    sch.place("my:GND", "#PWR03", "GND", 65.905, 16.0, ref_hide=True)
+    sch.wire((65.905, 49.46), (65.905, 46.54))    # VCC -> R2
+    sch.wire((65.905, 41.46), (65.905, 36.81))    # R2 -> Q2 collector
+    sch.wire((65.905, 29.19), (65.905, 26.0))     # Q2 emitter -> Q4 base tap
+    sch.wire((65.905, 26.0), (65.905, 24.54))     # -> R3
+    sch.wire((65.905, 19.46), (65.905, 18.54))    # R3 -> GND
     # totem pole: Q3 top, D1, Q4 bottom
-    sch.place("my:NPN", "Q3", "2N3904", 72.0, 44.0)
-    sch.place("my:R", "R4", "130", 73.905, 52.0)
-    sch.place("my:VCC", "#PWR04", "+5V", 73.905, 60.0, ref_hide=True)
-    sch.place("my:DIODE", "D1", "1N4148", 73.905, 34.0)
-    sch.place("my:NPN", "Q4", "2N3904", 72.0, 20.0)
-    sch.place("my:GND", "#PWR05", "GND", 73.905, 10.0, ref_hide=True)
-    sch.wire((57.905, 41.46), (57.905, 44.0))
-    sch.wire((57.905, 44.0), (68.19, 44.0))       # Q2 collector -> Q3 base
-    sch.wire((73.905, 57.46), (73.905, 54.54))    # VCC -> R4
-    sch.wire((73.905, 49.46), (73.905, 47.81))    # R4 -> Q3 collector
-    sch.wire((73.905, 40.19), (73.905, 36.54))    # Q3 emitter -> D1 anode
-    sch.wire((73.905, 31.46), (73.905, 27.0))     # D1 cathode -> output
-    sch.wire((73.905, 23.81), (73.905, 27.0))     # Q4 collector -> output
-    sch.wire((57.905, 26.0), (68.19, 26.0))
-    sch.wire((68.19, 26.0), (68.19, 20.0))        # Q2 emitter -> Q4 base
-    sch.wire((73.905, 16.19), (73.905, 12.54))    # Q4 emitter -> GND
-    sch.place("my:IN", "J3", "Y", 84.0, 27.0)
-    sch.wire((73.905, 27.0), (87.81, 27.0))       # output node -> Y
+    sch.place("my:NPN", "Q3", "2N3904", 88.0, 44.0)
+    sch.place("my:R", "R4", "130", 89.905, 52.0)
+    sch.place("my:VCC", "#PWR04", "+5V", 89.905, 60.0, ref_hide=True)
+    sch.place("my:DIODE", "D1", "1N4148", 89.905, 34.0)
+    sch.place("my:NPN", "Q4", "2N3904", 88.0, 20.0)
+    sch.place("my:GND", "#PWR05", "GND", 89.905, 10.0, ref_hide=True)
+    sch.wire((65.905, 41.46), (84.19, 41.46))
+    sch.wire((84.19, 41.46), (84.19, 44.0))       # Q2 collector -> Q3 base
+    sch.wire((89.905, 57.46), (89.905, 54.54))    # VCC -> R4
+    sch.wire((89.905, 49.46), (89.905, 47.81))    # R4 -> Q3 collector
+    sch.wire((89.905, 40.19), (89.905, 36.54))    # Q3 emitter -> D1 anode
+    sch.wire((89.905, 31.46), (89.905, 27.0))     # D1 cathode -> output
+    sch.wire((89.905, 23.81), (89.905, 27.0))     # Q4 collector -> output
+    sch.wire((65.905, 26.0), (84.19, 26.0))
+    sch.wire((84.19, 26.0), (84.19, 20.0))        # Q2 emitter -> Q4 base
+    sch.wire((89.905, 16.19), (89.905, 12.54))    # Q4 emitter -> GND
+    sch.place("my:IN", "J3", "Y", 100.0, 27.0)
+    sch.wire((89.905, 27.0), (103.81, 27.0))       # output node -> Y
     return sch
 
 

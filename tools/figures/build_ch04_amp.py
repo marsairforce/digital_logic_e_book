@@ -14,6 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kigen
 from build_ch03_cookbook import C, W, build_panel
 
+# Rendered figures draw transistors in the circled symbol style
+# (Chapters 1-2 presentation); KiCad sources keep simplified
+# uncircled symbols. Same circuits and routing.
+
 OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 
 PANELS = []
@@ -76,7 +80,12 @@ PANELS.append(dict(
            W((30, 35.19), (30, 28)) + W((54, 35.19), (54, 28)) +
            W((30, 28), (54, 28)) + W((42, 28), (42, 25.08)) +
            W((42, 14.92), (42, 12.54)) +
-           W((11.81, 39), (24.285, 39)) + W((48.285, 39), (66.19, 39))),
+           W((11.81, 39), (24.285, 39)) +
+           # IN - routes over Q2 to its base pin (dotless crossings
+           # of the OUT wire and R2 column), not through the symbol
+           W((66.19, 39), (62, 39)) + W((62, 39), (62, 47)) +
+           W((62, 47), (46, 47)) + W((46, 47), (46, 39)) +
+           W((46, 39), (48.285, 39))),
     texts=[(42, 30.5, "emitters joined", "center")],
     xlim=(-2, 80), ylim=(4, 66)))
 

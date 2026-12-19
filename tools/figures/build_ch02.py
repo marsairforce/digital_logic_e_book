@@ -6,6 +6,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import kigen
 from kigen import Schematic
 
+# Rendered figures draw transistors in the circled symbol style
+# (Chapters 1-2 presentation); KiCad sources keep simplified
+# uncircled symbols. Same circuits and routing.
+
 OUT = str(Path(__file__).resolve().parents[2] / "schematics")
 
 

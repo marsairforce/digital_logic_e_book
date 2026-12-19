@@ -43,7 +43,7 @@ def schematics():
             gridspec_kw=dict(width_ratios=widths), squeeze=False)
         fig.patch.set_facecolor("white")
         for ax, panel in zip(axes[0], panels):
-            draw_panel(ax, panel)
+            draw_panel(ax, panel, circled=True)
         fig.tight_layout()
         save(fig, name)
 
