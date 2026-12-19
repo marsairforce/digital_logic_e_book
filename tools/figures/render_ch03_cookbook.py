@@ -148,6 +148,27 @@ def draw_comp(ax, comp):
                 pts.append((0.635 * math.cos(a), cy + 0.635 * math.sin(a)))
         pts.append((0, -2.54))
         line(ax, pts, comp)
+    elif kind == "XFMR":
+        # Matches kigen.transformer_def: pins (+/-5.08, +/-3.81),
+        # coil spines x = +/-2.54, core lines x = +/-0.635, dots top.
+        line(ax, [(-0.635, 3.81), (-0.635, -3.81)], comp)
+        line(ax, [(0.635, 3.81), (0.635, -3.81)], comp)
+        for side in (-1, 1):
+            line(ax, [(side * 5.08, 3.81), (side * 2.54, 3.81)], comp)
+            line(ax, [(side * 5.08, -3.81), (side * 2.54, -3.81)], comp)
+            pts = [(side * 2.54, 3.81)]
+            for i in range(4):
+                cy = 2.8575 - i * 1.905
+                for j in range(1, 25):
+                    a = j * math.pi / 24
+                    pts.append((side * (2.54 - 0.635 * math.sin(a)),
+                                cy + 0.9525 * math.cos(a)))
+            pts.append((side * 2.54, -3.81))
+            line(ax, pts, comp)
+            dot = comp["x"] + rot((side * 3.81, 2.54), comp["angle"])[0]
+            doty = comp["y"] + rot((side * 3.81, 2.54), comp["angle"])[1]
+            ax.add_patch(Circle((dot, doty), 0.32, facecolor="black",
+                                zorder=4))
     elif kind == "XTAL":
         line(ax, [(0, 2.54), (0, 0.635)], comp)
         line(ax, [(-1.905, 0.635), (1.905, 0.635)], comp)

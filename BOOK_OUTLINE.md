@@ -285,18 +285,33 @@ bench: STEP bursts, dual-phase clocks, encoder control. Drafted in
 still provisional, seven UNVERIFIED flags awaiting bench measurements
 or author decisions.
 
+### Chapter 13 — Magnetics: inductors and transformers
+
+Drafted 2026-12-19 at Travis's request, placed at the end to avoid
+renumbering (placement is his call to revisit). Inductance beyond the
+Preface flywheel, cores and saturation, transformers, isolation,
+converter recognition, a transformer gallery from planar/PCB to
+generator step-up, the variac, and a closing EM-wave section. The
+mains-safety decision was made explicitly: builds stay low-voltage
+(isolated 12 V AC / DC), mains transformers, variacs, ignition coils
+and current transformers are recognition only, and the Preface
+low-voltage promise was reworded minimally on the branch for Travis's
+approval. Drafted in `chapters/13-magnetics.md`.
+
 ### Parked future chapters (not numbered yet)
 
 Raised 2026-12-19, deliberately not inserted into the current numbering
 until their place in the ladder is decided:
 
-- **Transformers, inductors and magnetics** — inductance beyond the
-  Preface flywheel, cores and saturation, transformers, isolation,
-  flyback and forward converters at recognition level, and the variac
-  (variable autotransformer — not a varactor) with its mains-safety
-  consequences. This chapter would break the book's current
-  low-voltage-only promise, so it needs an explicit safety decision
-  before drafting.
+- **Analog-to-digital and digital-to-analog conversion** — ADCs and
+  DACs: sampling, resolution, reference voltages, common converter
+  architectures, and using them from a microcontroller. Travis's
+  queue: after the microcontrollers chapter. Parked, not drafted.
+- **Impedance and transmission lines** — characteristic impedance,
+  reflections, termination, coax and twisted pair, and when a wire
+  stops being a wire; follows the ADC/DAC chapter in Travis's queue
+  and ties back to Chapter 13's EM-wave closing section. Parked, not
+  drafted.
 - **Power supplies** — rectification, filtering, linear regulation,
   switch-mode conversion and bench supplies; the natural companion to
   magnetics.
