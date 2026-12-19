@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""Render Chapter 3 figures: RTL NOR, DTL NAND, TTL NAND, ECL NOR, NMOS NOT.
+
+Draws the same circuits/layout as build_ch03.py (matplotlib, no KiCad
+needed). Coordinates reuse the schematic sheet coordinates (y up).
+"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, Polygon
+from render_ch01 import (line, zigzag_v, zigzag_h, gnd, vcc, led, npn,
+                          nmos, label, LW)
+
+OUT = str(Path(__file__).resolve().parents[2] / "images")
+
+
+def diode_v(ax, x, y):
+    """Vertical diode, anode top (pin y+2.54), cathode bottom (y-2.54)."""
+    line(ax, [x, x], [y + 2.54, y + 1.27])
+    ax.add_patch(Polygon([[x - 1.27, y + 1.27], [x + 1.27, y + 1.27],
+                          [x, y - 1.27]], closed=True, fill=False,
+                         lw=LW, zorder=3))
+    line(ax, [x - 1.27, x + 1.27], [y - 1.27, y - 1.27])
+    line(ax, [x, x], [y - 1.27, y - 2.54])
+
+
+def diode_h(ax, x, y):
+    """Horizontal diode, anode left (pin x-2.54), cathode right (x+2.54)."""
+    line(ax, [x - 2.54, x - 1.27], [y, y])
+    ax.add_patch(Polygon([[x - 1.27, y + 1.27], [x - 1.27, y - 1.27],
+                          [x + 1.27, y]], closed=True, fill=False,
+                         lw=LW, zorder=3))
+    line(ax, [x + 1.27, x + 1.27], [y - 1.27, y + 1.27])
+    line(ax, [x + 1.27, x + 2.54], [y, y])
+
+
+def vcc_lbl(ax, x, y_pin, text):
+    line(ax, [x, x], [y_pin, y_pin + 2.0])
+    line(ax, [x - 0.9, x, x + 0.9], [y_pin + 1.2, y_pin + 2.0, y_pin + 1.2])
+    ax.text(x + 2.2, y_pin + 1.4, text, fontsize=10.5, va="center",
+            fontweight="bold")
+
+
+def vee(ax, x, y_pin, text):
+    """Negative-rail symbol: pin arrives at y_pin from above."""
+    line(ax, [x, x], [y_pin, y_pin - 2.0])
+    line(ax, [x - 0.9, x, x + 0.9], [y_pin - 1.2, y_pin - 2.0, y_pin - 1.2])
+    ax.text(x + 2.2, y_pin - 1.4, text, fontsize=10.5, va="center",
+            fontweight="bold")
+
+
+def vee_l(ax, x, y_pin, text):
+    """Negative-rail symbol with the label on the left."""
+    line(ax, [x, x], [y_pin, y_pin - 2.0])
+    line(ax, [x - 0.9, x, x + 0.9], [y_pin - 1.2, y_pin - 2.0, y_pin - 1.2])
+    ax.text(x - 2.2, y_pin - 1.4, text, fontsize=10.5, va="center",
+            ha="right", fontweight="bold")
+
+
+def port(ax, x, y, name):
+    ax.add_patch(Circle((x, y), 1.27, fill=False, lw=LW, zorder=3))
+    ax.text(x, y + 3.3, name, fontsize=11, ha="center", fontweight="bold")
+
+
+def port_r(ax, x, y, name):
+    """Port whose pin points left (pin tip at x-3.81)."""
+    ax.add_patch(Circle((x, y), 1.27, fill=False, lw=LW, zorder=3))
+    line(ax, [x - 1.27, x - 3.81], [y, y])
+    ax.text(x, y + 3.3, name, fontsize=11, ha="center", fontweight="bold")
+
+
+def dot(ax, x, y):
+    ax.add_patch(Circle((x, y), 0.42, facecolor="black", zorder=5))
+
+
+def save(fig, name):
+    for ext in ("svg", "png"):
+        fig.savefig(f"{OUT}/{name}.{ext}",
+                    dpi=220 if ext == "png" else None, bbox_inches="tight")
+    plt.close(fig)
+    print(name, "done")
+
+
+def rtl_nor():
+    fig, ax = plt.subplots(figsize=(7.4, 6.6))
+    ax.set_aspect("equal"); ax.axis("off")
+    line(ax, [60, 60], [49.46, 46.54])
+    line(ax, [51.905, 60], [41.46, 41.46])
+    line(ax, [60, 71.905], [41.46, 41.46])
+    line(ax, [71.905, 86], [41.46, 41.46])
+    line(ax, [51.905, 51.905], [41.46, 37.81])
+    line(ax, [71.905, 71.905], [41.46, 37.81])
+    line(ax, [51.905, 51.905], [30.19, 12.54])
+    line(ax, [71.905, 71.905], [30.19, 12.54])
+    line(ax, [25.81, 37.46], [34, 34]); line(ax, [42.54, 46.19], [34, 34])
+    line(ax, [25.81, 37.46], [20, 20]); line(ax, [42.54, 64], [20, 20])
+    line(ax, [64, 64], [20, 34]); line(ax, [64, 66.19], [34, 34])
+    line(ax, [86, 86], [41.46, 36.54])
+    line(ax, [86, 86], [31.46, 30.81])
+    line(ax, [86, 86], [23.19, 12.54])
+    line(ax, [86, 93.81], [41.46, 41.46])
+
+    vcc(ax, 60, 49.46)
+    zigzag_v(ax, 60, 46.54, 41.46)
+    label(ax, 60, 44, "R1", "4.7 kΩ", dx=-11.5)
+    npn(ax, 50, 34); label(ax, 54.6, 34, "Q1", "2N3904", dx=0, dy=0.4)
+    npn(ax, 70, 34); label(ax, 74.6, 34, "Q2", "2N3904", dx=0, dy=0.4)
+    gnd(ax, 51.905, 12.54)
+    gnd(ax, 71.905, 12.54)
+    dot(ax, 60, 41.46); dot(ax, 71.905, 41.46); dot(ax, 51.905, 41.46)
+    port(ax, 22, 34, "A"); line(ax, [23.27, 25.81], [34, 34])
+    zigzag_h(ax, 34, 37.46, 42.54)
+    label(ax, 40, 34, "R2", "47 kΩ", dx=-1.5, dy=3.4)
+    port(ax, 22, 20, "B"); line(ax, [23.27, 25.81], [20, 20])
+    zigzag_h(ax, 20, 37.46, 42.54)
+    label(ax, 40, 20, "R3", "47 kΩ", dx=-1.5, dy=3.4)
+    zigzag_v(ax, 86, 36.54, 31.46)
+    label(ax, 86, 34, "R4", "330 Ω")
+    led(ax, 86, 27)
+    label(ax, 86, 27, "D1", "LED", dx=4.9)
+    gnd(ax, 86, 12.54)
+    port(ax, 90, 41.46, "Y")
+    ax.set_title("A NOR gate from two transistors — the gate that flew to the Moon (RTL)",
+                 fontsize=12, fontweight="bold", pad=12)
+    ax.set_xlim(10, 106); ax.set_ylim(-4, 57)
+    fig.tight_layout()
+    save(fig, "ch03-rtl-nor")
+
+
+def dtl_nand():
+    fig, ax = plt.subplots(figsize=(6.8, 6.6))
+    ax.set_aspect("equal"); ax.axis("off")
+    line(ax, [40, 40], [49.46, 46.54])
+    line(ax, [25.81, 31.46], [44, 44])
+    line(ax, [25.81, 31.46], [34, 34])
+    line(ax, [36.54, 36.54], [44, 34])
+    line(ax, [36.54, 40], [41.46, 41.46])
+    line(ax, [40, 40], [41.46, 36.54])
+    line(ax, [40, 40], [31.46, 28.54])
+    line(ax, [40, 40], [23.46, 20])
+    line(ax, [40, 46], [20, 20])
+    line(ax, [51.715, 51.715], [36.46, 34.54])
+    line(ax, [51.715, 51.715], [29.46, 27])
+    line(ax, [51.715, 51.715], [27, 23.81])
+    line(ax, [51.715, 51.715], [16.19, 12.54])
+    line(ax, [51.715, 65.81], [27, 27])
+
+    vcc(ax, 40, 49.46)
+    zigzag_v(ax, 40, 46.54, 41.46)
+    label(ax, 40, 44, "R1", "4.7 kΩ", dx=2.2)
+    diode_h(ax, 34, 44); label(ax, 34, 44, "D1", "1N4148", dx=-1.5, dy=3.4)
+    diode_h(ax, 34, 34); label(ax, 34, 34, "D2", "1N4148", dx=-1.5, dy=3.4)
+    diode_v(ax, 40, 34); label(ax, 40, 34, "D3", "1N4148", dx=2.2)
+    diode_v(ax, 40, 26); label(ax, 40, 26, "D4", "1N4148", dx=2.2)
+    npn(ax, 49.81, 20); label(ax, 54.4, 20, "Q1", "2N3904", dx=0, dy=0.4)
+    zigzag_v(ax, 51.715, 34.54, 29.46)
+    label(ax, 51.715, 32, "R2", "2.2 kΩ", dx=2.2)
+    vcc(ax, 51.715, 36.46)
+    gnd(ax, 51.715, 12.54)
+    dot(ax, 36.54, 41.46); dot(ax, 51.715, 27)
+    port(ax, 22, 44, "A"); line(ax, [23.27, 25.81], [44, 44])
+    port(ax, 22, 34, "B"); line(ax, [23.27, 25.81], [34, 34])
+    port(ax, 62, 27, "Y")
+    ax.text(8, -5.5, "D1, D2 — the AND      D3, D4 — level shifters (two diode drops)",
+            fontsize=9.5, style="italic")
+    ax.set_title("A NAND gate from diodes and one transistor (DTL)",
+                 fontsize=13, fontweight="bold", pad=12)
+    ax.set_xlim(8, 76); ax.set_ylim(-7, 57)
+    fig.tight_layout()
+    save(fig, "ch03-dtl-nand")
+
+
+def ttl_nand():
+    fig, ax = plt.subplots(figsize=(8.6, 6.8))
+    ax.set_aspect("equal"); ax.axis("off")
+    line(ax, [36.19, 36.19], [55.46, 54.54])
+    line(ax, [36.19, 36.19], [49.46, 40])
+    line(ax, [36.19, 36.19], [40, 26])
+    line(ax, [41.905, 41.905], [43.81, 33])
+    line(ax, [41.905, 41.905], [33, 29.81])
+    line(ax, [41.905, 52.19], [33, 33])
+    line(ax, [41.905, 52.19], [36.19, 36.19])
+    line(ax, [41.905, 52.19], [22.19, 22.19])
+    line(ax, [57.905, 57.905], [49.46, 46.54])
+    line(ax, [57.905, 57.905], [41.46, 36.81])
+    line(ax, [57.905, 57.905], [29.19, 26])
+    line(ax, [57.905, 57.905], [26, 24.54])
+    line(ax, [57.905, 57.905], [19.46, 18.54])
+    line(ax, [57.905, 57.905], [41.46, 44])
+    line(ax, [57.905, 68.19], [44, 44])
+    line(ax, [73.905, 73.905], [57.46, 54.54])
+    line(ax, [73.905, 73.905], [49.46, 47.81])
+    line(ax, [73.905, 73.905], [40.19, 36.54])
+    line(ax, [73.905, 73.905], [31.46, 27])
+    line(ax, [73.905, 73.905], [23.81, 27])
+    line(ax, [57.905, 68.19], [26, 26])
+    line(ax, [68.19, 68.19], [26, 20])
+    line(ax, [73.905, 73.905], [16.19, 12.54])
+    line(ax, [73.905, 87.81], [27, 27])
+
+    vcc(ax, 36.19, 55.46)
+    zigzag_v(ax, 36.19, 54.54, 49.46)
+    label(ax, 36.19, 52, "R1", "4 kΩ", dx=-11.5)
+    npn(ax, 40, 40); label(ax, 44.6, 40, "Q1a", "2N3904", dx=0, dy=0.4)
+    npn(ax, 40, 26); label(ax, 44.6, 26, "Q1b", "2N3904", dx=0, dy=0.4)
+    npn(ax, 56, 33); label(ax, 60.6, 33, "Q2", "2N3904", dx=0, dy=0.4)
+    zigzag_v(ax, 57.905, 46.54, 41.46)
+    label(ax, 57.905, 44, "R2", "1.6 kΩ", dx=2.2)
+    vcc(ax, 57.905, 49.46)
+    zigzag_v(ax, 57.905, 24.54, 19.46)
+    label(ax, 57.905, 22, "R3", "1 kΩ", dx=2.2)
+    gnd(ax, 57.905, 18.54)
+    npn(ax, 72, 44); label(ax, 76.6, 44, "Q3", "2N3904", dx=0, dy=0.4)
+    zigzag_v(ax, 73.905, 54.54, 49.46)
+    label(ax, 73.905, 52, "R4", "130 Ω", dx=2.2)
+    vcc(ax, 73.905, 57.46)
+    diode_v(ax, 73.905, 34); label(ax, 73.905, 34, "D1", "1N4148", dx=2.2)
+    npn(ax, 72, 20); label(ax, 76.6, 20, "Q4", "2N3904", dx=0, dy=0.4)
+    gnd(ax, 73.905, 12.54)
+    dot(ax, 41.905, 33); dot(ax, 57.905, 26); dot(ax, 73.905, 27)
+    port_r(ax, 56, 36.19, "A")
+    port_r(ax, 56, 22.19, "B")
+    port(ax, 84, 27, "Y")
+    ax.text(8, -5.5, "Q1a + Q1b — one multi-emitter input transistor      Q2 — phase splitter      Q3, Q4 + D1 — totem-pole output",
+            fontsize=9.5, style="italic")
+    ax.set_title("One 7400 NAND gate, drawn with discrete parts (TTL)",
+                 fontsize=13, fontweight="bold", pad=12)
+    ax.set_xlim(8, 100); ax.set_ylim(-7, 65)
+    fig.tight_layout()
+    save(fig, "ch03-ttl-nand")
+
+
+def ecl_nor():
+    fig, ax = plt.subplots(figsize=(10.2, 6.8))
+    ax.set_aspect("equal"); ax.axis("off")
+    line(ax, [42, 42], [49.46, 46.54])
+    line(ax, [70, 70], [49.46, 46.54])
+    line(ax, [27.905, 42], [33.81, 33.81])
+    line(ax, [42, 55.905], [33.81, 33.81])
+    line(ax, [42, 42], [33.81, 37])
+    line(ax, [42, 42], [37, 41.46])
+    line(ax, [71.905, 71.905], [33.81, 37])
+    line(ax, [71.905, 71.905], [37, 41.46])
+    line(ax, [71.905, 70], [41.46, 41.46])
+    line(ax, [27.905, 55.905], [26.19, 26.19])
+    line(ax, [55.905, 64], [26.19, 26.19])
+    line(ax, [64, 71.905], [26.19, 26.19])
+    line(ax, [64, 64], [26.19, 20.54])
+    line(ax, [64, 64], [15.46, 12.54])
+    line(ax, [15.81, 22.19], [30, 30])
+    line(ax, [15.81, 50.19], [20, 20])
+    line(ax, [50.19, 50.19], [20, 30])
+    line(ax, [66.19, 76.19], [30, 30])
+    line(ax, [42, 48.19], [37, 37])
+    line(ax, [48.19, 48.19], [37, 44])
+    line(ax, [53.905, 53.905], [49.46, 47.81])
+    line(ax, [53.905, 53.905], [40.19, 36])
+    line(ax, [53.905, 62], [36, 36])
+    line(ax, [62, 67.81], [36, 36])
+    line(ax, [62, 62], [36, 30.54])
+    line(ax, [62, 62], [25.46, 22.54])
+    line(ax, [71.905, 80.19], [37, 37])
+    line(ax, [80.19, 80.19], [37, 44])
+    line(ax, [85.905, 85.905], [49.46, 47.81])
+    line(ax, [85.905, 85.905], [40.19, 36])
+    line(ax, [85.905, 90], [36, 36])
+    line(ax, [90, 99.81], [36, 36])
+    line(ax, [90, 90], [36, 30.54])
+    line(ax, [90, 90], [25.46, 22.54])
+
+    vcc_lbl(ax, 42, 49.46, "VCC (0 V)")
+    zigzag_v(ax, 42, 46.54, 41.46)
+    label(ax, 42, 44, "R1", "220 Ω", dx=-11.5)
+    vcc_lbl(ax, 70, 49.46, "VCC (0 V)")
+    zigzag_v(ax, 70, 46.54, 41.46)
+    label(ax, 70, 44, "R2", "220 Ω", dx=2.2)
+    npn(ax, 26, 30); label(ax, 30.6, 30, "Q1a", "2N3904", dx=0, dy=0.4)
+    npn(ax, 54, 30); label(ax, 52, 30, "Q1b", "2N3904", dx=0, dy=-8)
+    npn(ax, 70, 30); label(ax, 72.4, 30, "Q2", "2N3904", dx=2.2, dy=-3)
+    zigzag_v(ax, 64, 20.54, 15.46)
+    label(ax, 64, 18, "Rtail", "750 Ω", dx=2.2)
+    vee(ax, 64, 12.54, "VEE (−5.2 V)")
+    npn(ax, 52, 44); label(ax, 56.6, 44, "Q3", "2N3904", dx=0, dy=0.4)
+    vcc_lbl(ax, 53.905, 49.46, "VCC (0 V)")
+    zigzag_v(ax, 62, 30.54, 25.46)
+    label(ax, 62, 28, "R3", "50 Ω", dx=2.2)
+    vee(ax, 62, 22.54, "VTT (−2 V)")
+    npn(ax, 84, 44); label(ax, 88.6, 44, "Q4", "2N3904", dx=0, dy=0.4)
+    vcc_lbl(ax, 85.905, 49.46, "VCC (0 V)")
+    zigzag_v(ax, 90, 30.54, 25.46)
+    label(ax, 90, 28, "R4", "50 Ω", dx=2.2)
+    vee(ax, 90, 22.54, "VTT (−2 V)")
+    dot(ax, 42, 33.81); dot(ax, 71.905, 37); dot(ax, 64, 26.19)
+    dot(ax, 62, 36); dot(ax, 90, 36)
+    port(ax, 12, 30, "A"); line(ax, [13.27, 15.81], [30, 30])
+    port(ax, 12, 20, "B"); line(ax, [13.27, 15.81], [20, 20])
+    port_r(ax, 80, 30, "VBB")
+    port(ax, 64, 36, "NOR")
+    port(ax, 96, 36, "OR")
+    ax.text(8, -5.5, "Q1a, Q1b — input pair      Q2 — reference, base at VBB (−1.29 V)      Q3, Q4 — emitter followers",
+            fontsize=9.5, style="italic")
+    ax.set_title("An ECL OR/NOR gate — current steering, no saturation",
+                 fontsize=13, fontweight="bold", pad=12)
+    ax.set_xlim(4, 112); ax.set_ylim(-7, 57)
+    fig.tight_layout()
+    save(fig, "ch03-ecl-nor")
+
+
+def nmos_not():
+    fig, ax = plt.subplots(figsize=(6.8, 6.4))
+    ax.set_aspect("equal"); ax.axis("off")
+    line(ax, [51.905, 51.905], [46.46, 43.81])
+    line(ax, [51.905, 51.905], [36.19, 32])
+    line(ax, [51.905, 51.905], [23.81, 32])
+    line(ax, [51.905, 51.905], [16.19, 12.54])
+    line(ax, [46.19, 40], [40, 40])
+    line(ax, [40, 40], [40, 32])
+    line(ax, [40, 51.905], [32, 32])
+    line(ax, [25.81, 46.19], [20, 20])
+    line(ax, [51.905, 65.81], [32, 32])
+
+    vcc_lbl(ax, 51.905, 46.46, "VDD (+3.3 V)")
+    nmos(ax, 50, 40); label(ax, 54.6, 40, "Q1", "BSS126", dx=0, dy=0.4)
+    nmos(ax, 50, 20); label(ax, 54.6, 20, "Q2", "NTS4409N", dx=0, dy=0.4)
+    gnd(ax, 51.905, 12.54)
+    dot(ax, 51.905, 32); dot(ax, 40, 32)
+    port(ax, 22, 20, "IN"); line(ax, [23.27, 25.81], [20, 20])
+    port(ax, 62, 32, "Y")
+    ax.text(8, -5.5, "Q1 — depletion load, gate tied to source      Q2 — enhancement switch",
+            fontsize=9.5, style="italic")
+    ax.set_title("A depletion-load NMOS inverter",
+                 fontsize=13, fontweight="bold", pad=12)
+    ax.set_xlim(8, 78); ax.set_ylim(-7, 55)
+    fig.tight_layout()
+    save(fig, "ch03-nmos-not")
+
+
+if __name__ == "__main__":
+    rtl_nor()
+    dtl_nand()
+    ttl_nand()
+    ecl_nor()
+    nmos_not()

@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Build Chapter 3 schematics: RTL NOR, DTL NAND, TTL NAND, ECL NOR, NMOS NOT.
+
+Conventions follow build_ch01/build_ch02: sheet coordinates, y up,
+NPN base left / collector top-right / emitter bottom-right,
+NMOS gate left / drain top-right / source bottom-right.
+"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kigen
+from kigen import Schematic
+
+OUT = str(Path(__file__).resolve().parents[2] / "schematics")
+
+
+def rtl_nor():
+    """Discrete RTL NOR, Apollo-style: two 2N3904s in parallel under one
+    4.7k pull-up, 47k base resistors, LED indicator on the output."""
+    sch = Schematic()
+    for d in (kigen.resistor_def(), kigen.led_def(), kigen.vcc_def(),
+              kigen.gnd_def(), kigen.npn_def(), kigen.in_port_def()):
+        sch.add_lib(d)
+    sch.place("my:VCC", "#PWR01", "+5V", 60.0, 52.0, ref_hide=True)
+    sch.place("my:R", "R1", "4.7k", 60.0, 44.0)
+    sch.place("my:NPN", "Q1", "2N3904", 50.0, 34.0)
+    sch.place("my:NPN", "Q2", "2N3904", 70.0, 34.0)
+    sch.place("my:GND", "#PWR02", "GND", 51.905, 10.0, ref_hide=True)
+    sch.place("my:GND", "#PWR03", "GND", 71.905, 10.0, ref_hide=True)
+    sch.wire((60.0, 49.46), (60.0, 46.54))        # VCC -> R1
+    sch.wire((51.905, 41.46), (60.0, 41.46))      # output bus (split at taps)
+    sch.wire((60.0, 41.46), (71.905, 41.46))
+    sch.wire((71.905, 41.46), (86.0, 41.46))
+    sch.wire((51.905, 41.46), (51.905, 37.81))    # bus -> Q1 C
+    sch.wire((71.905, 41.46), (71.905, 37.81))    # bus -> Q2 C
+    sch.wire((51.905, 30.19), (51.905, 12.54))    # Q1 E -> GND
+    sch.wire((71.905, 30.19), (71.905, 12.54))    # Q2 E -> GND
+    # input A -> Q1 base
+    sch.place("my:IN", "J1", "A", 22.0, 34.0)
+    sch.place("my:R", "R2", "47k", 40.0, 34.0, angle=90)
+    sch.wire((25.81, 34.0), (37.46, 34.0))
+    sch.wire((42.54, 34.0), (46.19, 34.0))
+    # input B -> Q2 base (routed under, then up between the transistors)
+    sch.place("my:IN", "J2", "B", 22.0, 20.0)
+    sch.place("my:R", "R3", "47k", 40.0, 20.0, angle=90)
+    sch.wire((25.81, 20.0), (37.46, 20.0))
+    sch.wire((42.54, 20.0), (64.0, 20.0))
+    sch.wire((64.0, 20.0), (64.0, 34.0))
+    sch.wire((64.0, 34.0), (66.19, 34.0))
+    # LED indicator branch (lights when output is HIGH)
+    sch.wire((86.0, 41.46), (86.0, 36.54))
+    sch.place("my:R", "R4", "330", 86.0, 34.0)
+    sch.wire((86.0, 31.46), (86.0, 30.81))
+    sch.place("my:LED", "D1", "LED_RED", 86.0, 27.0)
+    sch.wire((86.0, 23.19), (86.0, 12.54))
+    sch.place("my:GND", "#PWR04", "GND", 86.0, 10.0, ref_hide=True)
+    # output port
+    sch.place("my:IN", "J3", "Y", 90.0, 41.46)
+    sch.wire((86.0, 41.46), (93.81, 41.46))
+    return sch
+
+
+def dtl_nand():
+    """Textbook discrete DTL NAND: input diodes do the AND, two
+    level-shift diodes set the threshold, one NPN drives the output.
+    Resistor values are the textbook discrete version, not the IC's."""
+    sch = Schematic()
+    for d in (kigen.resistor_def(), kigen.diode_def(), kigen.vcc_def(),
+              kigen.gnd_def(), kigen.npn_def(), kigen.in_port_def()):
+        sch.add_lib(d)
+    sch.place("my:VCC", "#PWR01", "+5V", 40.0, 52.0, ref_hide=True)
+    sch.place("my:R", "R1", "4.7k", 40.0, 44.0)
+    sch.place("my:DIODE", "D1", "1N4148", 34.0, 44.0, angle=90)
+    sch.place("my:DIODE", "D2", "1N4148", 34.0, 34.0, angle=90)
+    sch.place("my:DIODE", "D3", "1N4148", 40.0, 34.0)
+    sch.place("my:DIODE", "D4", "1N4148", 40.0, 26.0)
+    sch.place("my:NPN", "Q1", "2N3904", 49.81, 20.0)
+    sch.place("my:R", "R2", "2.2k", 51.715, 32.0)
+    sch.place("my:VCC", "#PWR02", "+5V", 51.715, 39.0, ref_hide=True)
+    sch.place("my:GND", "#PWR03", "GND", 51.715, 10.0, ref_hide=True)
+    sch.wire((40.0, 49.46), (40.0, 46.54))        # VCC -> R1
+    sch.place("my:IN", "J1", "A", 22.0, 44.0)
+    sch.wire((25.81, 44.0), (31.46, 44.0))        # A -> D1 anode
+    sch.place("my:IN", "J2", "B", 22.0, 34.0)
+    sch.wire((25.81, 34.0), (31.46, 34.0))        # B -> D2 anode
+    sch.wire((36.54, 44.0), (36.54, 34.0))        # cathodes common
+    sch.wire((36.54, 41.46), (40.0, 41.46))       # to node X (R1 bottom)
+    sch.wire((40.0, 41.46), (40.0, 36.54))        # X -> D3 anode
+    sch.wire((40.0, 31.46), (40.0, 28.54))        # D3 cathode -> D4 anode
+    sch.wire((40.0, 23.46), (40.0, 20.0))         # D4 cathode -> Q1 base
+    sch.wire((40.0, 20.0), (46.0, 20.0))
+    sch.wire((51.715, 36.46), (51.715, 34.54))    # VCC -> R2
+    sch.wire((51.715, 29.46), (51.715, 27.0))     # R2 -> output node
+    sch.wire((51.715, 27.0), (51.715, 23.81))     # output node -> Q1 collector
+    sch.wire((51.715, 16.19), (51.715, 12.54))    # Q1 emitter -> GND
+    sch.place("my:IN", "J3", "Y", 62.0, 27.0)
+    sch.wire((51.715, 27.0), (65.81, 27.0))       # collector node -> output
+    return sch
+
+
+def ttl_nand():
+    """Discrete equivalent of one 7400 NAND gate: multi-emitter input
+    drawn as two NPNs with common base and collector (the textbook
+    equivalent circuit), phase splitter, totem-pole output with the
+    series diode. Resistor values are the classic 7400 values."""
+    sch = Schematic()
+    for d in (kigen.resistor_def(), kigen.diode_def(), kigen.vcc_def(),
+              kigen.gnd_def(), kigen.npn_def(), kigen.in_port_def()):
+        sch.add_lib(d)
+    # input stage: R1 + multi-emitter Q1 (Q1A/Q1B equivalent)
+    sch.place("my:VCC", "#PWR01", "+5V", 36.19, 58.0, ref_hide=True)
+    sch.place("my:R", "R1", "4k", 36.19, 52.0)
+    sch.place("my:NPN", "Q1A", "2N3904", 40.0, 40.0)
+    sch.place("my:NPN", "Q1B", "2N3904", 40.0, 26.0)
+    sch.wire((36.19, 55.46), (36.19, 54.54))      # VCC -> R1
+    sch.wire((36.19, 49.46), (36.19, 40.0))       # R1 -> Q1A base
+    sch.wire((36.19, 40.0), (36.19, 26.0))        # -> Q1B base
+    sch.wire((41.905, 43.81), (41.905, 33.0))     # common collectors
+    sch.wire((41.905, 33.0), (41.905, 29.81))
+    sch.wire((41.905, 33.0), (52.19, 33.0))       # collectors -> Q2 base
+    sch.place("my:IN", "J1", "A", 56.0, 36.19, angle=180)
+    sch.wire((41.905, 36.19), (52.19, 36.19))     # Q1A emitter -> A
+    sch.place("my:IN", "J2", "B", 56.0, 22.19, angle=180)
+    sch.wire((41.905, 22.19), (52.19, 22.19))     # Q1B emitter -> B
+    # phase splitter Q2 with collector/emitter resistors
+    sch.place("my:NPN", "Q2", "2N3904", 56.0, 33.0)
+    sch.place("my:R", "R2", "1.6k", 57.905, 44.0)
+    sch.place("my:VCC", "#PWR02", "+5V", 57.905, 52.0, ref_hide=True)
+    sch.place("my:R", "R3", "1k", 57.905, 22.0)
+    sch.place("my:GND", "#PWR03", "GND", 57.905, 16.0, ref_hide=True)
+    sch.wire((57.905, 49.46), (57.905, 46.54))    # VCC -> R2
+    sch.wire((57.905, 41.46), (57.905, 36.81))    # R2 -> Q2 collector
+    sch.wire((57.905, 29.19), (57.905, 26.0))     # Q2 emitter -> Q4 base tap
+    sch.wire((57.905, 26.0), (57.905, 24.54))     # -> R3
+    sch.wire((57.905, 19.46), (57.905, 18.54))    # R3 -> GND
+    # totem pole: Q3 top, D1, Q4 bottom
+    sch.place("my:NPN", "Q3", "2N3904", 72.0, 44.0)
+    sch.place("my:R", "R4", "130", 73.905, 52.0)
+    sch.place("my:VCC", "#PWR04", "+5V", 73.905, 60.0, ref_hide=True)
+    sch.place("my:DIODE", "D1", "1N4148", 73.905, 34.0)
+    sch.place("my:NPN", "Q4", "2N3904", 72.0, 20.0)
+    sch.place("my:GND", "#PWR05", "GND", 73.905, 10.0, ref_hide=True)
+    sch.wire((57.905, 41.46), (57.905, 44.0))
+    sch.wire((57.905, 44.0), (68.19, 44.0))       # Q2 collector -> Q3 base
+    sch.wire((73.905, 57.46), (73.905, 54.54))    # VCC -> R4
+    sch.wire((73.905, 49.46), (73.905, 47.81))    # R4 -> Q3 collector
+    sch.wire((73.905, 40.19), (73.905, 36.54))    # Q3 emitter -> D1 anode
+    sch.wire((73.905, 31.46), (73.905, 27.0))     # D1 cathode -> output
+    sch.wire((73.905, 23.81), (73.905, 27.0))     # Q4 collector -> output
+    sch.wire((57.905, 26.0), (68.19, 26.0))
+    sch.wire((68.19, 26.0), (68.19, 20.0))        # Q2 emitter -> Q4 base
+    sch.wire((73.905, 16.19), (73.905, 12.54))    # Q4 emitter -> GND
+    sch.place("my:IN", "J3", "Y", 84.0, 27.0)
+    sch.wire((73.905, 27.0), (87.81, 27.0))       # output node -> Y
+    return sch
+
+
+def ecl_nor():
+    """Discrete 2-input ECL OR/NOR gate (MECL 10K style): differential
+    pair steering a tail current, one emitter follower per output,
+    50 ohm termination to -2 V on each output. Collector/tail resistor
+    values are typical textbook values for a discrete build, not the
+    IC's internal resistors."""
+    sch = Schematic()
+    for d in (kigen.resistor_def(), kigen.vcc_def(), kigen.vee_def(),
+              kigen.vtt_def(), kigen.npn_def(), kigen.in_port_def()):
+        sch.add_lib(d)
+    # collector resistors to VCC (ground rail)
+    sch.place("my:VCC", "#PWR01", "VCC", 42.0, 52.0, ref_hide=True)
+    sch.place("my:R", "R1", "220", 42.0, 44.0)
+    sch.place("my:VCC", "#PWR02", "VCC", 70.0, 52.0, ref_hide=True)
+    sch.place("my:R", "R2", "220", 70.0, 44.0)
+    sch.wire((42.0, 49.46), (42.0, 46.54))
+    sch.wire((70.0, 49.46), (70.0, 46.54))
+    # differential pair: Q1A/Q1B inputs (left, spaced wide), Q2 reference
+    sch.place("my:NPN", "Q1A", "2N3904", 26.0, 30.0)
+    sch.place("my:NPN", "Q1B", "2N3904", 54.0, 30.0)
+    sch.place("my:NPN", "Q2", "2N3904", 70.0, 30.0)
+    sch.wire((27.905, 33.81), (42.0, 33.81))     # input collectors common
+    sch.wire((42.0, 33.81), (55.905, 33.81))
+    sch.wire((42.0, 33.81), (42.0, 37.0))         # input node -> Q3 base tap
+    sch.wire((42.0, 37.0), (42.0, 41.46))         # -> R1
+    sch.wire((71.905, 33.81), (71.905, 37.0))     # ref node -> Q4 base tap
+    sch.wire((71.905, 37.0), (71.905, 41.46))
+    sch.wire((71.905, 41.46), (70.0, 41.46))      # ref node -> R2
+    sch.wire((27.905, 26.19), (55.905, 26.19))    # common emitters
+    sch.wire((55.905, 26.19), (64.0, 26.19))
+    sch.wire((64.0, 26.19), (71.905, 26.19))
+    # tail resistor to VEE
+    sch.place("my:R", "Rtail", "750", 64.0, 18.0)
+    sch.place("my:VEE", "#PWR05", "VEE", 64.0, 10.0, ref_hide=True)
+    sch.wire((64.0, 26.19), (64.0, 20.54))
+    sch.wire((64.0, 15.46), (64.0, 12.54))
+    # inputs and reference
+    sch.place("my:IN", "J1", "A", 12.0, 30.0)
+    sch.wire((15.81, 30.0), (22.19, 30.0))
+    sch.place("my:IN", "J2", "B", 12.0, 20.0)
+    sch.wire((15.81, 20.0), (50.19, 20.0))
+    sch.wire((50.19, 20.0), (50.19, 30.0))
+    sch.place("my:IN", "J3", "VBB", 80.0, 30.0, angle=180)
+    sch.wire((66.19, 30.0), (76.19, 30.0))
+    # NOR follower Q3 (input side)
+    sch.place("my:NPN", "Q3", "2N3904", 52.0, 44.0)
+    sch.place("my:VCC", "#PWR03", "VCC", 53.905, 52.0, ref_hide=True)
+    sch.wire((42.0, 37.0), (48.19, 37.0))
+    sch.wire((48.19, 37.0), (48.19, 44.0))
+    sch.wire((53.905, 49.46), (53.905, 47.81))    # VCC -> Q3 collector
+    sch.wire((53.905, 40.19), (53.905, 36.0))     # Q3 emitter -> NOR out
+    sch.place("my:IN", "J4", "NOR", 64.0, 36.0)
+    sch.wire((53.905, 36.0), (62.0, 36.0))        # output (split at R3)
+    sch.wire((62.0, 36.0), (67.81, 36.0))
+    sch.place("my:R", "R3", "50", 62.0, 28.0)
+    sch.place("my:VTT", "#PWR06", "VTT", 62.0, 20.0, ref_hide=True)
+    sch.wire((62.0, 36.0), (62.0, 30.54))
+    sch.wire((62.0, 25.46), (62.0, 22.54))
+    # OR follower Q4 (reference side)
+    sch.place("my:NPN", "Q4", "2N3904", 84.0, 44.0)
+    sch.place("my:VCC", "#PWR04", "VCC", 85.905, 52.0, ref_hide=True)
+    sch.wire((71.905, 37.0), (80.19, 37.0))
+    sch.wire((80.19, 37.0), (80.19, 44.0))
+    sch.wire((85.905, 49.46), (85.905, 47.81))    # VCC -> Q4 collector
+    sch.wire((85.905, 40.19), (85.905, 36.0))     # Q4 emitter -> OR out
+    sch.place("my:IN", "J5", "OR", 96.0, 36.0)
+    sch.wire((85.905, 36.0), (90.0, 36.0))        # output (split at R4)
+    sch.wire((90.0, 36.0), (99.81, 36.0))
+    sch.place("my:R", "R4", "50", 90.0, 28.0)
+    sch.place("my:VTT", "#PWR07", "VTT", 90.0, 20.0, ref_hide=True)
+    sch.wire((90.0, 36.0), (90.0, 30.54))
+    sch.wire((90.0, 25.46), (90.0, 22.54))
+    return sch
+
+
+def nmos_not():
+    """Depletion-load NMOS inverter: BSS126 load with gate tied to
+    source over an NTS4409N switch, 3.3 V. The 1.0 k resistor from the
+    notes' diagrams is deliberately absent (it was shorted out)."""
+    sch = Schematic()
+    for d in (kigen.vcc_def(), kigen.gnd_def(), kigen.nmos_def(),
+              kigen.dmos_def(), kigen.in_port_def()):
+        sch.add_lib(d)
+    sch.place("my:VCC", "#PWR01", "3.3V", 51.905, 49.0, ref_hide=True)
+    sch.place("my:DMOS", "Q1", "BSS126", 50.0, 40.0)
+    sch.place("my:NMOS", "Q2", "NTS4409N", 50.0, 20.0)
+    sch.place("my:GND", "#PWR02", "GND", 51.905, 10.0, ref_hide=True)
+    sch.wire((51.905, 46.46), (51.905, 43.81))    # VDD -> Q1 drain
+    sch.wire((51.905, 36.19), (51.905, 32.0))     # Q1 source -> output
+    sch.wire((51.905, 23.81), (51.905, 32.0))     # Q2 drain -> output
+    sch.wire((51.905, 16.19), (51.905, 12.54))    # Q2 source -> GND
+    sch.wire((46.19, 40.0), (40.0, 40.0))
+    sch.wire((40.0, 40.0), (40.0, 32.0))
+    sch.wire((40.0, 32.0), (51.905, 32.0))        # gate-source tie
+    sch.place("my:IN", "J1", "IN", 22.0, 20.0)
+    sch.wire((25.81, 20.0), (46.19, 20.0))
+    sch.place("my:IN", "J2", "Y", 62.0, 32.0)
+    sch.wire((51.905, 32.0), (65.81, 32.0))
+    return sch
+
+
+def main():
+    jobs = [(rtl_nor, "ch03-rtl-nor.kicad_sch"),
+            (dtl_nand, "ch03-dtl-nand.kicad_sch"),
+            (ttl_nand, "ch03-ttl-nand.kicad_sch"),
+            (ecl_nor, "ch03-ecl-nor.kicad_sch"),
+            (nmos_not, "ch03-nmos-not.kicad_sch")]
+    rc = 0
+    for fn, name in jobs:
+        path = f"{OUT}/{name}"
+        with open(path, "w") as f:
+            f.write(fn().sexpr())
+        errors, warnings = kigen.validate(path)
+        print(f"{name}: errors={errors}")
+        for w in warnings:
+            print(f"  warning: {w}")
+        if errors:
+            rc = 1
+        else:
+            print(f"{name}: VALIDATION PASSED")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

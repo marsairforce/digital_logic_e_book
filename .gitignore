@@ -10,3 +10,7 @@ datasheets/*.pdf
 node_modules/
 .vitepress/dist/
 .vitepress/cache/
+
+# Python figure tooling (tools/figures/)
+__pycache__/
+*.pyc
