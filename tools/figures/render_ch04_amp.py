@@ -13,8 +13,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, Rectangle
 from build_ch04_amp import PANELS
+from blockstyle import BLUE, LAVENDER, ORANGE, PEACH, TAN, block, route
 from render_ch03_cookbook import draw_panel
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
@@ -141,26 +141,27 @@ def conduction():
 
 
 def class_d_block():
+    # Block diagram in the shared house style (blockstyle.py);
+    # signal arrows stay neutral -- bus colours are only for buses.
     fig, ax = plt.subplots(figsize=(11.5, 2.6))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 24)
     ax.axis("off")
-    boxes = [(2, "audio\nin"), (20, "PWM\nmodulator"),
-             (40, "MOSFET half-bridge\n(fully on / fully off)"),
-             (66, "LC low-pass\nfilter"), (86, "speaker")]
-    for x, label in boxes:
-        w = 16 if x != 40 else 22
-        ax.add_patch(Rectangle((x, 7), w, 10, facecolor="white",
-                               edgecolor="black", lw=1.6))
-        ax.text(x + w / 2, 12, label, ha="center", va="center",
-                fontsize=9.5)
-    for x0, x1 in [(18, 20), (36, 40), (62, 66), (82, 86)]:
-        ax.add_patch(FancyArrowPatch((x0, 12), (x1, 12),
-                                     arrowstyle="->", mutation_scale=14,
-                                     lw=1.6, color="black"))
-    ax.text(28, 20.5, "triangle wave\n~300 kHz", ha="center",
+    # (x, width, label, sub, fill); every box inside the 0-100 span
+    # (the old speaker box ran to x=102 and was clipped).
+    boxes = [(2, 13, "audio in", "", TAN),
+             (19, 16, "PWM", "modulator", BLUE),
+             (39, 23, "MOSFET half-bridge",
+              "(fully on / fully off)", ORANGE),
+             (66, 16, "LC low-pass", "filter", LAVENDER),
+             (86, 12, "speaker", "", PEACH)]
+    for x, w, label, sub, fc in boxes:
+        block(ax, x, 7, w, 10, label, sub, fc=fc, radius=1.8)
+    for (x, w, *_), (next_x, *_) in zip(boxes, boxes[1:]):
+        route(ax, [(x + w, 12), (next_x - 0.4, 12)])
+    ax.text(27, 20.5, "triangle wave\n~300 kHz", ha="center",
             fontsize=9, style="italic")
-    ax.text(51, 20.5, "Chapter 1 switching,\n300 000 times a second",
+    ax.text(50.5, 20.5, "Chapter 1 switching,\n300 000 times a second",
             ha="center", fontsize=9, style="italic")
     ax.text(74, 20.5, "removes the\nswitching, keeps audio",
             ha="center", fontsize=9, style="italic")

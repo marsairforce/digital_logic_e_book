@@ -14,6 +14,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch, Circle, Polygon
+from blockstyle import (BLUE, DATA, LAVENDER, LINE, ORANGE, PALE_BLUE,
+                        PEACH, TAN, block, route)
 from render_ch02 import mosfet_circled
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
@@ -39,39 +41,50 @@ def box(ax, x, y, w, h, label, sub="", fs=10):
 
 
 def block_diagram():
+    # Block diagram in the shared house style (blockstyle.py).
+    # Bus colours carry meaning: the data bus is green per the
+    # book's bus colour code (named in Chapter 15; the in-figure
+    # label here already says "data bus"). The program bus stays
+    # neutral: it carries instructions and their addresses, so it
+    # is neither purely address nor purely data. Memories are the
+    # warm fills, the CPU blue, peripherals lavender/pale blue.
     fig, ax = plt.subplots(figsize=(8.5, 5.4))
     ax.set_xlim(0, 100); ax.set_ylim(0, 62); ax.axis("off")
     ax.set_title("Inside a microcontroller: a whole computer on one chip",
                  fontweight="bold", fontsize=12)
-    ax.add_patch(FancyBboxPatch((4, 6), 92, 48,
-                                boxstyle="round,pad=0.4",
-                                facecolor="#f4f4f4", edgecolor="black", lw=1.6))
+    chip_bg = "#F7F4EE"
+    ax.add_patch(FancyBboxPatch(
+        (4, 6), 92, 48, boxstyle="round,pad=0,rounding_size=2.5",
+        facecolor=chip_bg, edgecolor=LINE, lw=1.6))
     ax.text(50, 51, "ATmega328P", ha="center", fontsize=11,
             fontweight="bold")
-    box(ax, 38, 34, 24, 12, "CPU", "8-bit AVR core")
-    box(ax, 8, 34, 24, 12, "Flash 32 KiB", "your program")
-    box(ax, 68, 34, 24, 12, "SRAM 2 KiB", "variables")
-    box(ax, 8, 18, 24, 12, "EEPROM 1 KiB", "settings that persist")
-    box(ax, 38, 18, 24, 12, "Timers / PWM", "Chapter 11 in silicon")
-    box(ax, 68, 18, 24, 12, "ADC 10-bit", "analog in")
-    box(ax, 8, 7.5, 38, 8, "GPIO ports", "pins you control", fs=9.5)
-    box(ax, 54, 7.5, 38, 8, "USART · SPI · I²C (TWI)", "serial buses", fs=9.5)
-    # Harvard: program bus CPU<->Flash only; data bus CPU<->rest
-    ax.plot([32, 38], [40, 40], color="black", lw=1.6)
-    ax.text(35, 42, "program\nbus", ha="center", fontsize=8)
-    ax.plot([62, 68], [40, 40], color="black", lw=1.2)
+    block(ax, 38, 34, 24, 12, "CPU", "8-bit AVR core", fc=BLUE)
+    block(ax, 6, 34, 24, 12, "Flash 32 KiB", "your program", fc=ORANGE)
+    block(ax, 70, 34, 24, 12, "SRAM 2 KiB", "variables", fc=PEACH)
+    block(ax, 6, 18, 24, 12, "EEPROM 1 KiB", "settings that persist",
+          fc=TAN)
+    block(ax, 38, 18, 24, 12, "Timers / PWM", "Chapter 11 in silicon",
+          fc=LAVENDER)
+    block(ax, 70, 18, 24, 12, "ADC 10-bit", "analog in", fc=PALE_BLUE)
+    block(ax, 6, 7.5, 40, 8, "GPIO ports", "pins you control",
+          fc=PALE_BLUE)
+    block(ax, 54, 7.5, 40, 8, "USART · SPI · I²C (TWI)", "serial buses",
+          fc=LAVENDER)
+    # Harvard: program bus CPU<->Flash only; data bus CPU<->rest.
+    # Buses are bidirectional spines, so no arrowheads.
+    route(ax, [(30, 40), (38, 40)], arrow=False)
+    ax.text(34, 42.2, "program\nbus", ha="center", fontsize=8.5)
+    route(ax, [(62, 40), (70, 40)], color=DATA, arrow=False)
     # data bus spine between the rows, stubs to every data-side block
-    ax.plot([20, 80], [32, 32], color="black", lw=1.4)
-    ax.plot([20, 20], [30, 32], color="black", lw=1.2)   # EEPROM up
-    ax.plot([50, 50], [30, 34], color="black", lw=1.2)   # CPU/timers
-    ax.plot([80, 80], [30, 34], color="black", lw=1.2)   # SRAM/ADC
-    for x in (27, 73):
-        ax.plot([x, x], [15.5, 18], color="black", lw=1.2)
-        ax.plot([x, x], [15.5, 16.7], color="black", lw=1.2)
-    ax.plot([27, 73], [16.7, 16.7], color="black", lw=1.2)
-    ax.plot([50, 50], [16.7, 18], color="black", lw=1.2)
-    ax.text(50, 33.2, "data bus", ha="center", fontsize=8,
-            bbox=dict(facecolor="#f4f4f4", edgecolor="none", pad=1))
+    route(ax, [(18, 32), (82, 32)], color=DATA, arrow=False,
+          label="data bus", lx=34, ly=32, label_bg=chip_bg)
+    route(ax, [(18, 30), (18, 32)], color=DATA, lw=2.2, arrow=False)
+    route(ax, [(50, 30), (50, 34)], color=DATA, lw=2.2, arrow=False)
+    route(ax, [(82, 30), (82, 34)], color=DATA, lw=2.2, arrow=False)
+    route(ax, [(26, 16.7), (74, 16.7)], color=DATA, arrow=False)
+    route(ax, [(26, 15.5), (26, 18)], color=DATA, lw=2.2, arrow=False)
+    route(ax, [(50, 16.7), (50, 18)], color=DATA, lw=2.2, arrow=False)
+    route(ax, [(74, 15.5), (74, 18)], color=DATA, lw=2.2, arrow=False)
     ax.text(50, 2.5, "Harvard architecture: program and data memories "
             "are separate, on separate buses",
             ha="center", fontsize=9.5, style="italic")
