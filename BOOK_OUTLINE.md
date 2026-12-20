@@ -306,6 +306,16 @@ approval. Drafted in `chapters/13-magnetics.md`.
 Raised 2026-12-19, deliberately not inserted into the current numbering
 until their place in the ladder is decided:
 
+- **Central processing units and computer architecture** — the
+  Chapter 8 ALU grows a register file, program counter and
+  fetch-decode-execute cycle (Travis, 2026-12-20): datapath and
+  control, registers, instruction cycle, addressing modes, stack,
+  interrupts as a concept, CISC vs RISC as design philosophy (x86
+  archaeology vs RISC-V clean sheet), pipelining and memory
+  hierarchy as recognition. RISC-V introduced here so the FPGA
+  appendix does not drop it from the sky. Queue: after
+  microcontrollers (meet a CPU as a user, then open it up), before
+  programmable logic. Parked, not drafted.
 - **Programmable logic** — history gallery (Travis, 2026-12-20):
   fused-link ROMs people could program themselves, EPROMs and the
   floating-gate magic from an electronics perspective (Chapter 1
