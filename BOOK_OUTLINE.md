@@ -306,6 +306,20 @@ approval. Drafted in `chapters/13-magnetics.md`.
 Raised 2026-12-19, deliberately not inserted into the current numbering
 until their place in the ladder is decided:
 
+- **Programmable logic** — history gallery (Travis, 2026-12-20):
+  fused-link ROMs people could program themselves, EPROMs and the
+  floating-gate magic from an electronics perspective (Chapter 1
+  band-gap callback), EEPROM/flash, PAL/GAL sum-of-products, CPLDs,
+  then FPGAs. Mostly recognition/history, less bench work. Queue:
+  after the microcontrollers chapter, because it needs the "why an
+  FPGA" — you want to implement your own custom CPU architecture in
+  one. Parked, not drafted.
+- **Playing with an FPGA board** — bench companion to the above: a
+  commodity FPGA board (Amazon-class), blink first, then rebuild an
+  earlier book circuit (adder, clock) in Verilog/VHDL so the reader
+  meets the same logic in transistors, 74-series and fabric. Part
+  selection needs a buyability check before committing. Parked, not
+  drafted.
 - **Analog-to-digital and digital-to-analog conversion** — ADCs and
   DACs: sampling, resolution, reference voltages, common converter
   architectures, and using them from a microcontroller. Travis's
@@ -315,6 +329,16 @@ until their place in the ladder is decided:
   stops being a wire; follows the ADC/DAC chapter in Travis's queue
   and ties back to Chapter 13's EM-wave closing section. Parked, not
   drafted.
+- **PCB design and virtue** — the practical half of impedance
+  (Travis, 2026-12-20): stackup and ground planes, return paths,
+  routing differential pairs, length matching with serpentine
+  squiggles for propagation delay, decoupling placement as loop
+  discipline, and the unglamorous virtues — test points, helpful
+  silkscreen, designing for whoever debugs it at 2 a.m. Recognition
+  gallery: reading a real board (find the serpentines, differential
+  pairs, plane splits). Queue: after impedance/transmission lines,
+  before the buses capstone whose differential lanes it explains.
+  Parked, not drafted.
 - **Everything is a bus** — the capstone chapter, last in the book
   (Travis, 2026-12-20): computer buses and their generations as a
   glossary-style gallery, organised by the through-lines — parallel
