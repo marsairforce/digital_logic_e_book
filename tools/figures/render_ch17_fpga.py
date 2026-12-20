@@ -34,25 +34,25 @@ def board():
     fig, ax = plt.subplots(figsize=(9.2, 5.4))
     ax.set_xlim(0, 112); ax.set_ylim(0, 64); ax.axis("off")
     ax.set_aspect("equal")
-    ax.set_title("The iCEBreaker board: what talks to what",
+    ax.set_title("The DE0-Nano board: what talks to what",
                  fontweight="bold", fontsize=12.5, pad=12)
 
-    block(ax, 34, 22, 44, 20, "iCE40UP5K FPGA", "5,280 LUTs - your circuit",
+    block(ax, 34, 22, 44, 20, "Cyclone IV EP4CE22 FPGA", "22,320 logic elements - your circuit",
           fc=ORANGE)
-    block(ax, 2, 46, 30, 13, "USB", "one cable: power + data", fc=PALE_BLUE)
-    block(ax, 2, 22, 30, 13, "FT2232H bridge", "programmer + UART", fc=BLUE)
-    block(ax, 2, 2, 30, 13, "12 MHz oscillator", "pin 35 - the heartbeat",
+    block(ax, 2, 46, 30, 13, "mini-USB", "power + programming", fc=PALE_BLUE)
+    block(ax, 2, 22, 30, 13, "USB-Blaster", "built-in programmer (no UART)", fc=BLUE)
+    block(ax, 2, 2, 30, 13, "50 MHz oscillator", "CLOCK_50 - the heartbeat",
           fc=TAN)
-    block(ax, 80, 46, 30, 13, "config flash", "bitstream lives here",
+    block(ax, 80, 46, 30, 13, "EPCS config flash", "bitstream lives here",
           fc=LAVENDER)
-    block(ax, 80, 22, 30, 13, "LEDs + buttons", "onboard + snap-off Pmod",
+    block(ax, 80, 22, 30, 13, "LEDs, switches, buttons", "8 + 4 + 2, onboard",
           fc=PEACH)
-    block(ax, 80, 2, 30, 13, "2x Pmod headers", "your future peripherals",
+    block(ax, 80, 2, 30, 13, "GPIO headers", "2x 40-pin, future peripherals",
           fc=PALE_BLUE)
 
     route(ax, [(17, 46), (17, 35)], color=LINE)
     route(ax, [(32, 28.5), (34, 28.5)], color=DATA)
-    ax.text(33, 44.5, "program / UART", ha="center", fontsize=8.5, color=INK)
+    ax.text(33, 44.5, "program", ha="center", fontsize=8.5, color=INK)
     route(ax, [(32, 8.5), (56, 8.5), (56, 22)], "CLK", 44, 11,
           color=CONTROL)
     route(ax, [(95, 46), (95, 38), (78, 38)], "at power-up", 86.5, 41,
@@ -70,11 +70,11 @@ def flow():
                  fontweight="bold", fontsize=12.5, pad=12)
 
     block(ax, 2, 32, 24, 14, "Verilog", "blink.v - you write", fc=PEACH)
-    block(ax, 31, 32, 24, 14, "Yosys", "synthesis: what", fc=BLUE)
-    block(ax, 60, 32, 24, 14, "nextpnr", "place + route: where", fc=LAVENDER)
-    block(ax, 89, 32, 21, 14, "icepack", "bitstream .bin", fc=TAN)
-    block(ax, 89, 6, 21, 14, "iceprog", "into flash", fc=ORANGE)
-    block(ax, 60, 6, 24, 14, "constraints", "icebreaker.pcf pins", fc=PALE_BLUE)
+    block(ax, 31, 32, 24, 14, "Quartus synthesis", "what", fc=BLUE)
+    block(ax, 60, 32, 24, 14, "Quartus fitter", "place + route: where", fc=LAVENDER)
+    block(ax, 89, 32, 21, 14, ".sof file", "compiled design", fc=TAN)
+    block(ax, 89, 6, 21, 14, "Programmer", "USB-Blaster loads it", fc=ORANGE)
+    block(ax, 60, 6, 24, 14, "constraints", "de0_nano.qsf pins", fc=PALE_BLUE)
     block(ax, 31, 6, 24, 14, "simulation", "iverilog testbench", fc=PALE_BLUE)
     block(ax, 2, 6, 24, 14, "the board", "LED blinks", fc=PEACH)
 
@@ -91,20 +91,20 @@ def flow():
 
 def blink():
     fig, ax = plt.subplots(figsize=(9.2, 4.2))
-    # Counter counts 0..5,999,999 then toggles: shown compressed.
+    # Counter counts 0..24,999,999 then toggles: shown compressed.
     t = [0, 0.5, 0.5, 1.0, 1.0, 1.5, 1.5, 2.0]
-    led = [1, 1, 0, 0, 1, 1, 0, 0]
+    led = [0, 0, 1, 1, 0, 0, 1, 1]
     ax.plot(t, led, color=DATA, lw=2.6, solid_joinstyle="round")
     ax.set_ylim(-0.35, 1.45)
     ax.set_xlim(0, 2.0)
     ax.set_yticks([0, 1])
     ax.set_yticklabels(["off", "on"])
-    ax.set_xlabel("seconds (12 MHz clock, toggle every 6,000,000 cycles)")
+    ax.set_xlabel("seconds (50 MHz clock, toggle every 25,000,000 cycles)")
     ax.set_title("Blink: half a second on, half a second off",
                  fontweight="bold", fontsize=12.5, pad=10)
     for x in (0.5, 1.0, 1.5):
         ax.axvline(x, color=LINE, lw=0.8, ls="--", alpha=0.55)
-        ax.text(x, 1.28, "counter\nreaches\n5,999,999", ha="center",
+        ax.text(x, 1.28, "counter\nreaches\n24,999,999", ha="center",
                 va="center", fontsize=8, color=INK)
     ax.spines[["top", "right"]].set_visible(False)
     save(fig, "blink")

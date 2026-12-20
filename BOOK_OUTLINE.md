@@ -339,8 +339,13 @@ until their place in the ladder is decided:
   earlier book circuit (adder, clock) in Verilog/VHDL so the reader
   meets the same logic in transistors, 74-series and fabric. Part
   selection needs a buyability check before committing. Drafted as
-  Chapter 17 (`chapters/17-fpga-bench.md`): iCEBreaker chosen for
-  the open IceStorm toolchain, Tang Nano 9K budget alternate.
+  Chapter 17 (`chapters/17-fpga-bench.md`): buyability checked at
+  DigiKey Canada 2026-12-20 — Terasic DE0-Nano primary (onboard
+  LEDs/switches/buttons, Quartus Prime Lite free for Cyclone IV,
+  Windows/Linux), Lattice iCE40UP5K-B-EVN open-toolchain/macOS
+  alternate; iCEBreaker unbuyable when checked, recognition only.
+  Criteria: free toolchain for the device, no paid licence or
+  subscription, runs on Linux (Windows-only out).
 - **Analog-to-digital and digital-to-analog conversion** — ADCs and
   DACs: sampling, resolution, reference voltages, common converter
   architectures, and using them from a microcontroller. Travis's
