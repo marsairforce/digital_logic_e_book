@@ -297,18 +297,20 @@ What the Nano is, from the Arduino store page (A000005, read
 19 November 2026) and the ATmega328P datasheet (Microchip
 DS40002061B): ATmega328P, 5 V operating voltage, 16 MHz,
 32 KB of flash (2 KB of it the bootloader), 2 KB of SRAM,
-1 KB of EEPROM, 22 digital I/O pins (14 digital plus 8
-analog-usable-as-digital), of which 6 are PWM. Every pin is
-5 V, every pin can be an input or an output, every pin can
+1 KB of EEPROM, 20 digital-capable I/O pins (14 digital plus
+A0-A5 analog-usable-as-digital; A6/A7 are analog-input only),
+of which 6 are PWM. Every digital pin is
+5 V, every digital pin can be an input or an output, every pin can
 source or sink 20 mA as a recommended operating condition
 (Arduino store page; 40 mA absolute maximum per pin, 200 mA
-absolute maximum per VCC/GND pin, DS40002061B). There are no strapping pins,
-no input-only pins, and no pins reserved for flash memory —
+absolute maximum per VCC/GND pin, DS40002061B). There are no strapping pins
+and no pins reserved for flash memory
+(A6/A7 aside, which this module does not use) —
 the three footnotes that take a third of an ESP32's pins
 out of the running simply do not exist on this chip. The
 pins you need are few: two clock outputs, two encoder
 channels, one STEP button, one step-size cycle button, one RUN/STOP toggle, and two
-wires for the display. Twenty-two pins is far more than the
+wires for the display. Twenty pins is far more than the
 module needs, which is exactly the point: pin count never
 constrains this build.
 

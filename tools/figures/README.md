@@ -68,6 +68,7 @@ content-free diff. Build only the panel you changed when you can
 | `render_ch07_timing.py` | Timing diagrams (now Chapter 10) |
 | `render_ch08_555.py` + `build_ch08_555.py` | 555 astable (now Chapter 11) |
 | `render_ch13_magnetics.py` + `build_ch13_magnetics.py` | Chapter 13 magnetics (B–H loop, saturation ramp, EM wave, transformer bench, boost) |
+| `render_ch14_mcu.py` | Chapter 14 microcontrollers (block diagram, GPIO pin, PWM, I2C/SPI timing; diagrams, no KiCad sources) |
 | `render_app_e_strips.py` | Appendix E package silhouettes |
 
 The `chNN` numbers in script and image filenames predate the
