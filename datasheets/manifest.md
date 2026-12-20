@@ -102,6 +102,19 @@ Verified 19 December 2026.
 | RLB0914-471KL | Bourns | RLB0914 Series Radial Leaded Inductors | Datasheet accessed Dec 2026 (revision to record at next pass) | bourns.com, RLB0914 series page | bourns-rlb0914.pdf | Ch. 13 worked example and bench builds (470 µH, 560 mA rated, 1.0 A Isat, 1.3 Ω max DCR) |
 | 3C95 (material) / EFD20 core | Ferroxcube | 3C95 material specification; EFD20/10/7 core data | Accessed Dec 2026 | ferroxcube.com, 3C95 material page | ferroxcube-3c95.pdf | Ch. 13 core materials (Bsat, Curie temperature) and AL worked example |
 
+## Chapter 14 — microcontrollers
+
+Verified 20 December 2026.
+
+| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
+| --- | --- | --- | --- | --- | --- | --- |
+| ATmega328P | Microchip | ATmega48A/PA/88A/PA/168A/PA/328/P megaAVR Data Sheet | DS40002061B (2020) | microchip.com, ATmega328P product page | microchip-atmega328p.pdf | Ch. 14 reference part (memory, GPIO limits, ADC, timers, buses, sleep, BOD, ISP); also Ch. 12 |
+| Arduino Nano (A000005) | Arduino | Nano official documentation; Nano V3.3 schematic | Accessed Dec 2026 | store.arduino.cc, A000005 | arduino-nano-a000005.pdf | Ch. 14 board facts (FT232RL, 3.3 V pin 50 mA, bootloader/usable flash, VIN 7–12 V recommended; Arduino pages conflict on VIN limits — do not print 20 V) |
+| CSTCE16M0V53-R0 | Murata | Ceramic resonator specifications | Accessed Dec 2026 (part obsolete; CSTNE16M0V530000R0 listed alternative) | murata.com, CSTCE16M0V53-R0 | murata-cstce16m0v53.pdf | Ch. 14 Nano clock accuracy (±0.5% initial, ±0.3% temperature) |
+| I²C-bus specification | NXP | UM10204 I²C-bus specification and user manual | Rev. 7.0, 1 Oct 2021 | nxp.com, UM10204 | nxp-um10204.pdf | Ch. 14 I²C rates and pull-up window |
+| RP2040 | Raspberry Pi | RP2040 Datasheet | Accessed Dec 2026 | datasheets.raspberrypi.com | raspberrypi-rp2040.pdf | Ch. 14 recognition box |
+| ESP32 | Espressif | ESP32 Series Datasheet | v5.3 | documentation.espressif.com | espressif-esp32.pdf | Ch. 14 recognition box; also Ch. 12 |
+
 ## Later chapters
 
 Entries are added here as each chapter is verified, in the same format:

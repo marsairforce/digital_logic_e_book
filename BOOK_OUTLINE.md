@@ -301,6 +301,17 @@ and current transformers are recognition only, and the Preface
 low-voltage promise was reworded minimally on the branch for Travis's
 approval. Drafted in `chapters/13-magnetics.md`.
 
+### Chapter 14 — Microcontrollers
+
+Drafted 2026-12-20, next in Travis's queue after magnetics. The
+general chapter Chapter 12's clock module presupposes: what a
+microcontroller is, the ATmega328P/Nano as reference part, GPIO
+structure and current limits (Chapter 3 drivers cashed in), timers
+and PWM, interrupts, ADC pointer, I2C/SPI/UART in practical depth,
+bootloader and programming, sleep recognition, other families as a
+recognition box. Bench builds: timer blink, PWM dimmer, I2C LCD
+read, serial echo. Drafted in `chapters/14-microcontrollers.md`.
+
 ### Parked future chapters (not numbered yet)
 
 Raised 2026-12-19, deliberately not inserted into the current numbering
