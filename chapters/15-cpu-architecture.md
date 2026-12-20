@@ -259,9 +259,7 @@ The **RISC** reaction — reduced instruction set computer — argued
 from measurements: compilers used a small subset of instructions
 overwhelmingly, so make those few instructions simple, fixed-length,
 register-based, and fast, and let the compiler compose the rest.
-ARM, designed at Acorn in the home-computer era and first shipped
-in the Archimedes, is
-RISC's great commercial success, now in nearly every phone.
+ARM is RISC's great commercial success, now in nearly every phone.
 
 Neither label describes a modern chip cleanly — x86 cores decode
 CISC into RISC-like micro-operations; ARM and RISC-V have grown
@@ -269,7 +267,87 @@ extensions for vectors, crypto and virtualisation. Treat CISC/RISC
 as design philosophies, not tribes: where do you spend complexity,
 in the instruction encoding, the control hardware, or the compiler?
 
-### RISC-V, introduced properly
+## A short family tree: how we got here
+
+RISC-V did not fall from the sky in 2010. It is the fifth
+generation of one university's RISC line, and every choice in it is
+an answer to something an earlier family got right, got wrong, or
+got trapped by. The short version:
+
+![A short CPU family tree](../images/ch15-cpu-family-tree.svg)
+
+**Where does the program live? (1944–45).** Harvard's Mark I read
+its instructions from paper tape, separate from its data — the
+namesake of the Harvard split you met above — though a modern
+Harvard machine still stores its program, just in its own memory. The 1945 EDVAC report
+associated with John von Neumann described the stored-program
+machine instead: instructions in the same memory as data, fetched
+by the loop this chapter opened with. Almost everything since is
+one of those two answers, or a negotiated peace between them.
+
+**The CPU shrinks onto one chip (1971–74).** Intel's 4004 (1971,
+4-bit, built for a calculator), 8008 (1972) and 8080 (1974) put
+the ALU, registers, PC and control — four of the five pieces,
+memory still outside — on one die; Motorola's 6800 arrived the
+same year as the 8080 with a different personality — one supply,
+easier system design. The lesson of the era: integration wins.
+A CPU you can buy in a 40-pin package, as the 8080 and 6800 were,
+beats a better CPU built from boards.
+
+**Cheap enough for home computers (1975–76).** Engineers from the
+6800 team left Motorola, joined MOS Technology, and shipped the
+6502 in 1975 at a
+price that made the Apple II, Commodore and BBC machines possible —
+one accumulator, zero page as register file, every transistor
+earning its keep. Federico Faggin left Intel, co-founded Zilog, and
+the Z80 (1976) ran 8080 software with more registers and
+instructions: the microprocessor era's first great lesson in **backward
+compatibility**
+as a feature. Sinclair, TRS-80 and CP/M machines followed.
+
+**Compatibility becomes destiny (1978–79).** Intel's 8086 (1978)
+began the x86 line; its cost-reduced sibling the 8088 went into
+the IBM PC, and from then on x86 could never break its own past —
+every generation since runs, in principle, 1978's instructions,
+however baroque the translation hardware underneath becomes.
+Motorola's 68000 (1979) was the elegant rival: 32-bit registers,
+a flat address space (24 address lines, 16 MiB, no segments), the heart of the Macintosh, Amiga and early
+workstations. It lost the desktop war to the installed base, not
+to a better instruction set. Remember that whenever someone
+claims the best architecture wins.
+
+**The RISC reaction (1980–87).** At Berkeley, David Patterson's
+group built RISC I (1982) from measurements of what compilers
+actually used: few instructions, fixed length, load/store only,
+hardwired control. At Stanford, John Hennessy's MIPS project
+(1981 onward) reached similar conclusions by way of pipelining.
+The commercial children followed: MIPS processors, Sun's SPARC
+(1987, directly descended from Berkeley RISC), and ARM — designed
+at Acorn in Britain, first silicon 1985, in the Archimedes in
+1987 — which got real speed out of a tiny die and very low power,
+and thereby eventually took the phone.
+
+**Complexity finds new homes (1991–2001, recognition).** The
+Apple–IBM–Motorola alliance (1991; first PowerPC chips 1992)
+carried RISC into
+Macintoshes and game consoles. Intel and HP's Itanium (2001)
+tried the opposite bet — let the compiler schedule everything,
+in wide instruction bundles — and taught the industry, expensively,
+that compilers are not oracles. Both are worth recognising; neither
+is this book's path.
+
+**The open clean sheet (2010).** Which brings us to Berkeley
+again. RISC-V began in 2010 as a teaching and research ISA with
+one radical property: it is an open standard. ARM and x86 are
+excellent architectures you may use only under licence, on the
+owner's terms; RISC-V you may implement, modify, sell, or build
+in an FPGA on your bench, owing nobody. The "V" is simply five —
+the fifth Berkeley RISC design — and the design itself is forty
+years of the lessons above, distilled: load/store, fixed formats,
+no flags, no delay slots, no compatibility with anything except
+its own future. That is the how and the why. Now the what.
+
+## RISC-V, introduced properly
 
 **RISC-V** is the clean-sheet RISC design from UC Berkeley (2010),
 published as an open standard: anyone may implement it without a
@@ -462,6 +540,13 @@ disagree, one of you has a bug, and it is instructive either way.
   standard text; the datapath/control and performance material here
   follows its framing. Recognition-level for this book; the RISC-V
   edition matches our direction.
+- Computer History Museum, *The Silicon Engine* timeline —
+  introduction dates for the 4004/8008/8080 and 6800 generation in
+  the family tree.
+- Patterson & Ditzel, "The Case for the Reduced Instruction Set
+  Computer" (1980), and Waterman & Asanović, *The RISC-V
+  Instruction Set Manual* historical notes — the Berkeley RISC
+  line from RISC I to RISC-V.
 - Appendix D of this book — AGC and 74181 sources for the historical
   pointers.
 - Chapter 14 references — ATmega328P datasheet for the

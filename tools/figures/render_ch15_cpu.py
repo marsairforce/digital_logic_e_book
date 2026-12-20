@@ -202,8 +202,47 @@ def stack():
     save(fig, "stack")
 
 
+def family_tree():
+    fig, ax = plt.subplots(figsize=(8.8, 6.4))
+    ax.set_xlim(0, 102); ax.set_ylim(-4, 72); ax.axis("off")
+    ax.set_aspect("equal")
+    ax.set_title("A short CPU family tree: how we got to RISC-V",
+                 fontweight="bold", fontsize=12.5, pad=14)
+    rows = [
+        ("1944–45", "Harvard Mark I (tape) · von Neumann stored program",
+         "two answers to: where does the program live?", LAVENDER),
+        ("1971–74", "Intel 4004 · 8008 → 8080 · Motorola 6800",
+         "the CPU shrinks onto one chip", BLUE),
+        ("1975–76", "MOS 6502 · Zilog Z80",
+         "cheap enough for home computers", PALE_BLUE),
+        ("1978–79", "Intel 8086 (x86) · Motorola 68000",
+         "16-bit era; compatibility becomes destiny", TAN),
+        ("1980–87", "Berkeley RISC · Stanford MIPS · ARM · SPARC",
+         "the RISC reaction: simple, fast, compiler-fed", ORANGE),
+        ("1991–2001", "PowerPC · Itanium (recognition)",
+         "complexity finds new homes", PEACH),
+        ("2010", "RISC-V",
+         "the open clean sheet this book builds with", LAVENDER),
+    ]
+    # Vertical spine in the left gutter; each era is a rounded block
+    # tapped off it orthogonally. No line crosses a block.
+    ax.plot([14, 14], [4, 66], color=LINE, lw=2.6,
+            solid_capstyle="round", zorder=1)
+    for i, (years, title, sub, fc) in enumerate(rows):
+        y = 60 - i * 9.2
+        ax.text(12.5, y + 3.4, years, ha="right", va="center",
+                fontsize=9, fontweight="bold", color=INK)
+        route(ax, [(14, y + 3.4), (19.4, y + 3.4)], color=LINE)
+        block(ax, 20, y, 78, 6.8, title, sub, fs=9.5, fc=fc)
+    ax.text(51, -2.2, "Dates mark each era's opening moves; every family here "
+            "still has descendants or lessons in service.",
+            ha="center", fontsize=9)
+    save(fig, "family-tree")
+
+
 if __name__ == "__main__":
     datapath()
+    family_tree()
     cycle()
     formats()
     stack()
