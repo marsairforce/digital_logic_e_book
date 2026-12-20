@@ -279,8 +279,15 @@ the current that matters is **stall current** — rotor held still,
 back-EMF zero, current set by winding resistance alone, often five
 to ten times the running figure. Measure the winding resistance,
 divide the supply by it, and size transistor, diode and supply for
-that. Speed control is PWM into the gate: duty cycle sets average
-voltage. At PWM frequencies the flyback diode conducts every cycle,
+that. Speed control is **PWM** — pulse-width modulation — into the
+gate. Instead of lowering the supply voltage, switch the load fully
+on and fully off many times a second; the fraction of each cycle
+spent on is the **duty cycle**, and the load, which cannot follow
+the switching, responds to the average: 50% duty from a 12 V supply
+behaves like about 6 V, with the transistor either saturated or off
+and therefore cool either way. It is the same trick Chapter 4's
+Class D amplifier and Chapter 14's timer outputs use. At PWM
+frequencies the flyback diode conducts every cycle,
 so its recovery and current rating matter; a Schottky diode earns
 its lower drop here.
 

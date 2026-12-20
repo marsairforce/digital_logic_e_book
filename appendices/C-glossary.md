@@ -13,6 +13,7 @@ the term properly. Seed entries (to be written):
 - Ohmic (triode) region
 - Open collector / open drain
 - Pull-up / pull-down
+- PWM (pulse-width modulation) / duty cycle — see Chapter 3, Recipe 3
 - Rds(on)
 - Saturation — with cross-references to both meanings, BJT and MOSFET
   (see Chapter 1)
