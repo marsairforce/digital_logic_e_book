@@ -338,8 +338,9 @@ until their place in the ladder is decided:
   commodity FPGA board (Amazon-class), blink first, then rebuild an
   earlier book circuit (adder, clock) in Verilog/VHDL so the reader
   meets the same logic in transistors, 74-series and fabric. Part
-  selection needs a buyability check before committing. Parked, not
-  drafted.
+  selection needs a buyability check before committing. Drafted as
+  Chapter 17 (`chapters/17-fpga-bench.md`): iCEBreaker chosen for
+  the open IceStorm toolchain, Tang Nano 9K budget alternate.
 - **Analog-to-digital and digital-to-analog conversion** — ADCs and
   DACs: sampling, resolution, reference voltages, common converter
   architectures, and using them from a microcontroller. Travis's

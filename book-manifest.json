@@ -117,6 +117,11 @@
             "file": "chapters/16-programmable-logic.md",
             "id": "programmable-logic",
             "title": "Programmable logic"
+        },
+        {
+            "file": "chapters/17-fpga-bench.md",
+            "id": "fpga-bench",
+            "title": "Playing with an FPGA board"
         }
     ],
     "comment": "The book's table of contents as data. Chapter numbers are derived from position in this list, never stored per chapter: insert a chapter here, rename the files after it, and run npm run check:book. The VitePress sidebar is generated from this file; README.md mirrors it for GitHub readers and the checker verifies the mirror."
