@@ -356,6 +356,12 @@ until their place in the ladder is decided:
   impedance/transmission lines, whose differential-signalling and
   termination material it cashes in; then the book is complete.
   Parked, not drafted.
+- **Appendix idea: a RISC-V computer in an FPGA** — monitor,
+  keyboard, speaker, microSD, as close as we can get to an early
+  Sinclair/TRS-80/Commodore-era machine (Travis, 2026-12-20). Almost
+  its own damn book; appendix treatment would be architecture and
+  roadmap, not full build instructions, unless it graduates to a
+  companion volume. Parked, not drafted.
 - **Power supplies** — rectification, filtering, linear regulation,
   switch-mode conversion and bench supplies; the natural companion to
   magnetics.
