@@ -12,8 +12,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, Rectangle
 from build_ch05_osc import PANELS
+from blockstyle import BLUE, INK, LAVENDER, TAN, block, route
 from render_ch03_cookbook import draw_panel
 
 OUT = str(Path(__file__).resolve().parents[2] / "images")
@@ -56,44 +56,35 @@ def schematics():
 
 
 def feedback_loop():
+    # Block diagram in the shared house style (blockstyle.py);
+    # signal arrows stay neutral -- bus colours are only for buses.
     fig, ax = plt.subplots(figsize=(11.5, 3.4))
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 30)
     ax.axis("off")
-    # amplifier box
-    ax.add_patch(Rectangle((38, 14), 24, 11, facecolor="white",
-                           edgecolor="black", lw=1.6))
-    ax.text(50, 19.5, "amplifier\n(gain A)", ha="center", va="center",
-            fontsize=10.5)
-    # feedback network box
-    ax.add_patch(Rectangle((38, 1), 24, 8, facecolor="white",
-                           edgecolor="black", lw=1.6))
-    ax.text(50, 5, "feedback network\n(fraction B, phase shift)",
-            ha="center", va="center", fontsize=10)
+    block(ax, 38, 14, 24, 11, "amplifier", "(gain A)", fc=BLUE,
+          radius=2.0)
+    block(ax, 38, 1, 24, 8, "feedback network",
+          "(fraction B, phase shift)", fc=LAVENDER, radius=2.0)
     # summing junction
-    circ = plt.Circle((26, 19.5), 3.2, facecolor="white",
-                      edgecolor="black", lw=1.6, zorder=3)
-    ax.add_patch(circ)
+    ax.add_patch(plt.Circle((26, 19.5), 3.2, facecolor=TAN,
+                            edgecolor="none", zorder=3))
     ax.text(26, 19.5, "+", ha="center", va="center", fontsize=14,
-            zorder=4)
-    ax.text(26, 26, "summing\njunction", ha="center", fontsize=9,
+            fontweight="bold", color=INK, zorder=4)
+    ax.text(26, 24.2, "summing\njunction", ha="center", fontsize=9,
             style="italic")
-    # wires
-    def arrow(p1, p2):
-        ax.add_patch(FancyArrowPatch(p1, p2, arrowstyle="->",
-                                     mutation_scale=15, lw=1.6,
-                                     color="black"))
-    arrow((8, 19.5), (22.8, 19.5))
+    route(ax, [(8, 19.5), (22.4, 19.5)])
     ax.text(8, 22, "input\n(may be just noise)", fontsize=9,
             style="italic")
-    arrow((29.2, 19.5), (38, 19.5))
-    arrow((62, 19.5), (92, 19.5))
+    route(ax, [(29.6, 19.5), (37.6, 19.5)])
+    route(ax, [(62, 19.5), (92, 19.5)])
     ax.text(92, 22, "output", fontsize=10, ha="center")
-    # output down into feedback, feedback back to summing junction
-    ax.plot([78, 78, 62], [19.5, 5, 5], color="black", lw=1.6)
-    ax.plot([38, 26, 26], [5, 5, 16.3], color="black", lw=1.6)
-    arrow((26, 12), (26, 16.3))
-    ax.text(58, 28, "loop gain A×B:  > 1 to start,  = 1 to sustain,  "
+    # output tapped down into the feedback network, and back up
+    # into the summing junction: orthogonal, rounded bends, routed
+    # around the boxes, never over them.
+    route(ax, [(78, 19.5), (78, 5), (62.4, 5)])
+    route(ax, [(38, 5), (26, 5), (26, 16.0)])
+    ax.text(63, 28, "loop gain A×B:  > 1 to start,  = 1 to sustain,  "
             "phase 0° (or 360°) around the loop",
             ha="center", fontsize=11, fontweight="bold")
     fig.tight_layout()
