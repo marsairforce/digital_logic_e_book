@@ -112,6 +112,11 @@
             "file": "chapters/15-cpu-architecture.md",
             "id": "cpu-architecture",
             "title": "Central processing units and computer architecture"
+        },
+        {
+            "file": "chapters/16-programmable-logic.md",
+            "id": "programmable-logic",
+            "title": "Programmable logic"
         }
     ],
     "comment": "The book's table of contents as data. Chapter numbers are derived from position in this list, never stored per chapter: insert a chapter here, rename the files after it, and run npm run check:book. The VitePress sidebar is generated from this file; README.md mirrors it for GitHub readers and the checker verifies the mirror."
