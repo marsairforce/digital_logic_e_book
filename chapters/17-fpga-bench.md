@@ -13,8 +13,10 @@ those circuits until you tell it to be something else.
 
 Everything here is the same logic you have already built. The
 adder is Chapter 8's. The counter is Chapter 10's. The debounce is
-the switch problem from the logic chapters, solved in fabric
-instead of with a capacitor. The only new thing is the medium:
+the switch problem from the logic chapters, solved in fabric —
+the FPGA's programmable interior of LUTs, flip-flops and routing,
+not its hard blocks or the board around it — instead of with a
+capacitor. The only new thing is the medium:
 instead of wiring gates, you describe them, and a tool does the
 wiring inside the chip.
 
@@ -22,7 +24,7 @@ wiring inside the chip.
 
 - Chapters 8 and 9: adders, truth tables, and the bench adder
 - Chapter 10: flip-flops, counters, setup and hold, switch bounce
-- Chapter 14: UARTs, and what a baud rate is
+- Chapter 14: UARTs and agreed baud rates
 - Chapter 16: LUTs, synthesis versus simulation, constraints and
   timing closure as words; this chapter makes them habits
 
@@ -46,8 +48,10 @@ can be programmed entirely with open-source tools: Yosys to
 synthesise, nextpnr to place and route, IceStorm to pack and load
 the bitstream. One USB cable powers it, programs it, and carries
 its serial port. It has two onboard user LEDs, a user button, and a
-snap-off section with five more LEDs and three more buttons, so
-the first hour needs no wiring at all.
+snap-off section: a perforated end of the board carrying five
+more LEDs and three more buttons. Leave it attached for these
+builds; later it can be broken off and used as a plug-in Pmod
+peripheral. So the first hour needs no wiring at all.
 
 Honest costs, stated once: at about US$80 it is not the cheapest
 board, it comes from a small vendor and a few resellers rather
@@ -72,7 +76,9 @@ describing circuits instead of wiring them.
 
 Read the diagram as Chapter 16's story made physical. The FPGA is
 SRAM-configured, so at every power-up it loads its bitstream from
-the config flash — the circuit you last programmed reappears.
+the config flash: a separate flash chip that stores the bitstream
+and feeds it to the SRAM FPGA as it wakes. The circuit you last
+programmed reappears.
 The FT2232H bridge is two devices in one: a programmer that
 writes that flash, and a USB serial port wired to FPGA pins 6
 (RX) and 9 (TX). The 12 MHz oscillator on pin 35 is the heartbeat
@@ -104,7 +110,9 @@ iceprog blink.bin
 ![Design flow](../images/ch17-fpga-flow.svg)
 
 Synthesis decides *what* (Chapter 16): Yosys turns Verilog into a
-netlist of LUTs and flip-flops. Place-and-route decides *where*:
+netlist of LUTs and flip-flops — a machine-readable list of cells
+and their connections, parts plus wiring with no geography yet.
+Place-and-route decides *where*:
 nextpnr assigns those cells to physical sites, wires the routing,
 checks the design against the 12 MHz clock you declared with
 `--freq 12`, and fails the build if timing does not close. The
@@ -243,6 +251,13 @@ in the simulator, poking your design's inputs and checking its
 outputs, with delays and printing allowed because nothing is
 being built.
 
+Four pieces of simulator-only syntax to recognise in the listing:
+`` `timescale 1ns/1ps `` says delays are counted in nanoseconds
+(and resolved to picoseconds); `initial` is a block that runs
+once, from time zero; `#5` means wait five of those time units,
+here 5 ns; and `$monitor` prints a line whenever the values it
+watches change.
+
 ```verilog
 `timescale 1ns/1ps
 module blink_tb;
@@ -292,7 +307,8 @@ endmodule
 ```
 
 No clock, no registers: this is pure combinational logic, Chapter
-8's truth table as three LUTs and carry cells. Note the `~BTN_N`:
+8's truth table as three LUTs and carry cells — dedicated fast
+paths that hand the carry from bit to bit. Note the `~BTN_N`:
 normalising active levels at the boundary, so inside the design
 "pressed" means 1 everywhere. Hold buttons to make 3 + 3 and
 watch the sum read 110 in binary — centre LED off, the next two
@@ -367,20 +383,24 @@ Real designs often want other frequencies — 48 MHz for USB, a
 pixel clock for video — and FPGAs carry **PLLs** (phase-locked
 loops, Chapter 5's oscillator discipline in hard silicon) that
 multiply and divide the incoming clock cleanly. The iCE40UP5K has
-one; the open toolchain can instantiate it. Recognition only for
-now, with one warning that is not optional: **never divide a
-clock by counting and use the result as a clock.** A counter bit
-used as a clock arrives late, skewed, and unanalysed, and timing
-closure becomes fiction. Count to make *enables* — "do this every
-6,000,000 cycles" — and let one real clock run everything, as
-every build in this chapter does.
+one; the open toolchain can instantiate it — place a copy in your
+design and wire up its ports. Recognition only for now, with one
+warning that is not optional: **never divide a clock by counting
+and use the result as a clock.** A counter bit used as a clock
+arrives late, skewed — the same edge reaching different
+flip-flops at noticeably different times — and unanalysed, and
+timing closure becomes fiction. Count to make *enables* — "do
+this every 6,000,000 cycles" — and let one real clock run
+everything, as every build in this chapter does.
 
 ## Build 4: talking back — UART transmit
 
 Stretch build, and the first taste of peripherals: send the
-letter `A` over the USB serial port once a second, at 115200 baud.
-Chapter 14 introduced baud rates; here is the framing it
-deferred. A UART line idles high. Each byte travels as a frame:
+letter `A` over the USB serial port once a second, at 115200
+baud. A baud is one symbol per second; here one symbol is one
+bit, so 115200 baud is 115200 bits per second. Chapter 14 relied
+on agreed baud rates; here is the framing it deferred. A UART
+line idles high. Each byte travels as a frame:
 one **start bit** (low, so the receiver can find the edge), the
 eight data bits **least significant first**, and one **stop bit**
 (high, back to idle) — the arrangement called 8N1: eight data
@@ -522,5 +542,5 @@ the report because the LED blinked.
   Suite releases — the open toolchain and its commands.
 - Icarus Verilog documentation — simulation and testbenches.
 - Chapter 8 for the adder, Chapter 10 for counters and bounce,
-  Chapter 14 for UART framing, Chapter 16 for the fabric this
-  chapter fills.
+  Chapter 14 for UARTs, Chapter 16 for the fabric this chapter
+  fills.

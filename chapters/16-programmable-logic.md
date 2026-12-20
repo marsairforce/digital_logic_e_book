@@ -285,9 +285,10 @@ Two properties define the CPLD niche:
 
 Capacity is the limit: macrocells typically number in the tens
 to hundreds (the largest later families stretch well past that,
-and small soft CPUs in big CPLDs are a known stunt). A CPLD
-replaces a board of 74-series beautifully. A CPU is not the
-point.
+and small soft CPUs — processors built out of the programmable
+logic itself, not fixed silicon — in big CPLDs are a known
+stunt). A CPLD replaces a board of 74-series beautifully. A CPU
+is not the point.
 
 ## FPGA: the lookup table and the sea of routing
 
@@ -337,11 +338,12 @@ Configuration storage splits the family:
   approve.
 
 And because some things are wasteful in LUTs, modern FPGAs carry
-**hard blocks**: block RAM, DSP multiply-accumulate slices, PLLs
-and clock managers, high-speed serial transceivers, sometimes
-whole ARM processor systems. Recognition only, for now: when a
-datasheet brags about DSP slices, it means "we cast the
-multipliers in stone so your LUTs don't have to be."
+**hard blocks**: block RAM (dedicated SRAM for memories), DSP
+slices — hard-wired digital-signal-processing blocks, fast
+multiply-and-add — PLLs and clock managers, high-speed serial
+transceivers, sometimes whole ARM processor systems. Recognition
+only, for now: when a datasheet brags about DSP slices, it means
+"we cast the multipliers in stone so your LUTs don't have to be."
 
 ## Why an FPGA: your own CPU
 
@@ -513,7 +515,8 @@ That last sentence is the FPGA in miniature, and the PROM of
 ## Extensions
 
 - Find a die photo of an EPROM and locate the window, the array,
-  and the sense amplifiers. The quartz lid makes it the most
+  and the sense amplifiers, which turn a cell's faint signal
+  into a solid logic level. The quartz lid makes it the most
   photogenic chip in this book.
 - Look up the GAL16V8 datasheet's macrocell diagram and map it
   onto the PAL figure: same plane, configurable output.
