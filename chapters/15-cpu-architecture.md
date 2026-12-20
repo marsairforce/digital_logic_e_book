@@ -59,6 +59,11 @@ things and it becomes a processor:
 
 ![CPU datapath and control](../images/ch15-cpu-datapath.svg)
 
+The wires are colour-coded by bus, a convention this book keeps:
+cyan for the address bus, green for the data bus, orange for the
+control bus. The legend in the figure names them, so a
+black-and-white print still reads.
+
 The split in the diagram is the oldest organising idea in computer
 architecture: **datapath** versus **control**. The datapath is the
 plumbing — registers, ALU, muxes, buses — that data flows through.
