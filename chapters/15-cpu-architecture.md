@@ -51,9 +51,10 @@ things and it becomes a processor:
    the address of the next instruction. Mostly it counts; branches
    load it with a new value.
 3. **An instruction register (IR) and control** — circuitry that
-   reads the instruction word, works out which operation, which
-   registers, which addressing mode, and sequences the datapath
-   through the steps.
+   reads the instruction word and splits it into fields: the
+   **opcode**, which says which operation to perform, and the
+   operand fields, which say which registers or values it acts
+   on. Control then sequences the datapath through the steps.
 4. **Memory and a bus** — somewhere for instructions and data to
    live, and wires to fetch and store them.
 
@@ -87,8 +88,9 @@ combinational logic and a state machine — a counter-like circuit
 that steps through a fixed sequence of states, Chapter 10 style —
 wired to produce the right signals for each opcode: fast, and
 painful to change. **Microcoded control** stores the sequence as a
-tiny program in a ROM: each machine instruction runs a subroutine
-of **microinstructions**. Often slower, but a complex instruction
+tiny program in read-only memory (ROM): each machine instruction
+runs a fixed sequence of **microinstructions**. Often slower, but
+a complex instruction
 set becomes a programming problem instead of a wiring problem, and
 bugs can be fixed by changing ROM contents where the ROM is
 changeable (mask ROM was not field-fixable). The great CISC
@@ -126,8 +128,9 @@ speculation you dare to add — see the pipelining box below.
 
 Registers are the CPU's workbench: few, fast, named in every
 instruction. How many and how wide is an architectural fingerprint.
-The 6502 of the Commodore era had essentially one accumulator,
-two index registers, a stack pointer and a status register — and
+The 6502 of the Commodore era had essentially one accumulator
+(the main working register, where results land), two index
+registers, a stack pointer and a status register — and
 used a page of fast memory, the zero page, as a substitute register
 file. Programmers felt every one of those limits.
 RISC-V's base integer set has 32 registers, `x0` to `x31`, each
@@ -141,7 +144,9 @@ bit set), overflow (signed result out of range). Conditional
 branches are flag tests: "branch if zero" is how loops know when to
 stop. RISC-V, characteristically, has no flags at all — its branch
 instructions compare two registers directly. One less piece of
-hidden state, one less thing for control (and compilers) to track.
+hidden state, one less thing for control to track — and one less
+for compilers, the programs that translate human-written code
+into machine instructions, to keep in their heads.
 Reasonable people built both kinds for fifty years; the argument
 itself is the lesson.
 
