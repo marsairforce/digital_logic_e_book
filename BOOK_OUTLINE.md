@@ -315,6 +315,23 @@ until their place in the ladder is decided:
   stops being a wire; follows the ADC/DAC chapter in Travis's queue
   and ties back to Chapter 13's EM-wave closing section. Parked, not
   drafted.
+- **Everything is a bus** — the capstone chapter, last in the book
+  (Travis, 2026-12-20): computer buses and their generations as a
+  glossary-style gallery, organised by the through-lines — parallel
+  collapsing to serial as speed and skew push back, single-ended
+  giving way to differential encoding, clock embedded in the data,
+  everything a standard and every standard a fossil record of
+  speed/distance/cost/noise/connector pins. Galleries: peripheral
+  (RS-232/422/485, parallel port, PS/2 keyboard, USB generations,
+  FireWire the technically-better loser), video (MDA, CGA, EGA, VGA,
+  DVI, HDMI, DisplayPort), storage (MFM, floppy, IDE/ATA, SATA,
+  SCSI generations, SAS, Fibre Channel, NVMe), network (dial-up
+  modems, Token Ring, Ethernet generations), system (Apple II slots,
+  ISA/AT, PCI, PCIe lanes), microcontroller (I2C, SPI, UART, 1-Wire,
+  CAN — pointer back to the microcontrollers chapter). Queue: after
+  impedance/transmission lines, whose differential-signalling and
+  termination material it cashes in; then the book is complete.
+  Parked, not drafted.
 - **Power supplies** — rectification, filtering, linear regulation,
   switch-mode conversion and bench supplies; the natural companion to
   magnetics.
