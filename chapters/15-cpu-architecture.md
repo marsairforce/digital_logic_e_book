@@ -41,21 +41,24 @@ yourself, in fabric, to your own design.
 
 Chapter 8's ALU takes two operands and a menu selection, and
 produces a result and flags. It has no memory of what it did last,
-no idea what to do next, and no way to be told a sequence. Add four
-things and it becomes a processor:
+no idea what to do next, and no way to be told a sequence. A
+processor is five pieces, and the ALU is only the first of them:
 
-1. **Registers** — a small, fast bank of storage cells (Chapter 10
+1. **The ALU** — Chapter 8's arithmetic and logic, the piece that
+   does the actual computing.
+2. **Registers** — a small, fast bank of storage cells (Chapter 10
    flip-flops, organised) holding operands and results close to the
    ALU. The bank is the **register file**.
-2. **A program counter (PC)** — a counter (Chapter 10 again) holding
+3. **A program counter (PC)** — a counter (Chapter 10 again) holding
    the address of the next instruction. Mostly it counts; branches
    load it with a new value.
-3. **An instruction register (IR) and control** — circuitry that
-   reads the instruction word and splits it into fields: the
+4. **Control** — circuitry that reads the instruction word (held in
+   the **instruction register**, IR) and splits it into fields: the
    **opcode**, which says which operation to perform, and the
    operand fields, which say which registers or values it acts
-   on. Control then sequences the datapath through the steps.
-4. **Memory and a bus** — somewhere for instructions and data to
+   on. Control then sequences the other four pieces through the
+   steps, one clock edge at a time.
+5. **Memory and a bus** — somewhere for instructions and data to
    live, and wires to fetch and store them.
 
 ![CPU datapath and control](../images/ch15-cpu-datapath.svg)
