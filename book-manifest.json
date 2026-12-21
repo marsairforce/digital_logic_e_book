@@ -34,6 +34,11 @@
             "file": "appendices/G-simulation.md",
             "id": "G",
             "title": "Simulation: the third bench"
+        },
+        {
+            "file": "appendices/H-riscv-computer.md",
+            "id": "H",
+            "title": "A RISC-V computer on an FPGA"
         }
     ],
     "chapters": [
