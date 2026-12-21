@@ -333,7 +333,7 @@ until their place in the ladder is decided:
   then FPGAs. Mostly recognition/history, less bench work. Queue:
   after the microcontrollers chapter, because it needs the "why an
   FPGA" — you want to implement your own custom CPU architecture in
-  one. Parked, not drafted.
+  one. Drafted as Chapter 16 (`chapters/16-programmable-logic.md`).
 - **Playing with an FPGA board** — bench companion to the above: a
   commodity FPGA board (Amazon-class), blink first, then rebuild an
   earlier book circuit (adder, clock) in Verilog/VHDL so the reader
