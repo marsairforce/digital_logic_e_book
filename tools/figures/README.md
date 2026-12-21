@@ -77,6 +77,7 @@ content-free diff. Build only the panel you changed when you can
 | `render_ch19_impedance.py` | Chapter 19 impedance/transmission lines (reactance plot, s-plane, bounce, terminations, differential pair; diagrams, no KiCad sources) |
 | `blockstyle.py` | Shared block-diagram house style (palette, rounded blocks, orthogonal routing, bus colour code) used by the Chapter 4, 5, 14 and 15 block diagrams; schematics, timing diagrams and plots keep their own styles |
 | `render_app_e_strips.py` | Appendix E package silhouettes |
+| `render_app_g_simulation.py` | Appendix G simulation (three-benches block diagram, house block style) |
 
 The `chNN` numbers in script and image filenames predate the
 2026-12-19 chapter renumbering (three chapters inserted at 3–5) and

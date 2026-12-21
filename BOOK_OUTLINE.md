@@ -399,13 +399,12 @@ until their place in the ladder is decided:
 - **Power supplies** — rectification, filtering, linear regulation,
   switch-mode conversion and bench supplies; the natural companion to
   magnetics.
-- **Simulation software** — Travis, 2026-12-20 late: the book
-  talks building and benching but has not brought up simulators,
-  especially Logisim-evolution for sequential logic circuits.
-  Explore/discuss: where it fits (Chapter 10 companion section or
-  appendix), Logisim-evolution vs SPICE (ngspice/LTspice) vs HDL
-  simulation (Icarus, Chapter 17), free/cross-platform criteria.
-  Parked for discussion, not drafted.
+- **Simulation software** — Travis, 2026-12-20 late: drafted
+  2026-12-21 as Appendix G, "Simulation: the third bench"
+  (Logisim-evolution for sequential logic, ngspice-in-KiCad for
+  analogue, Icarus pointer, LTspice recognition-only), with
+  pointers in the Preface bench section and Chapter 10. Awaiting
+  Travis's review on its branch.
 - **Discrete-component field guide** — resistors, capacitors and
   inductors as purchasable parts: types, tolerance, voltage/power
   ratings, ESR, dielectric behaviour, saturation and selection. The
@@ -439,6 +438,11 @@ until their place in the ladder is decided:
   measurements tied to the book's own builds. Drafted 2026-12-16 at
   Travis's request; the Preface bench section now lists a scope as
   nice-to-have with a pointer here, keeping the no-scope promise.
+- **Appendix G — Simulation: the third bench.** Logisim-evolution
+  for logic (Chapter 10 exercises), ngspice-in-KiCad for analogue,
+  Icarus for HDL, honest limits (ideal logic, no thresholds,
+  bounce or smoke); pointers in Preface and Chapter 10. Drafted
+  2026-12-21 at Travis's request.
 
 ## Where the existing fragments land
 
