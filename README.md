@@ -13,7 +13,7 @@ The approach is plain language and hands-on, in the spirit of Forrest Mims'
 it up: every rating is checked against a manufacturer datasheet, and every
 chapter ends with its sources.
 
-> Status: seventeen chapters and six appendices drafted and published;
+> Status: eighteen chapters and six appendices drafted and published;
 > the microcontroller clock module chapter is still provisional. See
 > [BOOK_OUTLINE.md](BOOK_OUTLINE.md) for the full plan. The VitePress
 > site on GitHub Pages is built by GitHub Actions on merge to main.
@@ -40,6 +40,7 @@ chapter ends with its sources.
 15. [Central processing units and computer architecture](chapters/15-cpu-architecture.md)
 16. [Programmable logic](chapters/16-programmable-logic.md)
 17. [Playing with an FPGA board](chapters/17-fpga-bench.md)
+18. [Analog-to-digital and digital-to-analog conversion](chapters/18-adc-dac.md)
 
 ### Appendices
 
