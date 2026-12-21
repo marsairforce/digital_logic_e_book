@@ -353,11 +353,16 @@ until their place in the ladder is decided:
   amplifiers, active filters (low/high-pass, twin-T notch,
   Sallen-Key recognition), sampling/Nyquist/aliasing, ADC
   architectures, R-2R/PWM/sigma-delta DACs, bench builds.
-- **Impedance and transmission lines** — characteristic impedance,
-  reflections, termination, coax and twisted pair, and when a wire
-  stops being a wire; follows the ADC/DAC chapter in Travis's queue
-  and ties back to Chapter 13's EM-wave closing section. Parked, not
-  drafted.
+- **Impedance and transmission lines** — drafted as Chapter 19
+  (`chapters/19-impedance-transmission-lines.md`), 2026-12-20:
+  Travis's thesis as spine (every wire is a capacitor, everything
+  is analog underneath, a little complex math bench-sized,
+  1/(jωC)), reactance/resonance/Q, s-plane pole/zero tangent,
+  rise-time-vs-delay, Z0, reflections/Γ, four terminations,
+  coax/twisted-pair/microstrip recognition, differential
+  signalling, eye diagram, probe ground-lead inductance, bench
+  reflection/termination/TDR builds. Ties back to Chapter 13's
+  EM-wave closing section.
 - **PCB design and virtue** — the practical half of impedance
   (Travis, 2026-12-20): stackup and ground planes, return paths,
   routing differential pairs, length matching with serpentine
@@ -394,6 +399,13 @@ until their place in the ladder is decided:
 - **Power supplies** — rectification, filtering, linear regulation,
   switch-mode conversion and bench supplies; the natural companion to
   magnetics.
+- **Simulation software** — Travis, 2026-12-20 late: the book
+  talks building and benching but has not brought up simulators,
+  especially Logisim-evolution for sequential logic circuits.
+  Explore/discuss: where it fits (Chapter 10 companion section or
+  appendix), Logisim-evolution vs SPICE (ngspice/LTspice) vs HDL
+  simulation (Icarus, Chapter 17), free/cross-platform criteria.
+  Parked for discussion, not drafted.
 - **Discrete-component field guide** — resistors, capacitors and
   inductors as purchasable parts: types, tolerance, voltage/power
   ratings, ESR, dielectric behaviour, saturation and selection. The

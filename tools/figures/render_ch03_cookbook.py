@@ -188,7 +188,10 @@ def draw_comp(ax, comp, circled=False):
     elif kind == "LOAD":
         line(ax, [(0, 5.08), (0, 3.81)], comp)
         line(ax, [(0, -3.81), (0, -5.08)], comp)
-        ax.add_patch(Rectangle((x - 5.08, y - 3.81), 10.16, 7.62,
+        # box widens for long values ("current source" overflowed
+        # the fixed 10.16 width on both sides)
+        bw = max(10.16, 1.05 * len(comp["value"]))
+        ax.add_patch(Rectangle((x - bw / 2, y - 3.81), bw, 7.62,
                                facecolor="white", edgecolor="black",
                                lw=LW, zorder=3))
     elif kind == "OPAMP":

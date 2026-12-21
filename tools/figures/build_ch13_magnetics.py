@@ -65,7 +65,7 @@ PANELS.append(dict(
         C("IN", "J1", "gate drive (PWM)", 22, 32, ldx=0, ldy=4.2),
         C("DIODE", "D1", "Schottky", 64, 45.46, angle=90, ldx=0,
           ldy=3.8),
-        C("C", "C1", "100 µF", 80, 36, ldx=4.6),
+        C("C", "C1", "100 µF", 80, 36, ldx=3.4),  # value clear of the R1 lead
         C("R", "R1", "load", 92, 36, ldx=3.4),
         C("GND", "#PWR02", "GND", 64, 24.46, ldx=2.6, ldy=-1.2),
         C("OUT", "J2", "Vout > 5 V", 104, 45.46, ldx=0, ldy=4.2),

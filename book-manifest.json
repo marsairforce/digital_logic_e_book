@@ -127,6 +127,11 @@
             "file": "chapters/18-adc-dac.md",
             "id": "adc-dac",
             "title": "Analog-to-digital and digital-to-analog conversion"
+        },
+        {
+            "file": "chapters/19-impedance-transmission-lines.md",
+            "id": "impedance-transmission-lines",
+            "title": "Impedance and transmission lines"
         }
     ],
     "comment": "The book's table of contents as data. Chapter numbers are derived from position in this list, never stored per chapter: insert a chapter here, rename the files after it, and run npm run check:book. The VitePress sidebar is generated from this file; README.md mirrors it for GitHub readers and the checker verifies the mirror."
