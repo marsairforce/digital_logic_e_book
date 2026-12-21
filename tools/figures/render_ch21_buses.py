@@ -69,7 +69,9 @@ def dsub(ax, x, y, w, rows, name, sub):
          (x + w / 2 - inset, y - 5), (x - w / 2 + inset, y - 5)],
         closed=True, facecolor=bs.PALE_BLUE, edgecolor=bs.LINE,
         linewidth=1.6))
-    pins(ax, x, y + 1.4, rows, pitch=min(2.3, (w - 4) / max(rows)))
+    # centre the pin grid vertically in the shell (rows pitch 2.6)
+    pins(ax, x, y + (len(rows) - 1) * 2.6 / 2, rows,
+         pitch=min(2.3, (w - 4) / max(rows)))
     label(ax, x, y - 8.2, name, sub)
 
 
@@ -142,12 +144,13 @@ def video_network_storage():
     ax.text(55, 67, "Video, network and storage connectors — silhouettes",
             ha="center", fontsize=12, fontweight="bold", color=bs.INK)
     dsub(ax, 17, 55, 22, [5, 5, 5], "VGA DE-15", "15 pins · analogue RGB")
-    # DVI: wide shell, pin grid + blade
+    # DVI: wide shell, pin grid + blade; grid, blade and analogue
+    # pins centred as one assembly in the shell (centre x=51, y=55)
     shell(ax, 38, 50.5, 26, 9, fc=bs.PALE_BLUE)
-    pins(ax, 49, 56.6, [8, 8, 8], pitch=2.15)
-    ax.plot([60.8, 60.8], [52.6, 57.4], color=bs.LINE, lw=2.2)
+    pins(ax, 48.4, 57.6, [8, 8, 8], pitch=2.15)
+    ax.plot([59.9, 59.9], [52.6, 57.4], color=bs.LINE, lw=2.2)
     for dx, dy in [(-1.8, 2.6), (1.8, 2.6), (-1.8, -2.6), (1.8, -2.6)]:
-        ax.add_patch(Circle((60.8 + dx, 55 + dy), 0.55,
+        ax.add_patch(Circle((59.9 + dx, 55 + dy), 0.55,
                             facecolor="white", edgecolor=bs.LINE,
                             linewidth=1.0))
     label(ax, 51, 46.8, "DVI", "TMDS · analogue pins round blade")
@@ -283,37 +286,99 @@ def power_connectors():
 
 
 def timeline():
-    fig, ax = canvas(h=6.8, ymax=68)
-    ax.text(55, 65.5, "Bus generations: parallel widens, then serial wins",
-            ha="center", fontsize=12, fontweight="bold", color=bs.INK)
-    lanes = [
-        ("peripheral", 56, [("RS-232\n1960", 6), ("parallel\n1970s", 20),
-                            ("PS/2\n1987", 34), ("FireWire\n1995", 50),
-                            ("USB\n1996", 64), ("USB4\n2019", 88)]),
-        ("video", 45, [("MDA/CGA\n1981", 12), ("VGA\n1987", 30),
-                       ("DVI\n1999", 52), ("HDMI\n2002", 66),
-                       ("DisplayPort\n2006", 82)]),
-        ("storage", 34, [("floppy/MFM\n1970s", 10), ("IDE/ATA\n1986", 28),
-                         ("SCSI\n1986", 42), ("SATA\n2003", 62),
-                         ("NVMe\n2011", 84)]),
-        ("network", 23, [("dial-up\n1960s", 8), ("Ethernet\n1983", 30),
-                         ("Token Ring\n1985", 44), ("gigabit\n1999", 66),
-                         ("10G copper\n2006", 86)]),
-        ("system", 12, [("Apple II\n1977", 14), ("PC/ISA\n1981", 28),
-                        ("PCI\n1992", 48), ("PCIe\n2003", 68),
-                        ("PCIe 5.0\n2019", 90)]),
+    """Lifeline bars on one shared time axis (Travis: UML timing style).
+
+    Each bar runs from introduction to the standard's general fade
+    from new equipment -- approximate, not extinction; niches
+    persist. An arrowhead means still in use.
+    """
+    fig, ax = canvas(h=8.6, ymax=86)
+    ax.text(55, 83.5, "Bus lifelines: introduction to general fade",
+            ha="center", fontsize=13, fontweight="bold", color=bs.INK)
+    ax.text(55, 80.6, "one shared time axis \u00b7 arrow = still in use",
+            ha="center", fontsize=9.5, style="italic", color=bs.INK)
+
+    def x(year):
+        return 36 + (year - 1958)  # 1 unit per year, 1958..2028
+
+    # (group, colour, [(name, introduced, faded-or-None), ...])
+    groups = [
+        ("peripheral", bs.BLUE, [
+            ("RS-232", 1960, None),
+            ("parallel / Centronics", 1970, 2005),
+            ("PS/2", 1987, 2015),
+            ("FireWire", 1995, 2014),
+            ("USB", 1996, None),
+            ("USB4", 2019, None),
+        ]),
+        ("video", bs.PEACH, [
+            ("MDA / CGA", 1981, 1990),
+            ("VGA", 1987, None),
+            ("DVI", 1999, 2020),
+            ("HDMI", 2002, None),
+            ("DisplayPort", 2006, None),
+        ]),
+        ("storage", bs.LAVENDER, [
+            ("floppy", 1971, 2011),
+            ("IDE / ATA", 1986, 2010),
+            ("SCSI (parallel)", 1986, 2012),
+            ("SATA", 2003, None),
+            ("NVMe", 2011, None),
+        ]),
+        ("network", bs.TAN, [
+            ("dial-up modem", 1962, 2010),
+            ("Ethernet", 1983, None),
+            ("Token Ring", 1985, 2005),
+            ("gigabit Ethernet", 1999, None),
+            ("10G copper", 2006, None),
+        ]),
+        ("system", bs.PALE_BLUE, [
+            ("Apple II slots", 1977, 1993),
+            ("PC / ISA", 1981, 2000),
+            ("VMEbus", 1981, None),
+            ("PCI", 1992, 2015),
+            ("PCIe", 2003, None),
+            ("PCIe 5.0", 2019, None),
+        ]),
     ]
-    colours = [bs.BLUE, bs.PEACH, bs.LAVENDER, bs.TAN, bs.PALE_BLUE]
-    for (name, y, items), fc in zip(lanes, colours):
-        ax.text(2, y + 1.5, name, fontsize=9.5, fontweight="bold",
-                color=bs.INK, va="center")
-        ax.plot([17, 106], [y + 1.5, y + 1.5], color=bs.LINE, lw=1.6,
-                solid_capstyle="round", zorder=1)
-        for text, x in items:
-            xx = 17 + x * 0.89
-            bs.block(ax, xx - 5.8, y - 3.2, 11.6, 9.4, text.split("\n")[0],
-                     text.split("\n")[1], fs=7.3, fc=fc, radius=1.6)
-    ax.text(55, 2.6, "Every lane tells the same story at a different speed (not to scale)",
+    # decade gridlines across every lane
+    for year in range(1960, 2030, 10):
+        ax.plot([x(year), x(year)], [8.5, 77.5], color="#C9D2DC",
+                lw=1.0, linestyle=(0, (4, 3)), zorder=0)
+        ax.text(x(year), 78.6, str(year), ha="center", fontsize=8.5,
+                color=bs.LINE)
+        ax.text(x(year), 6.6, str(year), ha="center", fontsize=8.5,
+                color=bs.LINE)
+    y = 75.2
+    for gi, (group, fc, items) in enumerate(groups):
+        top = y
+        for name, start, end in items:
+            ax.text(34.2, y, name, ha="right", va="center",
+                    fontsize=8.5, color=bs.INK)
+            x0 = x(start)
+            x1 = x(2026) if end is None else x(end)
+            ax.add_patch(FancyBboxPatch(
+                (x0, y - 0.72), x1 - x0, 1.44,
+                boxstyle="round,pad=0,rounding_size=0.55",
+                facecolor=fc, edgecolor="none", zorder=2))
+            ax.text(x0 + 0.7, y, str(start), ha="left", va="center",
+                    fontsize=6.8, color=bs.INK, zorder=3)
+            if end is None:
+                ax.add_patch(Polygon(
+                    [(x1, y - 0.95), (x1 + 2.4, y), (x1, y + 0.95)],
+                    closed=True, facecolor=fc, edgecolor="none",
+                    zorder=2))
+            else:
+                ax.text(x1 + 0.8, y, f"~{end}", ha="left",
+                        va="center", fontsize=6.8, color=bs.LINE)
+            y -= 2.38
+        mid = (top + y + 2.38) / 2
+        ax.text(3.2, mid, group, ha="center", va="center",
+                fontsize=9.5, fontweight="bold", color=bs.LINE,
+                rotation=90)
+        y -= 1.05  # gap between groups
+    ax.text(55, 2.8, "Bar end \u2248 general fade from new equipment, "
+            "not extinction \u2014 niches persist for decades",
             ha="center", fontsize=9, style="italic", color=bs.INK)
     save(fig, "ch21-bus-timeline")
 

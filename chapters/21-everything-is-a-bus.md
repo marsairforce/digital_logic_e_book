@@ -62,7 +62,13 @@ a standard. Let us walk the gallery.
 - Optional: a multimeter with continuity beep, for the
   bench exercise at the end.
 
-![Timeline of bus generations in five lanes — peripheral, video, storage, network, system — each lane running from its parallel or single-ended ancestors to modern serial standards](../images/ch21-bus-timeline.svg)
+![Bus lifelines on one shared time axis, grouped peripheral, video, storage, network and system: each bar runs from a standard's introduction to its general fade from new equipment, with an arrowhead where it is still in use](../images/ch21-bus-timeline.svg)
+
+Read the lifelines with the right scepticism: a bar's
+end is a general fade from new equipment, not a death
+certificate. RS-232 and VMEbus still earn their keep in
+industrial racks, VGA refuses to leave the server room,
+and somewhere a floppy disk is updating an aeroplane.
 
 ## The idea: wires plus an agreement
 
@@ -431,6 +437,27 @@ PC bus (1981) did the same for the 8088 at 4.77 MHz,
 and the clone industry named it **ISA** and kept it
 for two decades, jumpers, IRQ (interrupt request line) conflicts
 and all.
+
+Desktop slots were only one branch. The industrial
+branch is the **backplane**: a passive board of
+connectors at the back of a rack crate, into which
+whole computer, memory and I/O cards plug side by
+side — no motherboard, the bus *is* the chassis.
+**VMEbus** (1981, from Motorola's 68000 work;
+ANSI/IEEE 1014) is its long-lived standard:
+Eurocard mechanics — 3U and 6U cards, the U a
+rack-height unit — on rugged 96-pin DIN 41612
+connectors, an asynchronous parallel bus (each
+transfer handshaked, not clocked) peaking at
+40 MB/s, later doubled by VME64. It ran factories,
+laboratories, medical and military racks for
+decades, because a crate whose CPU card can be
+swapped without scrapping the I/O cards ages
+gracefully. Its would-be universal successor,
+**Futurebus+** (IEEE 896, 1991), specified cache
+coherence and live insertion years early and
+mostly died of committee; VME simply kept shipping.
+
 Rivals came and mostly went: IBM's **Micro Channel**
 (1987, technically fine, licensed like a toll road),
 **EISA** (1988, ISA-compatible 32-bit, server-priced),
@@ -447,7 +474,10 @@ PCI's graphics-only side road. **PCMCIA** (1990) and
 its 32-bit successor **CardBus** (1995) took the
 idea portable: credit-card-sized slots,
 hot-swappable, the ancestor of every
-laptop expansion since.
+laptop expansion since. The crate world adopted
+PCI too: **CompactPCI** (1994) put PCI electricals
+on Eurocard mechanics and a passive backplane —
+VME's chassis discipline with the desktop's bus.
 
 **PCI Express** (2003) serialised the system bus and
 never looked back: point-to-point differential
@@ -592,6 +622,8 @@ on top is agreement. Build accordingly.
   rates, alternate modes.
 - PCI-SIG, PCI Express specifications — lane rates,
   encodings, form factors.
+- ANSI/IEEE 1014 (VMEbus), IEEE 896 (Futurebus+),
+  PICMG CompactPCI — the backplane standards.
 - IEEE 802.3 (Ethernet), IEEE 802.5 (Token Ring),
   IEEE 1394 (FireWire) — the network and peripheral
   standards in their own words.
