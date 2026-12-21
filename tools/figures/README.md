@@ -72,6 +72,8 @@ content-free diff. Build only the panel you changed when you can
 | `render_ch15_cpu.py` | Chapter 15 CPU architecture (datapath, family tree, instruction cycle, RV32I formats, stack; diagrams, no KiCad sources) |
 | `render_ch16_pld.py` | Chapter 16 programmable logic (floating gate, PAL plane, FPGA fabric, timeline; diagrams, no KiCad sources) |
 | `render_ch17_fpga.py` | Chapter 17 FPGA bench (board blocks, design flow, blink waveform; diagrams, no KiCad sources) |
+| `render_ch18_adc_dac.py` | Chapter 18 ADC/DAC (op-amp configs, TIA/filters, sampling plot, architectures, R-2R) |
+| `build_ch18_adc_dac.py` | Chapter 18 KiCad schematics (buffer, TIA, R-2R ladder) |
 | `blockstyle.py` | Shared block-diagram house style (palette, rounded blocks, orthogonal routing, bus colour code) used by the Chapter 4, 5, 14 and 15 block diagrams; schematics, timing diagrams and plots keep their own styles |
 | `render_app_e_strips.py` | Appendix E package silhouettes |
 

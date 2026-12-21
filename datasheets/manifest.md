@@ -115,6 +115,19 @@ Verified 20 December 2026.
 | RP2040 | Raspberry Pi | RP2040 Datasheet | Accessed Dec 2026 | datasheets.raspberrypi.com | raspberrypi-rp2040.pdf | Ch. 14 recognition box |
 | ESP32 | Espressif | ESP32 Series Datasheet | v5.3 | documentation.espressif.com | espressif-esp32.pdf | Ch. 14 recognition box; also Ch. 12 |
 
+## Chapter 18 — ADC/DAC and op-amps
+
+Verified 20 December 2026; DigiKey Canada prices/stock that day.
+
+| Part | Manufacturer | Document | Revision checked | Official source | Local filename | Used in |
+| --- | --- | --- | --- | --- | --- | --- |
+| MCP6002 | Microchip | MCP6001/2/4 datasheet | DS20001733L | microchip.com | microchip-mcp6002.pdf | Ch. 18 primary op-amp (1.8–6.0 V, RRIO, ±4.5 mV offset max); DigiKey CA $0.72 in stock |
+| LM358 | Texas Instruments | LM358 family datasheet | SLOS068AB (Oct 2024) | ti.com | ti-lm358.pdf | Ch. 18 comparator/ceiling trap; DIP $0.53, out of stock 2026-12-20 |
+| TL071 | Texas Instruments | TL07xx datasheet | SLOS080W (Jul 2025) | ti.com | ti-tl071.pdf | Ch. 18 split-rail audio part; slew headline differs product page vs datasheet — quote document checked |
+| ADS1115 | Texas Instruments | ADS1113/4/5 datasheet | SBAS444E (Dec 2024) | ti.com | ti-ads1115.pdf | Ch. 18 external ADC; inputs never above VDD+0.3 V |
+| MCP3008 | Microchip | MCP3004/3008 datasheet | DS21295D | microchip.com | microchip-mcp3008.pdf | Ch. 18 external ADC, DIP-16 |
+| MCP4725 | Microchip | MCP4725 datasheet | DS20002039E/F | microchip.com | microchip-mcp4725.pdf | Ch. 18 external DAC; VDD is reference, EEPROM code |
+
 ## Later chapters
 
 Entries are added here as each chapter is verified, in the same format:

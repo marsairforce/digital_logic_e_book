@@ -346,10 +346,13 @@ until their place in the ladder is decided:
   alternate; iCEBreaker unbuyable when checked, recognition only.
   Criteria: free toolchain for the device, no paid licence or
   subscription, runs on Linux (Windows-only out).
-- **Analog-to-digital and digital-to-analog conversion** — ADCs and
-  DACs: sampling, resolution, reference voltages, common converter
-  architectures, and using them from a microcontroller. Travis's
-  queue: after the microcontrollers chapter. Parked, not drafted.
+- **Analog-to-digital and digital-to-analog conversion** — drafted
+  as Chapter 18 (`chapters/18-adc-dac.md`), 2026-12-20: op-amps as
+  the analog front door (configurations, comparator, rails/slew/
+  offset, MCP6002 vs LM358 vs TL071 DigiKey-checked), transimpedance
+  amplifiers, active filters (low/high-pass, twin-T notch,
+  Sallen-Key recognition), sampling/Nyquist/aliasing, ADC
+  architectures, R-2R/PWM/sigma-delta DACs, bench builds.
 - **Impedance and transmission lines** — characteristic impedance,
   reflections, termination, coax and twisted pair, and when a wire
   stops being a wire; follows the ADC/DAC chapter in Travis's queue
