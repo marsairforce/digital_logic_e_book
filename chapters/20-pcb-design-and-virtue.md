@@ -466,9 +466,14 @@ against rules you set from the fabricator's capabilities
 — then export **Gerber** files, the layer-by-layer
 artwork format fabs have eaten for decades, plus a drill
 file. Upload to a fabricator — OSH Park and JLCPCB are
-the names hobbyists know; criteria from Chapter 17
-apply: buyable, documented, still there next year —
-and boards arrive in days to weeks.
+the names hobbyists know. OSH Park is the classic
+starter recommendation: small quantities, simple
+per-area pricing, boards panelised with other hobbyists'
+designs, and a track record long enough that the
+upload page will still exist when you come back for
+revision two. Criteria from Chapter 17 apply:
+buyable, documented, still there next year — and
+boards arrive in days to weeks.
 
 Virtue in the flow: set design rules from the fab's
 published capabilities *before* routing, not after DRC
