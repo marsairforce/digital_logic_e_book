@@ -13,6 +13,15 @@ chapter keeps only the clock its bench needs.
 
 - Chapter 8: combinational blocks
 
+> **Simulate it first.** Sequential logic is where a simulator
+> earns its keep, because state is invisible on a breadboard
+> until it goes wrong. [Appendix G](../appendices/G-simulation.md)
+> sets up Logisim-evolution — free and cross-platform — with
+> exercises that follow this chapter: the SR latch, a shift
+> register, and this chapter's seconds counter, all proved in
+> software before they are wired. The simulator proves the
+> logic; the bench still proves the circuit.
+
 ## You will need
 
 Orderables below are manufacturer PDIP listings, not a fresh distributor stock snapshot

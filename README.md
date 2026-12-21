@@ -13,7 +13,7 @@ The approach is plain language and hands-on, in the spirit of Forrest Mims'
 it up: every rating is checked against a manufacturer datasheet, and every
 chapter ends with its sources.
 
-> Status: nineteen chapters and six appendices drafted and published;
+> Status: nineteen chapters and seven appendices drafted and published;
 > the microcontroller clock module chapter is still provisional. See
 > [BOOK_OUTLINE.md](BOOK_OUTLINE.md) for the full plan. The VitePress
 > site on GitHub Pages is built by GitHub Actions on merge to main.
@@ -51,6 +51,7 @@ chapter ends with its sources.
 - [Appendix D — Bibliography and further reading](appendices/D-bibliography.md)
 - [Appendix E — Package reference](appendices/E-package-reference.md)
 - [Appendix F — Getting started with an oscilloscope](appendices/F-oscilloscope.md)
+- [Appendix G — Simulation: the third bench](appendices/G-simulation.md)
 
 ## How this repo is organised
 

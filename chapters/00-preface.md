@@ -127,6 +127,11 @@ lead-free; wash your hands after handling it, work with ventilation,
 and never solder a circuit that is powered.
 
 That is the bench. Everything after this page assumes it is within reach.
+If the bench is not within reach yet — parts on order, no space, no
+budget this month — a laptop is enough to start: [Appendix G](../appendices/G-simulation.md)
+covers simulation, the third bench, where circuits can be built in
+software tonight — the logic proved, if not yet the circuit — and
+wired up when the parts arrive.
 
 ## The fundamentals, briskly
 

@@ -29,6 +29,11 @@
             "file": "appendices/F-oscilloscope.md",
             "id": "F",
             "title": "Getting started with an oscilloscope"
+        },
+        {
+            "file": "appendices/G-simulation.md",
+            "id": "G",
+            "title": "Simulation: the third bench"
         }
     ],
     "chapters": [
