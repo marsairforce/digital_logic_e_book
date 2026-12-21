@@ -145,6 +145,17 @@ before you spend money instead of after. This book's criteria —
 free for the device, no subscription, runs on Linux, buyable
 board — are one reader's line, stated so you can move it.
 
+> **The more you know:** the programmer is part of the toolchain
+> too. This board carries its USB-Blaster built in, so one cable
+> does everything. Stray from this path — a bare core board, a
+> different vendor — and you will likely need that family's
+> programming dongle as a separate purchase: USB Blaster for
+> Intel/Altera, a JTAG cable for AMD/Xilinx, and so on, each with
+> its own connector and driver. It is the classic FPGA rite of
+> passage to have the board arrive and only then remember the
+> dongle. Check before you order, and budget for it if the board
+> does not include one.
+
 ## The toolchain, once
 
 Install **Quartus Prime Lite Edition** from Intel/Altera. It is
