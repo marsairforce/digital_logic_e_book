@@ -75,6 +75,7 @@ content-free diff. Build only the panel you changed when you can
 | `render_ch18_adc_dac.py` | Chapter 18 ADC/DAC (op-amp configs, TIA/filters, sampling plot, architectures, R-2R) |
 | `build_ch18_adc_dac.py` | Chapter 18 KiCad schematics (buffer, TIA, R-2R ladder) |
 | `render_ch19_impedance.py` | Chapter 19 impedance/transmission lines (reactance plot, s-plane, bounce, terminations, differential pair; diagrams, no KiCad sources) |
+| `render_ch20_pcb.py` | Chapter 20 PCB design and virtue (stackup, serpentine, differential pair, decoupling loop, reading a board; diagrams, no KiCad sources) |
 | `blockstyle.py` | Shared block-diagram house style (palette, rounded blocks, orthogonal routing, bus colour code) used by the Chapter 4, 5, 14 and 15 block diagrams; schematics, timing diagrams and plots keep their own styles |
 | `render_app_e_strips.py` | Appendix E package silhouettes |
 | `render_app_g_simulation.py` | Appendix G simulation (three-benches block diagram, house block style) |

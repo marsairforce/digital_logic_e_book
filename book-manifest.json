@@ -137,6 +137,11 @@
             "file": "chapters/19-impedance-transmission-lines.md",
             "id": "impedance-transmission-lines",
             "title": "Impedance and transmission lines"
+        },
+        {
+            "file": "chapters/20-pcb-design-and-virtue.md",
+            "id": "pcb-design-and-virtue",
+            "title": "PCB design and virtue"
         }
     ],
     "comment": "The book's table of contents as data. Chapter numbers are derived from position in this list, never stored per chapter: insert a chapter here, rename the files after it, and run npm run check:book. The VitePress sidebar is generated from this file; README.md mirrors it for GitHub readers and the checker verifies the mirror."
