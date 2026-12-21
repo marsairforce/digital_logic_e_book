@@ -161,7 +161,7 @@ def dtl_nand():
     zigzag_v(ax, 40, 46.54, 41.46)
     label(ax, 40, 44, "R1", "4.7 kΩ", dx=2.2)
     diode_h(ax, 34, 44); label(ax, 34, 44, "D1", "1N4148", dx=-1.5, dy=3.4)
-    diode_h(ax, 34, 34); label(ax, 34, 34, "D2", "1N4148", dx=-1.5, dy=3.4)
+    diode_h(ax, 34, 34); label(ax, 34, 34, "D2", "1N4148", dx=-7.5, dy=3.4)  # value clear of cathode wire
     diode_v(ax, 40, 34); label(ax, 40, 34, "D3", "1N4148", dx=2.2)
     diode_v(ax, 40, 26); label(ax, 40, 26, "D4", "1N4148", dx=2.2)
     npn_circled(ax, 49.81, 20); label(ax, 55.6, 20, "Q1", "2N3904", dx=0, dy=0.4)
@@ -235,7 +235,8 @@ def ttl_nand():
     label(ax, 36.19, 52, "R1", "4 kΩ", dx=-11.5)
     npn_circled(ax, 40, 40); label(ax, 50, 41, "Q1a", "2N3904", dx=0, dy=0.4)
     npn_circled(ax, 40, 26); label(ax, 50, 28, "Q1b", "2N3904", dx=0, dy=0.4)
-    npn_circled(ax, 64, 33); label(ax, 69.8, 33, "Q2", "2N3904", dx=0, dy=0.4)
+    # Q2 pin labels suppressed: its "B" landed beside the A port
+    npn_circled(ax, 64, 33, pin_labels=False); label(ax, 69.8, 33, "Q2", "2N3904", dx=0, dy=0.4)
     zigzag_v(ax, 65.905, 46.54, 41.46)
     label(ax, 65.905, 44, "R2", "1.6 kΩ", dx=2.2)
     vcc(ax, 65.905, 49.46)

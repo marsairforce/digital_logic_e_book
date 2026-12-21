@@ -33,7 +33,7 @@ PANELS.append(dict(
         C("R", "R1", "470 Ω", 26, 54, ldx=-3.2),
         C("LED", "D1", "LED", 26, 45, ldx=-3.4),
         C("R", "R2", "470 Ω", 72, 54, ldx=3.2),
-        C("LED", "D2", "LED", 72, 45, ldx=3.4),
+        C("LED", "D2", "LED", 72, 45, ldx=4.8),  # clear of the LED arrows
         C("NPN", "Q1", "2N3904", 24.095, 34, ldx=-1.0, ldy=-6.8),
         C("NPN", "Q2", "2N3904", 70.095, 34, ldx=5.6, ldy=-6.8),
         C("GND", "#PWR02", "GND", 26, 23, ldx=2.6, ldy=-1.2),
@@ -120,9 +120,9 @@ PANELS.append(dict(
         C("GND", "#PWR01", "GND", 8, 9, ldx=2.6, ldy=-1.2),
         C("R", "R1", "10 kΩ", 40, 30, ldx=-3.2),
         C("GND", "#PWR02", "GND", 40, 21, ldx=2.6, ldy=-1.2),
-        C("R", "R2", "20 kΩ", 52, 52, angle=90, ldx=0, ldy=-3.8),
+        C("R", "R2", "20 kΩ", 52, 52, angle=90, ldx=6, ldy=0),  # right: D1/D2 bodies above/below
         C("DIODE", "D1", "1N4148", 52, 58, angle=90, ldx=0, ldy=3.4),
-        C("DIODE", "D2", "1N4148", 52, 46, angle=270, ldx=-9, ldy=0),
+        C("DIODE", "D2", "1N4148", 52, 46, angle=270, ldx=4.2, ldy=0),
         C("OUT", "J1", "OUT", 78, 40, ldx=0, ldy=3.4),
     ],
     wires=(W((58.35, 40), (74.19, 40)) +
@@ -160,10 +160,10 @@ PANELS.append(dict(
         C("R", "R2", "10 kΩ", 38, 32, ldx=-3.2),
         C("GND", "#PWR01", "GND", 22, 23, ldx=2.6, ldy=-1.2),
         C("GND", "#PWR02", "GND", 38, 23, ldx=2.6, ldy=-1.2),
-        C("R", "R3", "10 kΩ", 60.92, 32, ldx=5.0),
+        C("R", "R3", "10 kΩ", 60.92, 32, ldx=-8.6),  # left: right side is U1 label
         C("GND", "#PWR04", "GND", 60.92, 23, ldx=2.6, ldy=-1.2),
         C("OUT", "J1", "OUT", 92, 40, ldx=0, ldy=3.4),
-        C("GND", "#PWR05", "GND", 56, 28, ldx=2.6, ldy=-1.2),
+        C("GND", "#PWR05", "GND", 56, 28, ldx=-5.6, ldy=-3.4),  # clear of R3 lead
     ],
     wires=(W((72.35, 40), (88.19, 40)) +
            W((60.92, 37.46), (56, 37.46)) + W((56, 37.46), (56, 30.54)) +
@@ -195,8 +195,8 @@ def lc_panel(figure, file, title, tank_comps, tank_wires, texts):
         C("NPN", "Q1", "2N3904", 28.095, 30, ldx=-4.5, ldy=7.5),
         C("R", "R1", "47 kΩ", 16, 44, ldx=-3.2),
         C("R", "R2", "10 kΩ", 16, 22, ldx=-3.2),
-        C("C", "Cb", "100 nF", 20, 20, ldx=3.2),
-        C("GND", "#PWR02", "GND", 16, 13, ldx=2.6, ldy=-1.2),
+        C("C", "Cb", "100 nF", 20, 20, ldx=-4.5, ldy=-2.6),  # left-below, clear of leads
+        C("GND", "#PWR02", "GND", 16, 13, ldx=-8.6, ldy=-1.2),  # clear of Cb lead
         C("GND", "#PWR03", "GND", 20, 11, ldx=2.6, ldy=-1.2),
         C("R", "Re", "470 Ω", 30, 19, ldx=3.2),
         C("GND", "#PWR04", "GND", 30, 10, ldx=2.6, ldy=-1.2),
@@ -277,7 +277,7 @@ PANELS.append(lc_panel(
     W((44, 38.54), (44, 40)) + W((34, 40), (44, 40)) +
     W((34, 40), (34, 24)) + W((30, 24), (34, 24)) +
     W((44, 33.46), (44, 28.54)),
-    [(49, 43.5, "coupled\ncoils", "left")]))
+    [(49, 41, "coupled\ncoils", "left")]))  # below OUT wire, not struck by it
 
 # Pierce crystal oscillator: unbuffered inverter, load caps,
 # bias resistor Rf, series resistor Rs limiting drive.
@@ -292,12 +292,15 @@ PANELS.append(dict(
         C("C", "C2", "27 pF", 52, 30, ldx=3.2),
         C("GND", "#PWR01", "GND", 24, 21, ldx=2.6, ldy=-1.2),
         C("GND", "#PWR02", "GND", 52, 21, ldx=2.6, ldy=-1.2),
-        C("R", "Rs", "330 Ω", 52, 40, angle=90, ldx=0, ldy=3.6),
+        # Rs body sits left of the x=52 node, right terminal on it;
+        # centred on the node, the vertical wire ran through the
+        # resistor body and its labels, with a dangling stub right
+        C("R", "Rs", "330 Ω", 49.46, 40, angle=90, ldx=-1.5, ldy=3.6),
         C("OUT", "J1", "OUT (buffer me)", 92, 16, ldx=0, ldy=3.4),
     ],
     wires=(W((30.92, 40), (24, 40)) + W((24, 40), (24, 32.54)) +
            W((24, 27.46), (24, 23.54)) +
-           W((42.35, 40), (46, 40)) + W((46, 40), (49.46, 40)) + W((54.54, 40), (52, 40)) +
+           W((42.35, 40), (46, 40)) + W((46, 40), (46.92, 40)) +
            W((52, 40), (52, 32.54)) + W((52, 27.46), (52, 23.54)) +
            W((46, 40), (46, 16)) + W((46, 16), (88.19, 16)) +
            W((24, 40), (24, 54)) + W((24, 54), (33.46, 54)) +
@@ -306,7 +309,7 @@ PANELS.append(dict(
            W((38.54, 62), (52, 62)) + W((52, 62), (52, 54))),
     texts=[(36, 68, "Rf biases the inverter into its linear region",
             "center"),
-           (52, 47, "Rs limits\ncrystal drive", "left")],
+           (54, 47, "Rs limits\ncrystal drive", "left")],  # clear of x=52 wire
     xlim=(8, 100), ylim=(14, 72)))
 
 
