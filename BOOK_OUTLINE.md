@@ -392,7 +392,11 @@ until their place in the ladder is decided:
   CAN — pointer back to the microcontrollers chapter). Queue: after
   impedance/transmission lines, whose differential-signalling and
   termination material it cashes in; then the book is complete.
-  Parked, not drafted.
+  Drafted 2026-12-21 as Chapter 21, including recognition
+  additions (Centronics, DIN/MIDI, BNC, S-video/SCART,
+  AGP/VLB/MCA/EISA/NuBus, PCMCIA/CardBus, Thunderbolt, eSATA,
+  M.2/U.2, IDC ribbon, JST/Molex, barrel jack) and an IEC/NEMA
+  power-connector recognition pass. Awaiting Travis's review.
 - **Appendix idea: a RISC-V computer in an FPGA** — monitor,
   keyboard, speaker, microSD, as close as we can get to an early
   Sinclair/TRS-80/Commodore-era machine (Travis, 2026-12-20). Almost
