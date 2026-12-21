@@ -372,7 +372,10 @@ until their place in the ladder is decided:
   gallery: reading a real board (find the serpentines, differential
   pairs, plane splits). Queue: after impedance/transmission lines,
   before the buses capstone whose differential lanes it explains.
-  Parked, not drafted.
+  Drafted as Chapter 20 (2026-12-21), expanded with Travis's
+  never-taught syllabus: reverse/overvoltage/overcurrent/ESD
+  protection at board entry, ground loops, EMI, pogo test points,
+  packaging/enclosure, isolation-barrier recognition.
 - **Everything is a bus** — the capstone chapter, last in the book
   (Travis, 2026-12-20): computer buses and their generations as a
   glossary-style gallery, organised by the through-lines — parallel
