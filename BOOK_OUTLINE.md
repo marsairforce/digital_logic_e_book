@@ -402,7 +402,10 @@ until their place in the ladder is decided:
   Sinclair/TRS-80/Commodore-era machine (Travis, 2026-12-20). Almost
   its own damn book; appendix treatment would be architecture and
   roadmap, not full build instructions, unless it graduates to a
-  companion volume. Parked, not drafted.
+  companion volume. Drafted 2026-12-21 as Appendix H,
+  "A RISC-V computer on an FPGA" (architecture/roadmap:
+  RV32I soft core, memory map, VGA text, PS/2, microSD/FatFs,
+  PWM audio, boot ROM/monitor, staged build, EP4CE22 budget).
 - **Power supplies** — rectification, filtering, linear regulation,
   switch-mode conversion and bench supplies; the natural companion to
   magnetics.
